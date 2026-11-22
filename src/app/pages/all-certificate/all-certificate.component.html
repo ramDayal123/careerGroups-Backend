@@ -126,7 +126,7 @@
         </div>
 
         <div class="field">
-          <label for="registrationNo">Registration Number *</label>
+          <label for="registrationNo">Student Registration Number *</label>
 
           <input
             id="registrationNo"
@@ -152,7 +152,7 @@
         </div>
 
         <div class="field">
-          <label for="fatherName">Father / Mother Name *</label>
+          <label for="fatherName">Father's Name *</label>
 
           <input
             id="fatherName"
@@ -161,7 +161,30 @@
             [(ngModel)]="form.fatherName"
             required
             maxlength="120"
-            placeholder="Enter parent name">
+            placeholder="Enter father's name">
+        </div>
+
+        <div class="field">
+          <label for="motherName">Mother's Name</label>
+
+          <input
+            id="motherName"
+            name="motherName"
+            type="text"
+            [(ngModel)]="form.motherName"
+            maxlength="120"
+            placeholder="Enter mother's name">
+        </div>
+
+        <div class="field">
+          <label for="dob">Date of Birth</label>
+
+          <input
+            id="dob"
+            name="dob"
+            type="date"
+            [max]="maxDate"
+            [(ngModel)]="form.dob">
         </div>
 
         <div class="field">
@@ -259,7 +282,7 @@
 
         <div>
           <h3 class="form-section-title">Modules Covered</h3>
-          <p>Add, edit, or remove the course modules.</p>
+          <p>Enter full module names, such as Computer Fundamentals.</p>
         </div>
 
         <button
@@ -280,10 +303,11 @@
         <span class="module-index">{{ i + 1 }}</span>
 
         <input
+          type="text"
           [name]="'module' + i"
           [(ngModel)]="form.modules[i]"
           [attr.aria-label]="'Module ' + (i + 1)"
-          placeholder="Enter module name">
+          placeholder="e.g. Computer Fundamentals">
 
         <button
           type="button"
@@ -488,7 +512,7 @@
 
           <h2>Career Groups Of Computer Education</h2>
 
-          <p>An ISO 9001:2015 Certified Company</p>
+          <p>An ISO 9001:2015 Certified Institution</p>
 
           <p class="website-line">
             www.careergroups.in |
@@ -512,7 +536,7 @@
         <div class="details-list">
 
           <div>
-            <strong>Registration No.</strong>
+            <strong>Student Registration No.</strong>
             <b>:</b>
             <span>{{ certificate.registrationNo }}</span>
           </div>
@@ -524,9 +548,21 @@
           </div>
 
           <div>
-            <strong>S/o, D/o</strong>
+            <strong>Father's Name</strong>
             <b>:</b>
             <span>{{ certificate.fatherName }}</span>
+          </div>
+
+          <div>
+            <strong>Mother's Name</strong>
+            <b>:</b>
+            <span>{{ certificate.motherName }}</span>
+          </div>
+
+          <div>
+            <strong>Date of Birth</strong>
+            <b>:</b>
+            <span>{{ formatDate(certificate.dob) }}</span>
           </div>
 
           <div>
@@ -642,14 +678,6 @@
         <span>Controller of Examination</span>
       </div>
 
-      <!-- FOOTER -->
-      <p class="paper-bottom">
-        Issued by: Career Groups Of Computer Education |
-        Website: www.careergroups.info |
-        Email: info&#64;careergroups.info |
-        Contact: +91 9876543210
-      </p>
-
     </div>
 
   </section>
@@ -695,7 +723,7 @@
           <tr>
             <th>Serial No.</th>
             <th>Student</th>
-            <th>Registration No.</th>
+            <th>Student Registration No.</th>
             <th>Course</th>
             <th>Issue Date</th>
             <th>Actions</th>

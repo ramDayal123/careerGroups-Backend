@@ -1,0 +1,517 @@
+
+<div class="courses-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <span class="eyebrow">ADMIN PANEL / COURSE MANAGEMENT</span>
+      <h1>Courses Management</h1>
+      <p>Manage your institute courses, duration, syllabus and details.</p>
+    </div>
+
+    <button class="btn-primary" (click)="openCreateModal()">
+      <i class="bi bi-plus-lg"></i>
+      Add New Course
+    </button>
+  </div>
+
+  <!-- ALERTS -->
+  <div class="alert alert-success" *ngIf="successMessage">
+    <i class="bi bi-check-circle"></i>
+    {{ successMessage }}
+    <button (click)="successMessage = ''">&times;</button>
+  </div>
+
+  <div class="alert alert-error" *ngIf="errorMessage">
+    <i class="bi bi-exclamation-circle"></i>
+    {{ errorMessage }}
+    <button (click)="errorMessage = ''">&times;</button>
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon purple">
+        <i class="bi bi-book"></i>
+      </div>
+      <div>
+        <span>Total Courses</span>
+        <h2>{{ totalCourses }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon green">
+        <i class="bi bi-check-circle"></i>
+      </div>
+      <div>
+        <span>Active Courses</span>
+        <h2>{{ activeCourses }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">
+        <i class="bi bi-mortarboard"></i>
+      </div>
+      <div>
+        <span>Diploma Courses</span>
+        <h2>{{ diplomaCourses }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon blue">
+        <i class="bi bi-pause-circle"></i>
+      </div>
+      <div>
+        <span>Inactive Courses</span>
+        <h2>{{ inactiveCourses }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filter-card">
+
+    <div class="search-box">
+      <i class="bi bi-search"></i>
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        (ngModelChange)="applyFilters()"
+        placeholder="Search ADCA, DCA, Excel..."
+      >
+    </div>
+
+    <select
+      [(ngModel)]="categoryFilter"
+      (ngModelChange)="applyFilters()"
+    >
+      <option *ngFor="let category of categories" [value]="category">
+        {{ category === 'All' ? 'All Categories' : category }}
+      </option>
+    </select>
+
+    <select
+      [(ngModel)]="statusFilter"
+      (ngModelChange)="applyFilters()"
+    >
+      <option value="All">All Status</option>
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
+    </select>
+
+    <button class="btn-reset" (click)="clearFilters()">
+      <i class="bi bi-arrow-counterclockwise"></i>
+      Reset
+    </button>
+
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading-box" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading courses...</p>
+  </div>
+
+  <!-- COURSE GRID -->
+  <div class="course-grid" *ngIf="!loading">
+
+    <div
+      class="course-card"
+      *ngFor="let course of paginatedCourses"
+    >
+
+      <div class="card-top">
+        <div class="course-icon" [ngClass]="getColorClass(course.color)">
+          <i class="bi" [ngClass]="course.icon"></i>
+        </div>
+
+        <span class="course-badge">
+          {{ course.badge || course.category }}
+        </span>
+
+        <div class="more-actions">  
+          <button title="Delete" (click)="confirmDelete(course)">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="course-content">
+
+        <div class="course-code">{{ course.code }}</div>
+
+        <h2>{{ course.title }}</h2>
+
+        <h4>{{ course.fullName }}</h4>
+
+        <p class="course-description">
+          {{ course.description }}
+        </p>
+
+        <div class="course-meta">
+
+          <span>
+            <i class="bi bi-clock"></i>
+            {{ course.duration }}
+          </span>
+
+          <span>
+            <i class="bi bi-journal-bookmark"></i>
+            {{ course.level }}
+          </span>
+
+        </div>
+
+        <div class="course-bottom">
+
+          <div class="course-price">
+            <span>Course Price</span>
+            <strong>
+              {{ course.price | currency:'INR':'symbol':'1.0-0' }}
+            </strong>
+          </div>
+
+          <span
+            class="status-badge"
+            [class.active]="course.status === 'Active'"
+            [class.inactive]="course.status === 'Inactive'"
+          >
+            {{ course.status }}
+          </span>
+
+        </div>
+
+        <div class="card-actions">
+          <button class="edit-btn" (click)="openEditModal(course)">
+            <i class="bi bi-pencil"></i> Edit Course
+          </button>
+
+          <button
+            class="status-btn"
+            (click)="toggleStatus(course)"
+            [title]="'Change status'"
+          >
+            <i class="bi bi-toggle-on" *ngIf="course.status === 'Active'"></i>
+            <i class="bi bi-toggle-off" *ngIf="course.status === 'Inactive'"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" *ngIf="filteredCourses.length === 0">
+      <i class="bi bi-journal-x"></i>
+      <h3>No Courses Found</h3>
+      <p>Try changing your search or add a new course.</p>
+      <button class="btn-primary" (click)="openCreateModal()">
+        <i class="bi bi-plus-lg"></i> Add Course
+      </button>
+    </div>
+
+  </div>
+
+  <!-- PAGINATION -->
+  <div class="pagination" *ngIf="!loading && filteredCourses.length">
+
+    <span>
+      Showing {{ startRecord }}–{{ endRecord }}
+      of {{ filteredCourses.length }} courses
+    </span>
+
+    <div class="pagination-buttons">
+
+      <button
+        [disabled]="currentPage === 1"
+        (click)="changePage(currentPage - 1)"
+      >
+        <i class="bi bi-chevron-left"></i>
+      </button>
+
+      <button
+        *ngFor="let page of [].constructor(totalPages); let i = index"
+        [class.current]="currentPage === i + 1"
+        (click)="changePage(i + 1)"
+      >
+        {{ i + 1 }}
+      </button>
+
+      <button
+        [disabled]="currentPage === totalPages"
+        (click)="changePage(currentPage + 1)"
+      >
+        <i class="bi bi-chevron-right"></i>
+      </button>
+
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- CREATE / EDIT / VIEW MODAL -->
+<!-- ================================= -->
+
+<div
+  class="modal-overlay"
+  *ngIf="modalMode"
+  (click)="closeModal()"
+>
+  <div class="course-modal" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <div>
+        <span class="eyebrow">COURSE MANAGEMENT</span>
+        <h2>
+          {{
+            modalMode === 'create' ? 'Add New Course' :
+            modalMode === 'edit' ? 'Edit Course' : 'Course Details'
+          }}
+        </h2>
+      </div>
+
+      <button class="close-btn" (click)="closeModal()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+
+      <form #courseNgForm="ngForm" (ngSubmit)="saveCourse()">
+
+        <fieldset [disabled]="modalMode === 'view'">
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label>Course Code <span>*</span></label>
+              <input
+                type="text"
+                name="code"
+                [(ngModel)]="courseForm.code"
+                placeholder="e.g. ADCA"
+                required
+                maxlength="20"
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Course Title <span>*</span></label>
+              <input
+                type="text"
+                name="title"
+                [(ngModel)]="courseForm.title"
+                placeholder="e.g. Advanced Diploma"
+                required
+              >
+            </div>
+
+            <div class="form-group full">
+              <label>Full Course Name <span>*</span></label>
+              <input
+                type="text"
+                name="fullName"
+                [(ngModel)]="courseForm.fullName"
+                placeholder="Advanced Diploma in Computer Applications"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Category</label>
+              <select name="category" [(ngModel)]="courseForm.category">
+                <option value="Diploma">Diploma</option>
+                <option value="Certificate">Certificate</option>
+                <option value="Professional">Professional</option>
+                <option value="Short Term">Short Term</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Badge</label>
+              <input
+                name="badge"
+                [(ngModel)]="courseForm.badge"
+                placeholder="POPULAR DIPLOMA"
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Course Duration <span>*</span></label>
+              <input
+                name="duration"
+                [(ngModel)]="courseForm.duration"
+                placeholder="12 Months"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Course Level</label>
+              <select name="level" [(ngModel)]="courseForm.level">
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+                <option>Practical</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Course Price (₹) <span>*</span></label>
+              <input
+                type="number"
+                name="price"
+                [(ngModel)]="courseForm.price"
+                min="0"
+                step="0.01"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Status</label>
+              <select name="status" [(ngModel)]="courseForm.status">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Course Icon</label>
+              <select name="icon" [(ngModel)]="courseForm.icon">
+                <option *ngFor="let icon of icons" [value]="icon">
+                  {{ icon }}
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Icon Color</label>
+              <select name="color" [(ngModel)]="courseForm.color">
+                <option value="purple">Purple</option>
+                <option value="blue">Blue</option>
+                <option value="orange">Orange</option>
+                <option value="green">Green</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label>Course Description <span>*</span></label>
+              <textarea
+                name="description"
+                [(ngModel)]="courseForm.description"
+                rows="3"
+                placeholder="Write course description..."
+                required
+              ></textarea>
+            </div>
+
+            <!-- SYLLABUS -->
+            <div class="form-group full syllabus-group">
+
+              <div class="syllabus-heading">
+                <label>Course Syllabus / Modules</label>
+
+                <button type="button" class="add-module"
+                  (click)="addSyllabus()">
+                  <i class="bi bi-plus"></i> Add Module
+                </button>
+              </div>
+
+              <div
+                class="module-row"
+                *ngFor="let module of courseForm.syllabus; let i = index"
+              >
+                <span>{{ i + 1 }}.</span>
+
+                <input
+                  type="text"
+                  [name]="'module' + i"
+                  [(ngModel)]="courseForm.syllabus[i]"
+                  placeholder="Enter module name"
+                >
+
+                <button
+                  type="button"
+                  class="remove-module"
+                  (click)="removeSyllabus(i)"
+                >
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+
+              <p class="field-hint" *ngIf="!courseForm.syllabus.length">
+                No syllabus modules added yet.
+              </p>
+
+            </div>
+
+          </div>
+
+        </fieldset>
+
+        <div class="modal-footer">
+
+          <button type="button" class="btn-cancel" (click)="closeModal()">
+            {{ modalMode === 'view' ? 'Close' : 'Cancel' }}
+          </button>
+
+          <button
+            *ngIf="modalMode !== 'view'"
+            type="submit"
+            class="btn-primary"
+            [disabled]="saving || !courseNgForm.valid"
+          >
+            <i class="bi bi-check-lg"></i>
+            {{ saving ? 'Saving...' :
+              modalMode === 'edit' ? 'Update Course' : 'Save Course' }}
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ================================= -->
+<!-- DELETE CONFIRMATION -->
+<!-- ================================= -->
+
+<div class="modal-overlay" *ngIf="showDeleteModal">
+
+  <div class="delete-modal">
+
+    <div class="delete-icon">
+      <i class="bi bi-trash3"></i>
+    </div>
+
+    <h2>Delete Course?</h2>
+
+    <p>
+      Are you sure you want to delete
+      <strong>{{ deletingCourse?.title }}</strong>?
+      This action cannot be undone.
+    </p>
+
+    <div class="delete-actions">
+      <button class="btn-cancel" (click)="cancelDelete()">
+        Cancel
+      </button>
+
+      <button class="btn-delete" (click)="deleteCourse()">
+        Yes, Delete
+      </button>
+    </div>
+
+  </div>
+
+</div>

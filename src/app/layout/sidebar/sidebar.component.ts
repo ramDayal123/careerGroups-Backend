@@ -31,8 +31,8 @@ export class SidebarComponent {
         { label: 'Dashboard', icon: 'bi-grid-1x2-fill', route: 'dashboard' },
         { label: 'Home Page', icon: 'bi-house-door', route: '/admin/home' },
         { label: 'About Us', icon: 'bi-building', route: '/admin/about' },
-        { label: 'Courses', icon: 'bi-journal-bookmark', route: '/admin/courses' },
-        { label: 'Certificates', icon: 'bi-award', route: '/admin/certificates' },
+        { label: 'Courses', icon: 'bi-journal-bookmark', route: '/allCourses' },
+        { label: 'Certificates', icon: 'bi-award', route: '/certificates' },
         { label: 'Students', icon: 'bi-people', route: '/admin/stud-details' },
      
         { label: 'Blog', icon: 'bi-file-earmark-text', route: '/admin/blog' },
