@@ -1,4 +1,11 @@
+// export const environment = {
+//   production: false,
+//   baseUrl: 'http://localhost:5000/api'
+// };
+
+
+
 export const environment = {
-  production: false,
-  baseUrl: 'http://localhost:5000/api'
+  production: true,
+  apiUrl: 'https://api.careergroups.in/api'
 };
