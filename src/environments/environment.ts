@@ -7,6 +7,7 @@
 
 export const environment = {
   production: true,
-  baseUrl: 'https://api.careergroups.in/api',
-  apiUrl: 'https://api.careergroups.in/api'
+  baseUrl: 'https://backendapi.careergroups.in/api',
+  apiUrl: 'https://backendapi.careergroups.in/api'
+  
 };

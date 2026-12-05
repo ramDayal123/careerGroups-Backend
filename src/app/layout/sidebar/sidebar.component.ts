@@ -33,7 +33,7 @@ export class SidebarComponent {
         { label: 'About Us', icon: 'bi-building', route: '/admin/about' },
         { label: 'Courses', icon: 'bi-journal-bookmark', route: '/allCourses' },
         { label: 'Certificates', icon: 'bi-award', route: '/certificates' },
-        { label: 'Students', icon: 'bi-people', route: '/admin/stud-details' },
+        { label: 'Students', icon: 'bi-people', route: '/student-details' },
      
         { label: 'Blog', icon: 'bi-file-earmark-text', route: '/admin/blog' },
         { label: 'Contact Messages', icon: 'bi-chat-left-text', route: '/admin/contact' },

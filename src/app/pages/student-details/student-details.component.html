@@ -1,0 +1,614 @@
+
+<div class="container-fluid student-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <span class="subtitle">ADMIN PANEL / ADMISSION</span>
+      <h2>Student Admission Form</h2>
+      <p>Register a new student in Career Groups Of Computer Education.</p>
+    </div>
+
+    <div class="header-icon">
+      <i class="bi bi-mortarboard-fill"></i>
+    </div>
+  </div>
+
+  <!-- ADMISSION FORM -->
+  <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+
+    <!-- PERSONAL DETAILS -->
+    <div class="form-card">
+
+      <div class="card-heading">
+        <div class="heading-icon">
+          <i class="bi bi-person-fill"></i>
+        </div>
+
+        <div>
+          <h5>Personal Details</h5>
+          <p>Enter student personal information</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+
+        <div class="col-md-4">
+          <label>Student Name *</label>
+          <input type="text" class="form-control"
+            formControlName="studentName"
+            placeholder="Enter student name">
+        </div>
+
+        <div class="col-md-4">
+          <label>Father's Name *</label>
+          <input type="text" class="form-control"
+            formControlName="fatherName"
+            placeholder="Enter father's name">
+        </div>
+
+        <div class="col-md-4">
+          <label>Mother's Name</label>
+          <input type="text" class="form-control"
+            formControlName="motherName"
+            placeholder="Enter mother's name">
+        </div>
+
+        <div class="col-md-4">
+          <label>Email Address *</label>
+          <input type="email" class="form-control"
+            formControlName="email"
+            placeholder="example@gmail.com">
+        </div>
+
+        <div class="col-md-4">
+          <label>Mobile Number *</label>
+          <input type="tel" class="form-control"
+            formControlName="mobile"
+            placeholder="10 digit mobile number">
+        </div>
+
+        <div class="col-md-4">
+          <label>Alternate Mobile</label>
+          <input type="tel" class="form-control"
+            formControlName="alternateMobile"
+            placeholder="Alternate mobile number">
+        </div>
+
+        <div class="col-md-4">
+          <label>Gender *</label>
+          <select class="form-select" formControlName="gender">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label>Date of Birth *</label>
+          <input type="date" class="form-control"
+            formControlName="dateOfBirth">
+        </div>
+
+        <div class="col-md-4">
+          <label>Qualification</label>
+          <input type="text" class="form-control"
+            formControlName="qualification"
+            placeholder="e.g. 12th Pass">
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ADDRESS DETAILS -->
+    <div class="form-card">
+
+      <div class="card-heading">
+        <div class="heading-icon">
+          <i class="bi bi-geo-alt-fill"></i>
+        </div>
+
+        <div>
+          <h5>Address Details</h5>
+          <p>Enter student's current address</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+
+        <div class="col-md-12">
+          <label>Full Address *</label>
+          <textarea class="form-control"
+            rows="3"
+            formControlName="address"
+            placeholder="Enter full address"></textarea>
+        </div>
+
+        <div class="col-md-4">
+          <label>City</label>
+          <input type="text" class="form-control"
+            formControlName="city">
+        </div>
+
+        <div class="col-md-4">
+          <label>State</label>
+          <input type="text" class="form-control"
+            formControlName="state">
+        </div>
+
+        <div class="col-md-4">
+          <label>PIN Code</label>
+          <input type="text" class="form-control"
+            formControlName="pincode">
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- COURSE DETAILS -->
+    <div class="form-card">
+
+      <div class="card-heading">
+        <div class="heading-icon">
+          <i class="bi bi-book-fill"></i>
+        </div>
+
+        <div>
+          <h5>Course & Admission Details</h5>
+          <p>Enter course and admission information</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+
+        <div class="col-md-4">
+          <label>Course *</label>
+          <select class="form-select" formControlName="course">
+            <option value="">Select Course</option>
+            <option value="ADCA">ADCA</option>
+            <option value="DCA">DCA</option>
+            <option value="ADC">ADC</option>
+            <option value="Tally">Tally</option>
+            <option value="MS Office">MS Office</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label>Duration *</label>
+          <select class="form-select" formControlName="duration">
+            <option value="">Select Duration</option>
+            <option value="3 Months">3 Months</option>
+            <option value="6 Months">6 Months</option>
+            <option value="12 Months">12 Months</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label>Admission Date *</label>
+          <input type="date" class="form-control"
+            formControlName="admissionDate">
+        </div>
+
+        <div class="col-md-4">
+          <label>Joining Date</label>
+          <input type="date" class="form-control"
+            formControlName="joiningDate">
+        </div>
+
+        <div class="col-md-4">
+          <label>Course End Date</label>
+          <input type="date" class="form-control"
+            formControlName="endDate">
+        </div>
+
+        <div class="col-md-4">
+          <label>Student Status</label>
+          <select class="form-select" formControlName="status">
+            <option value="Active">Active</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div class="col-md-12">
+          <label>Training Center</label>
+          <input type="text" class="form-control"
+            formControlName="trainingCenter">
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- PHOTO DETAILS -->
+    <div class="form-card">
+
+      <div class="card-heading">
+        <div class="heading-icon">
+          <i class="bi bi-camera-fill"></i>
+        </div>
+
+        <div>
+          <h5>Student Photograph</h5>
+          <p>Upload student's passport-size photograph</p>
+        </div>
+      </div>
+
+      <div class="row align-items-center">
+
+        <div class="col-md-3">
+          <div class="photo-preview">
+
+            <img *ngIf="selectedPhoto"
+              [src]="selectedPhoto"
+              alt="Student Photo">
+
+            <i *ngIf="!selectedPhoto"
+              class="bi bi-person-fill"></i>
+
+          </div>
+        </div>
+
+        <div class="col-md-9">
+          <label>Upload Photograph</label>
+
+          <input type="file"
+            class="form-control"
+            accept="image/*"
+            (change)="onPhotoSelected($event)">
+
+          <small>JPG, PNG – Maximum 1.5 MB</small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- FORM BUTTONS -->
+    <div class="form-actions">
+
+      <button type="button"
+        class="btn btn-light"
+        (click)="resetForm()">
+
+        <i class="bi bi-arrow-counterclockwise"></i>
+        Reset
+
+      </button>
+
+      <button type="submit"
+        class="btn btn-primary"
+        [disabled]="loading">
+
+        <i class="bi bi-check-circle-fill"></i>
+
+        {{ loading ? 'Saving...' : 'Submit Admission' }}
+
+      </button>
+
+    </div>
+
+  </form>
+
+  <!-- STUDENT MANAGEMENT TABLE -->
+  <div class="form-card student-list-card">
+
+    <!-- TABLE HEADER -->
+    <div class="student-table-heading">
+
+      <div class="card-heading">
+        <div class="heading-icon">
+          <i class="bi bi-people-fill"></i>
+        </div>
+
+        <div>
+          <h5>Student Management</h5>
+          <p>View, search, filter and manage admitted students</p>
+        </div>
+      </div>
+
+      <button type="button"
+        class="btn btn-outline-primary"
+        (click)="getStudents()"
+        [disabled]="tableLoading">
+
+        <i class="bi bi-arrow-clockwise"></i>
+        Refresh
+
+      </button>
+
+    </div>
+
+    <!-- SEARCH AND FILTERS -->
+    <div class="row g-3 student-filters">
+
+      <div class="col-lg-4 col-md-6">
+        <label>Search Student</label>
+
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-search"></i>
+          </span>
+
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Search name, registration no, mobile..."
+            [value]="searchText"
+            (input)="onSearch($event)">
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <label>Filter by Course</label>
+
+        <select class="form-select"
+          [value]="selectedCourse"
+          (change)="onCourseChange($event)">
+
+          <option value="">All Courses</option>
+          <option value="ADCA">ADCA</option>
+          <option value="DCA">DCA</option>
+          <option value="ADC">ADC</option>
+          <option value="Tally">Tally</option>
+          <option value="MS Office">MS Office</option>
+
+        </select>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <label>Filter by Status</label>
+
+        <select class="form-select"
+          [value]="selectedStatus"
+          (change)="onStatusChange($event)">
+
+          <option value="">All Status</option>
+          <option value="Active">Active</option>
+          <option value="Pending">Pending</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+
+        </select>
+      </div>
+
+      <div class="col-lg-2 col-md-6 d-flex align-items-end">
+
+        <button type="button"
+          class="btn btn-light border w-100"
+          (click)="resetFilters()">
+
+          <i class="bi bi-x-circle"></i>
+          Clear Filters
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- RECORD COUNT -->
+    <div class="table-info-bar">
+
+      <span>
+        Total Students:
+        <strong>{{ students.length }}</strong>
+      </span>
+
+      <span>
+        Filtered Records:
+        <strong>{{ filteredStudents.length }}</strong>
+      </span>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-responsive">
+
+      <table class="table table-hover align-middle student-table">
+
+        <thead>
+          <tr>
+            <th>Sr.</th>
+            <th>Photo</th>
+            <th>Registration No.</th>
+            <th>Student Name</th>
+            <th>Father Name</th>
+            <th>Mobile</th>
+            <th>Course</th>
+            <th>Admission Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <!-- LOADING -->
+          <tr *ngIf="tableLoading">
+            <td colspan="10" class="text-center py-4">
+              <span class="spinner-border spinner-border-sm"></span>
+              Loading students...
+            </td>
+          </tr>
+
+          <!-- STUDENT RECORDS -->
+          <tr *ngFor="let student of paginatedStudents; let i = index">
+
+            <td>
+              {{ (currentPage - 1) * pageSize + i + 1 }}
+            </td>
+
+            <td>
+              <img
+                *ngIf="student.photo"
+                [src]="student.photo"
+                class="student-table-photo"
+                alt="Student">
+
+              <div *ngIf="!student.photo"
+                class="student-no-photo">
+                <i class="bi bi-person-fill"></i>
+              </div>
+            </td>
+
+            <td>
+              <strong>{{ student.registrationNo || '-' }}</strong>
+            </td>
+
+            <td>{{ student.studentName || '-' }}</td>
+
+            <td>{{ student.fatherName || '-' }}</td>
+
+            <td>{{ student.mobile || '-' }}</td>
+
+            <td>{{ student.course || '-' }}</td>
+
+            <td>{{ student.admissionDate | date:'dd-MM-yyyy' }}</td>
+
+            <td>
+              <span class="status-badge"
+                [ngClass]="{
+                  'status-active': student.status === 'Active',
+                  'status-pending': student.status === 'Pending',
+                  'status-completed': student.status === 'Completed',
+                  'status-cancelled': student.status === 'Cancelled'
+                }">
+
+                {{ student.status || 'Pending' }}
+
+              </span>
+            </td>
+
+            <td>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                title="Delete Student"
+                (click)="deleteStudent(student._id || student.id)">
+
+                <i class="bi bi-trash-fill"></i>
+
+              </button>
+            </td>
+
+          </tr>
+
+          <!-- NO RECORDS -->
+          <tr *ngIf="!tableLoading && filteredStudents.length === 0">
+
+            <td colspan="10" class="text-center py-5">
+
+              <i class="bi bi-inbox empty-icon"></i>
+
+              <h6 class="mt-2">No Students Found</h6>
+
+              <p class="text-muted mb-0">
+                No student records match your search or filters.
+              </p>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination-section"
+      *ngIf="!tableLoading && filteredStudents.length > 0">
+
+      <div class="pagination-left">
+
+        <label>Show</label>
+
+        <select class="form-select form-select-sm"
+          [value]="pageSize"
+          (change)="onPageSizeChange($event)">
+
+          <option *ngFor="let size of pageSizeOptions"
+            [value]="size">
+            {{ size }}
+          </option>
+
+        </select>
+
+        <span>entries</span>
+
+      </div>
+
+      <div class="pagination-info">
+
+        Showing
+        <strong>{{ startRecord }}</strong>
+        to
+        <strong>{{ endRecord }}</strong>
+        of
+        <strong>{{ filteredStudents.length }}</strong>
+        entries
+
+      </div>
+
+      <nav aria-label="Student table pagination">
+
+        <ul class="pagination pagination-sm mb-0">
+
+          <li class="page-item"
+            [class.disabled]="currentPage === 1">
+
+            <button type="button"
+              class="page-link"
+              (click)="goToPage(currentPage - 1)"
+              [disabled]="currentPage === 1">
+
+              Previous
+
+            </button>
+
+          </li>
+
+          <li class="page-item"
+            *ngFor="let page of pages"
+            [class.active]="currentPage === page">
+
+            <button type="button"
+              class="page-link"
+              (click)="goToPage(page)">
+
+              {{ page }}
+
+            </button>
+
+          </li>
+
+          <li class="page-item"
+            [class.disabled]="currentPage === totalPages">
+
+            <button type="button"
+              class="page-link"
+              (click)="goToPage(currentPage + 1)"
+              [disabled]="currentPage === totalPages">
+
+              Next
+
+            </button>
+
+          </li>
+
+        </ul>
+
+      </nav>
+
+    </div>
+
+  </div>
+
+</div>
