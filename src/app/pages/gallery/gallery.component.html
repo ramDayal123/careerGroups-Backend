@@ -1,0 +1,485 @@
+
+<div class="container-fluid gallery-admin">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <span class="page-subtitle">ADMIN PANEL / CONTENT MANAGEMENT</span>
+      <h2>Gallery Management</h2>
+      <p>Manage events, students, classrooms and certificates photos.</p>
+    </div>
+
+    <div class="header-icon">
+      <i class="bi bi-images"></i>
+    </div>
+  </div>
+
+  <!-- ALERT MESSAGE -->
+  <div
+    *ngIf="message"
+    class="alert"
+    [ngClass]="'alert-' + messageType">
+    {{ message }}
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="row g-3 stats-row">
+
+    <div class="col-xl-3 col-md-6">
+      <div class="stat-card">
+        <div class="stat-icon blue">
+          <i class="bi bi-images"></i>
+        </div>
+        <div>
+          <h3>{{ galleries.length }}</h3>
+          <span>Total Images</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+      <div class="stat-card">
+        <div class="stat-icon green">
+          <i class="bi bi-calendar-event"></i>
+        </div>
+        <div>
+          <h3>{{ totalEvents }}</h3>
+          <span>Events</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+      <div class="stat-card">
+        <div class="stat-icon purple">
+          <i class="bi bi-people"></i>
+        </div>
+        <div>
+          <h3>{{ totalStudents }}</h3>
+          <span>Students</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+      <div class="stat-card">
+        <div class="stat-icon orange">
+          <i class="bi bi-mortarboard"></i>
+        </div>
+        <div>
+          <h3>{{ totalCertificates }}</h3>
+          <span>Certificates</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ADD / EDIT FORM -->
+  <div class="content-card mb-4">
+
+    <div class="card-heading">
+      <div>
+        <h4>
+          <i class="bi bi-cloud-arrow-up-fill"></i>
+          {{ isEditMode ? 'Update Gallery Image' : 'Add New Gallery Image' }}
+        </h4>
+        <p>Add and manage institute gallery photos.</p>
+      </div>
+
+      <span class="form-badge">
+        {{ isEditMode ? 'EDIT MODE' : 'NEW IMAGE' }}
+      </span>
+    </div>
+
+    <form (ngSubmit)="saveGallery()" #galleryNgForm="ngForm">
+
+      <div class="row g-4">
+
+        <!-- IMAGE UPLOAD -->
+        <div class="col-lg-4">
+
+          <label class="form-label">Gallery Image *</label>
+
+          <div class="upload-box">
+
+            <img
+              *ngIf="imagePreview"
+              [src]="imagePreview"
+              class="image-preview"
+              alt="Gallery preview">
+
+            <div
+              *ngIf="!imagePreview"
+              class="upload-placeholder">
+
+              <i class="bi bi-cloud-arrow-up"></i>
+
+              <h6>Upload Gallery Image</h6>
+
+              <p>JPG, PNG, WEBP (Maximum 1.5 MB)</p>
+
+            </div>
+
+            <label class="upload-button">
+
+              <i class="bi bi-image me-2"></i>
+
+              {{ imagePreview ? 'Change Image' : 'Choose Image' }}
+
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                (change)="onImageSelected($event)"
+                hidden>
+
+            </label>
+
+          </div>
+
+        </div>
+
+        <!-- FORM FIELDS -->
+        <div class="col-lg-8">
+
+          <div class="row g-3">
+
+            <div class="col-md-6">
+
+              <label class="form-label">Image Title *</label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="title"
+                [(ngModel)]="galleryForm.title"
+                placeholder="Enter image title"
+                required>
+
+            </div>
+
+            <div class="col-md-6">
+
+              <label class="form-label">Category *</label>
+
+              <select
+                class="form-select"
+                name="category"
+                [(ngModel)]="galleryForm.category"
+                required>
+
+                <option value="Events">Events</option>
+                <option value="Students">Students</option>
+                <option value="Classroom">Classroom</option>
+                <option value="Certificates">Certificates</option>
+
+              </select>
+
+            </div>
+
+            <div class="col-md-6">
+
+              <label class="form-label">Event Date</label>
+
+              <input
+                type="date"
+                class="form-control"
+                name="eventDate"
+                [(ngModel)]="galleryForm.eventDate">
+
+            </div>
+
+            <div class="col-md-6">
+
+              <label class="form-label">Status</label>
+
+              <select
+                class="form-select"
+                name="status"
+                [(ngModel)]="galleryForm.status">
+
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+
+              </select>
+
+            </div>
+
+            <div class="col-12">
+
+              <label class="form-label">Description</label>
+
+              <textarea
+                class="form-control"
+                rows="3"
+                name="description"
+                [(ngModel)]="galleryForm.description"
+                placeholder="Write image description...">
+              </textarea>
+
+            </div>
+
+            <div class="col-12">
+
+              <label class="featured-option">
+
+                <input
+                  type="checkbox"
+                  name="isFeatured"
+                  [(ngModel)]="galleryForm.isFeatured">
+
+                <span>
+                  <i class="bi bi-star-fill"></i>
+                  Show as Featured Image
+                </span>
+
+              </label>
+
+            </div>
+
+            <div class="col-12 d-flex gap-2 flex-wrap">
+
+              <button
+                type="submit"
+                class="btn btn-primary-custom"
+                [disabled]="submitting">
+
+                <i
+                  class="bi"
+                  [ngClass]="isEditMode ? 'bi-check-circle' : 'bi-plus-circle'">
+                </i>
+
+                {{
+                  submitting
+                    ? 'Please wait...'
+                    : isEditMode
+                      ? 'Update Image'
+                      : 'Save Gallery Image'
+                }}
+
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-light-custom"
+                (click)="resetForm()">
+
+                <i class="bi bi-arrow-counterclockwise"></i>
+                Reset
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- GALLERY LIST -->
+  <div class="content-card">
+
+    <div class="card-heading gallery-list-heading">
+
+      <div>
+        <h4>
+          <i class="bi bi-grid-fill"></i>
+          All Gallery Images
+        </h4>
+
+        <p>View, search, edit and delete gallery images.</p>
+      </div>
+
+      <span class="total-badge">
+        {{ filteredGalleries.length }} Images
+      </span>
+
+    </div>
+
+    <!-- FILTERS -->
+    <div class="row g-3 filter-row">
+
+      <div class="col-lg-5">
+
+        <div class="search-box">
+
+          <i class="bi bi-search"></i>
+
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="searchText"
+            placeholder="Search image title...">
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-4">
+
+        <select
+          class="form-select"
+          [(ngModel)]="selectedCategory">
+
+          <option value="All">All Categories</option>
+
+          <option
+            *ngFor="let category of categories"
+            [value]="category">
+
+            {{ category }}
+
+          </option>
+
+        </select>
+
+      </div>
+
+      <div class="col-lg-3">
+
+        <select
+          class="form-select"
+          [(ngModel)]="selectedStatus">
+
+          <option value="All">All Status</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading-box" *ngIf="loading">
+
+      <div class="spinner-border text-primary"></div>
+
+      <p>Loading gallery images...</p>
+
+    </div>
+
+    <!-- GALLERY GRID -->
+    <div class="row g-4 gallery-grid" *ngIf="!loading">
+
+      <div
+        class="col-xl-3 col-lg-4 col-md-6"
+        *ngFor="let item of filteredGalleries; trackBy: trackById">
+
+        <div class="gallery-item">
+
+          <div class="gallery-image">
+
+            <img
+              [src]="item.image"
+              [alt]="item.title">
+
+            <span class="category-badge">
+              {{ item.category }}
+            </span>
+
+            <span
+              class="featured-badge"
+              *ngIf="item.isFeatured">
+
+              <i class="bi bi-star-fill"></i>
+              Featured
+
+            </span>
+
+          </div>
+
+          <div class="gallery-details">
+
+            <div class="d-flex justify-content-between align-items-center gap-2">
+
+              <h6>{{ item.title }}</h6>
+
+              <span
+                class="status-badge"
+                [ngClass]="item.status === 'Active' ? 'active' : 'inactive'">
+
+                {{ item.status }}
+
+              </span>
+
+            </div>
+
+            <p>
+              {{ item.description || 'No description available.' }}
+            </p>
+
+            <div class="gallery-meta">
+
+              <span>
+
+                <i class="bi bi-calendar3"></i>
+
+                {{
+                  item.eventDate
+                    ? (item.eventDate | date:'dd MMM yyyy')
+                    : 'No date'
+                }}
+
+              </span>
+
+            </div>
+
+            <div class="gallery-actions">
+
+              <button
+                type="button"
+                class="action-btn edit-btn"
+                (click)="editGallery(item)">
+
+                <i class="bi bi-pencil-square"></i>
+                Edit
+
+              </button>
+
+              <button
+                type="button"
+                class="action-btn delete-btn"
+                (click)="deleteGallery(item._id)">
+
+                <i class="bi bi-trash3"></i>
+                Delete
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div
+        class="col-12"
+        *ngIf="filteredGalleries.length === 0">
+
+        <div class="empty-state">
+
+          <i class="bi bi-images"></i>
+
+          <h5>No Gallery Images Found</h5>
+
+          <p>Add a new image or change your search filters.</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -586,10 +586,7 @@ export class AllCertificateComponent implements OnInit {
     this.apiError = '';
     this.successMessage = '';
 
-    this.api.delete(
-      `${this.DELETE_API}/${id}`
-    ).subscribe({
-
+    this.api.delete(`${this.DELETE_API}/${id}`).subscribe({
       next: (response: any) => {
         this.successMessage =
           response?.message || 'Certificate deleted successfully.';

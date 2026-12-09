@@ -22,17 +22,21 @@ export class StudentDetailsComponent implements OnInit {
 
   loading = false;
   tableLoading = false;
-  selectedPhoto: string = '';
 
-  // Student list
+  selectedPhoto = '';
+
   students: any[] = [];
 
-  // Search and filters
+  // EDIT MODE
+  isEditMode = false;
+  editingStudentId: string | null = null;
+
+  // SEARCH AND FILTERS
   searchText = '';
   selectedCourse = '';
   selectedStatus = '';
 
-  // Pagination
+  // PAGINATION
   currentPage = 1;
   pageSize = 5;
   pageSizeOptions = [5, 10, 25, 50];
@@ -89,12 +93,14 @@ export class StudentDetailsComponent implements OnInit {
 
   }
 
-  // LOAD DATA WHEN COMPONENT OPENS
   ngOnInit(): void {
     this.getStudents();
   }
 
+  // ==================================
   // PHOTO UPLOAD
+  // ==================================
+
   onPhotoSelected(event: Event): void {
 
     const input = event.target as HTMLInputElement;
@@ -133,7 +139,10 @@ export class StudentDetailsComponent implements OnInit {
 
   }
 
-  // ADD STUDENT API
+  // ==================================
+  // ADD / UPDATE STUDENT
+  // ==================================
+
   onSubmit(): void {
 
     if (this.studentForm.invalid) {
@@ -145,45 +154,99 @@ export class StudentDetailsComponent implements OnInit {
       return;
     }
 
+    if (this.loading) {
+      return;
+    }
+
     this.loading = true;
 
-    this.api.post('/addStudent', this.studentForm.value).subscribe({
+    const studentData = this.studentForm.getRawValue();
 
-      next: (response: any) => {
+    // UPDATE STUDENT
+    if (this.isEditMode && this.editingStudentId) {
 
-        const registrationNo =
-          response?.data?.registrationNo || '';
+      this.api.put(
+        `/student/updateStudent/${this.editingStudentId}`,
+        studentData
+      ).subscribe({
 
-        alert(
-          `Admission successful!\nRegistration No: ${registrationNo}`
-        );
+        next: (response: any) => {
 
-        this.resetForm();
+          alert(
+            response?.message || 'Student updated successfully'
+          );
 
-        // Refresh table
-        this.getStudents();
+          this.resetForm();
+          this.getStudents();
 
-        this.loading = false;
+          this.loading = false;
 
-      },
+        },
 
-      error: (error) => {
+        error: (error) => {
 
-        console.error('Admission Error:', error);
+          console.error('Update Student Error:', error);
 
-        alert(
-          error.error?.message || 'Something went wrong'
-        );
+          alert(
+            error.error?.message || 'Unable to update student'
+          );
 
-        this.loading = false;
+          this.loading = false;
 
-      }
+        }
 
-    });
+      });
+
+    }
+
+    // ADD NEW STUDENT
+    else {
+
+      this.api.post(
+        '/student/addStudent',
+        studentData
+      ).subscribe({
+
+        next: (response: any) => {
+
+          const registrationNo =
+            response?.data?.registrationNo ||
+            response?.registrationNo ||
+            '';
+
+          alert(
+            `Admission successful!\nRegistration No: ${registrationNo}`
+          );
+
+          this.resetForm();
+          this.getStudents();
+
+          this.loading = false;
+
+        },
+
+        error: (error) => {
+
+          console.error('Add Student Error:', error);
+
+          alert(
+            error.error?.message || 'Unable to add student'
+          );
+
+          this.loading = false;
+
+        }
+
+      });
+
+    }
 
   }
 
-  // GET ALL STUDENTS API
+  // ==================================
+  // GET ALL STUDENTS
+  // ==================================
+
   getStudents(): void {
 
     this.tableLoading = true;
@@ -192,14 +255,16 @@ export class StudentDetailsComponent implements OnInit {
 
       next: (response: any) => {
 
-        // Supports common API response formats
         const records =
           Array.isArray(response) ? response :
           Array.isArray(response?.data) ? response.data :
           Array.isArray(response?.students) ? response.students :
           [];
+
         this.students = records;
+
         this.currentPage = 1;
+
         this.tableLoading = false;
 
       },
@@ -222,7 +287,198 @@ export class StudentDetailsComponent implements OnInit {
 
   }
 
+  // ==================================
+  // EDIT STUDENT
+  // ==================================
+
+  editStudent(student: any): void {
+
+    const id = student?._id || student?.id;
+
+    if (!id) {
+      alert('Student ID not found');
+      return;
+    }
+
+    this.editingStudentId = id.toString();
+
+    this.isEditMode = true;
+
+    // Convert date values for HTML date inputs
+    const formatDate = (value: any): string => {
+
+      if (!value) {
+        return '';
+      }
+
+      const date = new Date(value);
+
+      if (isNaN(date.getTime())) {
+        return '';
+      }
+
+      return date.toISOString().substring(0, 10);
+
+    };
+
+    this.studentForm.patchValue({
+
+      studentName: student.studentName || '',
+      fatherName: student.fatherName || '',
+      motherName: student.motherName || '',
+
+      email: student.email || '',
+      mobile: student.mobile || '',
+      alternateMobile: student.alternateMobile || '',
+
+      gender: student.gender || '',
+
+      dateOfBirth: formatDate(student.dateOfBirth),
+
+      address: student.address || '',
+      city: student.city || '',
+      state: student.state || '',
+      pincode: student.pincode || '',
+      qualification: student.qualification || '',
+
+      course: student.course || '',
+      duration: student.duration || '',
+
+      admissionDate: formatDate(student.admissionDate),
+      joiningDate: formatDate(student.joiningDate),
+      endDate: formatDate(student.endDate),
+
+      trainingCenter:
+        student.trainingCenter ||
+        'Career Groups Of Computer Education',
+
+      photo: student.photo || '',
+
+      status: student.status || 'Active'
+
+    });
+
+    // Display existing photo
+    this.selectedPhoto = student.photo || '';
+
+    // Scroll to admission form
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+
+  }
+
+  // ==================================
+  // DELETE STUDENT
+  // ==================================
+
+  // deleteStudent(id: string): void {
+
+  //   console.log(id)
+  //   if (!id) {
+  //     alert('Student ID not found');
+  //     return;
+  //   }
+
+  //   if (!confirm(
+  //     'Are you sure you want to delete this student?'
+  //   )) {
+  //     return;
+  //   }
+
+  //   this.api.delete(`/student/deleteStudent/${id}`).subscribe({
+      
+
+  //     next: (response: any) => {
+
+  //       alert(
+  //         response?.message || 'Student deleted successfully'
+  //       );
+
+  //       // If deleted student was being edited
+  //       if (this.editingStudentId === id) {
+  //         this.resetForm();
+  //       }
+
+  //       this.getStudents();
+
+  //     },
+
+  //     error: (error) => {
+
+  //       console.error('Delete Student Error:', error);
+
+  //       alert(
+  //         error.error?.message || 'Unable to delete student'
+  //       );
+
+  //     }
+
+  //   });
+
+  // }
+
+
+
+deleteStudent(id: string): void {
+
+  console.log('Student ID:', id);
+
+  if (!id) {
+    alert('Student ID not found');
+    return;
+  }
+
+  if (!confirm('Are you sure you want to delete this student?')) {
+    return;
+  }
+
+  const url = `/student/deleteStudent/${id}`;
+
+  console.log('Delete API URL:', url);
+
+  this.api.delete(url).subscribe({
+
+    next: (response: any) => {
+
+      console.log('Delete Response:', response);
+
+      alert(response?.message || 'Student deleted successfully');
+
+      if (this.editingStudentId === id) {
+        this.resetForm();
+      }
+
+      this.getStudents();
+
+    },
+
+    error: (error) => {
+
+      console.error('Delete API Error:', error);
+      console.error('Status:', error.status);
+      console.error('Error Body:', error.error);
+
+      alert(
+        error.error?.message ||
+        `Delete failed. HTTP Status: ${error.status}`
+      );
+
+    }
+
+  });
+
+}
+
+
+
+  
+
+  // ==================================
   // SEARCH STUDENTS
+  // ==================================
+
   onSearch(event: Event): void {
 
     this.searchText =
@@ -234,7 +490,10 @@ export class StudentDetailsComponent implements OnInit {
 
   }
 
+  // ==================================
   // COURSE FILTER
+  // ==================================
+
   onCourseChange(event: Event): void {
 
     this.selectedCourse =
@@ -244,7 +503,10 @@ export class StudentDetailsComponent implements OnInit {
 
   }
 
+  // ==================================
   // STATUS FILTER
+  // ==================================
+
   onStatusChange(event: Event): void {
 
     this.selectedStatus =
@@ -254,7 +516,10 @@ export class StudentDetailsComponent implements OnInit {
 
   }
 
-  // FILTERED STUDENT LIST
+  // ==================================
+  // FILTERED STUDENTS
+  // ==================================
+
   get filteredStudents(): any[] {
 
     return this.students.filter((student: any) => {
@@ -283,10 +548,14 @@ export class StudentDetailsComponent implements OnInit {
 
   }
 
-  // PAGINATED STUDENT LIST
+  // ==================================
+  // PAGINATION
+  // ==================================
+
   get paginatedStudents(): any[] {
 
-    const startIndex = (this.currentPage - 1) * this.pageSize;
+    const startIndex =
+      (this.currentPage - 1) * this.pageSize;
 
     return this.filteredStudents.slice(
       startIndex,
@@ -295,7 +564,6 @@ export class StudentDetailsComponent implements OnInit {
 
   }
 
-  // TOTAL PAGES
   get totalPages(): number {
 
     return Math.ceil(
@@ -304,7 +572,6 @@ export class StudentDetailsComponent implements OnInit {
 
   }
 
-  // PAGE NUMBERS
   get pages(): number[] {
 
     return Array.from(
@@ -314,7 +581,6 @@ export class StudentDetailsComponent implements OnInit {
 
   }
 
-  // CHANGE PAGE SIZE
   onPageSizeChange(event: Event): void {
 
     this.pageSize = Number(
@@ -325,7 +591,6 @@ export class StudentDetailsComponent implements OnInit {
 
   }
 
-  // GO TO PAGE
   goToPage(page: number): void {
 
     if (page < 1 || page > this.totalPages) {
@@ -336,7 +601,6 @@ export class StudentDetailsComponent implements OnInit {
 
   }
 
-  // FIRST RECORD NUMBER
   get startRecord(): number {
 
     if (this.filteredStudents.length === 0) {
@@ -347,7 +611,6 @@ export class StudentDetailsComponent implements OnInit {
 
   }
 
-  // LAST RECORD NUMBER
   get endRecord(): number {
 
     return Math.min(
@@ -357,70 +620,67 @@ export class StudentDetailsComponent implements OnInit {
 
   }
 
+  // ==================================
   // RESET FILTERS
+  // ==================================
+
   resetFilters(): void {
 
     this.searchText = '';
     this.selectedCourse = '';
     this.selectedStatus = '';
+
     this.currentPage = 1;
 
   }
 
-  // DELETE STUDENT API
-  deleteStudent(id: string): void {
+  // ==================================
+  // RESET FORM / CANCEL EDIT
+  // ==================================
 
-    if (!id) {
-      alert('Student ID not found');
-      return;
-    }
-
-    if (!confirm('Are you sure you want to delete this student?')) {
-      return;
-    }
-
-    this.api.delete(`/deleteStudent/${id}`).subscribe({
-
-      next: (response: any) => {
-
-        alert(
-          response?.message || 'Student deleted successfully'
-        );
-
-        this.getStudents();
-
-      },
-
-      error: (error) => {
-
-        console.error('Delete Student Error:', error);
-
-        alert(
-          error.error?.message || 'Unable to delete student'
-        );
-
-      }
-
-    });
-
-  }
-
-  // RESET ADMISSION FORM
   resetForm(): void {
 
     this.studentForm.reset({
 
-      trainingCenter: 'Career Groups Of Computer Education',
+      studentName: '',
+      fatherName: '',
+      motherName: '',
 
-      admissionDate: new Date().toISOString().substring(0, 10),
+      email: '',
+      mobile: '',
+      alternateMobile: '',
 
-      status: 'Active',
+      gender: '',
+      dateOfBirth: '',
 
-      photo: ''
+      address: '',
+      city: '',
+      state: '',
+      pincode: '',
+      qualification: '',
+
+      course: '',
+      duration: '',
+
+      admissionDate:
+        new Date().toISOString().substring(0, 10),
+
+      joiningDate: '',
+      endDate: '',
+
+      trainingCenter:
+        'Career Groups Of Computer Education',
+
+      photo: '',
+      status: 'Active'
 
     });
 
     this.selectedPhoto = '';
+
+    this.isEditMode = false;
+
+    this.editingStudentId = null;
 
   }
 

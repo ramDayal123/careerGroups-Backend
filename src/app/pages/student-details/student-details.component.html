@@ -272,28 +272,53 @@
     <!-- FORM BUTTONS -->
     <div class="form-actions">
 
-      <button type="button"
-        class="btn btn-light"
-        (click)="resetForm()">
+     
 
-        <i class="bi bi-arrow-counterclockwise"></i>
-        Reset
+<!-- FORM BUTTONS -->
+<div class="form-actions">
 
-      </button>
+  <button
+    type="button"
+    class="btn btn-light"
+    (click)="resetForm()"
+    [disabled]="loading">
 
-      <button type="submit"
-        class="btn btn-primary"
-        [disabled]="loading">
+    <i class="bi bi-arrow-counterclockwise"></i>
+    {{ isEditMode ? 'Cancel Edit' : 'Reset' }}
 
-        <i class="bi bi-check-circle-fill"></i>
+  </button>
 
-        {{ loading ? 'Saving...' : 'Submit Admission' }}
+  <button
+    type="submit"
+    class="btn btn-primary"
+    [disabled]="loading">
 
-      </button>
+    <i class="bi"
+      [ngClass]="isEditMode
+        ? 'bi-pencil-square'
+        : 'bi-check-circle-fill'">
+    </i>
+
+    {{
+      loading
+        ? (isEditMode ? 'Updating...' : 'Saving...')
+        : (isEditMode ? 'Update Student' : 'Submit Admission')
+    }}
+
+  </button>
+
+</div>
+
 
     </div>
 
   </form>
+
+
+
+
+
+
 
   <!-- STUDENT MANAGEMENT TABLE -->
   <div class="form-card student-list-card">
@@ -486,15 +511,31 @@
             </td>
 
             <td>
-              <button
-                type="button"
-                class="btn btn-sm btn-outline-danger"
-                title="Delete Student"
-                (click)="deleteStudent(student._id || student.id)">
+              <div class="d-flex gap-2">
 
-                <i class="bi bi-trash-fill"></i>
+                <!-- EDIT BUTTON -->
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-primary"
+                  title="Edit Student"
+                  (click)="editStudent(student)">
 
-              </button>
+                  <i class="bi bi-pencil-square"></i>
+
+                </button>
+
+                <!-- DELETE BUTTON -->
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger"
+                  title="Delete Student"
+                  (click)="deleteStudent(student._id || student.id)">
+
+                  <i class="bi bi-trash-fill"></i>
+
+                </button>
+
+              </div>
             </td>
 
           </tr>

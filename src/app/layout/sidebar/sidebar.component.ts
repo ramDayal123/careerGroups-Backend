@@ -34,10 +34,9 @@ export class SidebarComponent {
         { label: 'Courses', icon: 'bi-journal-bookmark', route: '/allCourses' },
         { label: 'Certificates', icon: 'bi-award', route: '/certificates' },
         { label: 'Students', icon: 'bi-people', route: '/student-details' },
-     
+        { label: 'Gallery', icon: 'bi-images', route: '/gallery' },
         { label: 'Blog', icon: 'bi-file-earmark-text', route: '/admin/blog' },
         { label: 'Contact Messages', icon: 'bi-chat-left-text', route: '/admin/contact' },
-        { label: 'Settings', icon: 'bi-gear', route: '/admin/settings' }
       ]
     }
   ];
@@ -51,6 +50,6 @@ export class SidebarComponent {
   logout(): void {
     // Replace this with your authentication service's logout method.
     this.navigate.emit();
-    this.router.navigate(['/admin/login']);
+    this.router.navigate(['career']);
   }
 }
