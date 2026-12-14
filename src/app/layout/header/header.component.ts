@@ -14,16 +14,14 @@ import { NavigationEnd, Router } from '@angular/router';
 export class HeaderComponent {
 @Input() sidebarCollapsed = false;  
   @Output() menuToggle = new EventEmitter<void>();
-
   profileDropdownOpen = false;
+
+  constructor(private router: Router) {}
 
   pageTitle = 'Dashboard';
   today = new Date();
   notificationsOpen = false;
 
-  constructor(private router: Router) {
-   
-  }
 
     toggleProfileDropdown(event: MouseEvent): void {
     event.stopPropagation();
@@ -35,12 +33,18 @@ export class HeaderComponent {
     this.profileDropdownOpen = false;
   }
 
-  signOut(): void {
-    this.profileDropdownOpen = false;
 
-    // Change this route to your actual login route if necessary.
-    this.router.navigate(['/login']);
+
+
+  logout(): void {
+
+    localStorage.removeItem('adminToken');
+    localStorage.removeItem('adminLoggedIn');
+
+    window.location.href = 'https://careergroups.in';
+
   }
+
 
   onMenuClick(): void {
     this.menuToggle.emit();

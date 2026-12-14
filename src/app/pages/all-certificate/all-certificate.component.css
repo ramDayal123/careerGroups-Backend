@@ -675,69 +675,120 @@
 .table-responsive {
   width: 100%;
   overflow-x: auto;
+  border: 1px solid #e4eaf3;
+  border-radius: 16px;
+  background: #fff;
+  scrollbar-width: thin;
 }
 
 .records-table {
   width: 100%;
-  border-collapse: collapse;
-  white-space: nowrap;
+  min-width: 900px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
 }
 
 .records-table thead {
-  background: #f6f7fc;
+  background: #f4f6fb;
 }
 
 .records-table th {
-  padding: 14px 12px;
-  color: #8390a5;
-  font-size: 10px;
+  padding: 17px 20px;
+  border-bottom: 1px solid #e4eaf3;
+  color: #66758e;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
   text-align: left;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
+.records-table th:first-child { width: 210px; }
+.records-table th:nth-child(2) { width: 140px; }
+.records-table th:nth-child(3) { width: 190px; }
+.records-table th:last-child { width: 150px; }
+
 .records-table td {
-  padding: 14px 12px;
-  border-bottom: 1px solid #edf0f6;
-  color: #56627a;
-  font-size: 11px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #e9edf4;
+  color: #52617a;
+  font-size: 14px;
+  line-height: 1.55;
+  vertical-align: middle;
+}
+
+.records-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.records-table tbody tr:hover {
+  background: #fbfcff;
 }
 
 .serial-badge,
 .course-badge {
   display: inline-block;
-  padding: 6px 9px;
-  border-radius: 6px;
-  background: #efecff;
-  color: #6554c8;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.serial-badge {
+  color: #192b4d;
   font-weight: 800;
+}
+
+.course-badge {
+  color: #52617a;
+  font-weight: 500;
+  white-space: normal;
 }
 
 .student-cell {
   display: flex;
   align-items: center;
-  gap: 9px;
-  color: #29354d;
+  gap: 14px;
+  color: #172b4d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.student-cell strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .student-cell img,
 .student-avatar {
-  width: 32px;
-  height: 32px;
+  width: 54px;
+  height: 54px;
   flex-shrink: 0;
+  border: 1px solid #e3e8f1;
   border-radius: 50%;
   object-fit: cover;
+  box-shadow: 0 3px 10px rgb(35 48 85 / 8%);
 }
 
 .student-avatar {
   display: grid;
   place-items: center;
-  background: #e9e6ff;
-  color: #6554c8;
+  background: #f0f3fa;
+  color: #74829a;
 }
 
 .row-actions {
   display: flex;
-  gap: 5px;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.row-actions .icon-btn {
+  width: 38px;
+  height: 38px;
+  font-size: 15px;
 }
 
 .table-footer {
@@ -805,6 +856,31 @@
 }
 
 @media (max-width: 560px) {
+  .table-responsive {
+    border-radius: 12px;
+  }
+
+  .records-table th,
+  .records-table td {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .records-table td {
+    font-size: 13px;
+  }
+
+  .student-cell {
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .student-cell img,
+  .student-avatar {
+    width: 44px;
+    height: 44px;
+  }
+
   .page-header {
     align-items: stretch;
     flex-direction: column;

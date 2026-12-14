@@ -35,6 +35,7 @@ export class SidebarComponent {
         { label: 'Certificates', icon: 'bi-award', route: '/certificates' },
         { label: 'Students', icon: 'bi-people', route: '/student-details' },
         { label: 'Gallery', icon: 'bi-images', route: '/gallery' },
+        { label: 'Testimonials', icon: 'bi-chat-left-text', route: '/testimonials' },
         { label: 'Blog', icon: 'bi-file-earmark-text', route: '/admin/blog' },
         { label: 'Contact Messages', icon: 'bi-chat-left-text', route: '/admin/contact' },
       ]

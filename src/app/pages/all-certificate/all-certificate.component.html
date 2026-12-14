@@ -717,28 +717,22 @@
 
     <div class="table-responsive" *ngIf="!loading">
 
-      <table class="records-table">
+      <table class="records-table" aria-label="Certificate records">
 
         <thead>
           <tr>
-            <th>Serial No.</th>
-            <th>Student</th>
-            <th>Student Registration No.</th>
-            <th>Course</th>
-            <th>Issue Date</th>
-            <th>Actions</th>
+            <th scope="col">Student</th>
+            <th scope="col">Certificate ID</th>
+            <th scope="col">Registration No.</th>
+            <th scope="col">Course</th>
+            <th scope="col">Issue Date</th>
+            <th scope="col">Actions</th>
           </tr>
         </thead>
 
         <tbody>
           <tr
              *ngFor="let item of filteredCertificates">
-
-            <td>
-              <span class="serial-badge">
-                {{ item.serialNo }}
-              </span>
-            </td>
 
             <td>
               <div class="student-cell">
@@ -759,6 +753,12 @@
                 <strong>{{ item.studentName }}</strong>
 
               </div>
+            </td>
+
+            <td>
+              <span class="serial-badge">
+                {{ item.serialNo }}
+              </span>
             </td>
 
             <td>{{ item.registrationNo }}</td>

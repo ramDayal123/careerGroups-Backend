@@ -1,0 +1,419 @@
+
+<section class="testimonial-admin">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <span class="page-kicker">ADMIN PANEL</span>
+      <h2>Testimonials Management</h2>
+      <p>Manage student reviews and learning experiences.</p>
+    </div>
+
+    <button class="btn-add" (click)="resetForm()">
+      <i class="bi bi-plus-lg"></i>
+      Add Testimonial
+    </button>
+  </div>
+
+  <!-- MESSAGE -->
+  <div
+    *ngIf="message"
+    class="alert-message"
+    [class.success]="messageType === 'success'"
+    [class.error]="messageType === 'error'">
+
+    <span>{{ message }}</span>
+
+    <button type="button" (click)="message = ''">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon blue">
+        <i class="bi bi-chat-square-quote"></i>
+      </div>
+      <div>
+        <h3>{{ testimonials.length }}</h3>
+        <p>Total Testimonials</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon green">
+        <i class="bi bi-check-circle"></i>
+      </div>
+      <div>
+        <h3>{{ activeTestimonialsCount }}</h3>
+        <p>Active Testimonials</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">
+        <i class="bi bi-patch-check"></i>
+      </div>
+      <div>
+        <h3>{{ verifiedTestimonialsCount }}</h3>
+        <p>Verified Reviews</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ADD / EDIT FORM -->
+  <div class="form-card">
+
+    <div class="card-heading">
+      <div>
+        <h3>
+          <i class="bi bi-pencil-square"></i>
+          {{ isEditing ? 'Update Testimonial' : 'Add New Testimonial' }}
+        </h3>
+        <p>
+          {{ isEditing
+            ? 'Update student testimonial details.'
+            : 'Enter student review details below.' }}
+        </p>
+      </div>
+
+      <span class="form-status">
+        {{ isEditing ? 'EDIT MODE' : 'NEW ENTRY' }}
+      </span>
+    </div>
+
+    <form (ngSubmit)="saveTestimonial()" #testimonialForm="ngForm">
+
+      <div class="form-grid">
+
+        <!-- STUDENT NAME -->
+        <div class="form-group">
+          <label>Student Name <span>*</span></label>
+          <input
+            type="text"
+            name="name"
+            [(ngModel)]="testimonial.name"
+            placeholder="Enter student name"
+            required>
+        </div>
+
+        <!-- COURSE -->
+        <div class="form-group">
+          <label>Course <span>*</span></label>
+          <select
+            name="course"
+            [(ngModel)]="testimonial.course"
+            required>
+
+            <option value="">Select Course</option>
+            <option value="ADCA">ADCA</option>
+            <option value="DCA">DCA</option>
+            <option value="Tally">Tally</option>
+            <option value="MS Office">MS Office</option>
+            <option value="Advanced Excel">Advanced Excel</option>
+            <option value="DTP">DTP</option>
+            <option value="Graphic Design">Graphic Design</option>
+            <option value="Basic Computer">Basic Computer</option>
+          </select>
+        </div>
+
+        <!-- IMAGE -->
+        <div class="form-group full-width">
+          <label>Student Image</label>
+          <input
+            #imageInput
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            (change)="onImageSelected($event)">
+          <small>JPG, PNG, or WEBP. Maximum 1.5 MB.</small>
+        </div>
+
+        <!-- IMAGE PREVIEW -->
+        <div class="image-preview full-width"
+          *ngIf="testimonial.image">
+
+          <img
+            [src]="testimonial.image"
+            alt="Student preview"
+            (error)="$any($event.target).style.display='none'">
+
+          <span>Student Image Preview</span>
+        </div>
+
+        <!-- RATING -->
+        <div class="form-group">
+          <label>Student Rating</label>
+
+          <select
+            name="rating"
+            [(ngModel)]="testimonial.rating">
+
+            <option [ngValue]="5">5 Stars</option>
+            <option [ngValue]="4">4 Stars</option>
+            <option [ngValue]="3">3 Stars</option>
+            <option [ngValue]="2">2 Stars</option>
+            <option [ngValue]="1">1 Star</option>
+          </select>
+        </div>
+
+        <!-- VERIFIED -->
+        <div class="form-group">
+          <label>Verification Status</label>
+
+          <select
+            name="isVerified"
+            [(ngModel)]="testimonial.isVerified">
+
+            <option [ngValue]="true">Verified</option>
+            <option [ngValue]="false">Not Verified</option>
+          </select>
+        </div>
+
+        <!-- QUOTE -->
+        <div class="form-group full-width">
+          <label>Student Testimonial <span>*</span></label>
+
+          <textarea
+            name="quote"
+            [(ngModel)]="testimonial.quote"
+            rows="4"
+            placeholder="Write student learning experience..."
+            required>
+          </textarea>
+        </div>
+
+        <!-- ACTIVE STATUS -->
+        <div class="form-group">
+          <label>Display Status</label>
+
+          <select
+            name="isActive"
+            [(ngModel)]="testimonial.isActive">
+
+            <option [ngValue]="true">Active</option>
+            <option [ngValue]="false">Inactive</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- FORM BUTTONS -->
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="btn-cancel"
+          (click)="resetForm()">
+
+          <i class="bi bi-arrow-counterclockwise"></i>
+          Reset
+        </button>
+
+        <button
+          type="submit"
+          class="btn-save"
+          [disabled]="submitting">
+
+          <i class="bi"
+            [ngClass]="isEditing ? 'bi-check-lg' : 'bi-plus-lg'">
+          </i>
+
+          {{
+            submitting
+              ? 'Please wait...'
+              : isEditing
+                ? 'Update Testimonial'
+                : 'Save Testimonial'
+          }}
+
+        </button>
+
+      </div>
+
+    </form>
+  </div>
+
+  <!-- TESTIMONIAL LIST -->
+  <div class="table-card">
+
+    <div class="table-heading">
+      <div>
+        <h3>All Testimonials</h3>
+        <p>Manage all student reviews from your database.</p>
+      </div>
+
+      <button
+        class="btn-refresh"
+        (click)="getTestimonials()"
+        [disabled]="loading">
+
+        <i class="bi bi-arrow-clockwise"></i>
+        Refresh
+      </button>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="table-filters">
+
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+
+        <input
+          type="text"
+          [(ngModel)]="searchText"
+          [ngModelOptions]="{standalone: true}"
+          placeholder="Search student, course or review...">
+      </div>
+
+      <select
+        [(ngModel)]="selectedStatus"
+        [ngModelOptions]="{standalone: true}">
+
+        <option value="all">All Status</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+      </select>
+
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading-state" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Loading testimonials...</p>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-responsive" *ngIf="!loading">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Review</th>
+            <th>Rating</th>
+            <th>Verified</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of filteredTestimonials">
+
+            <td>
+              <div class="student-info">
+
+                <img
+                  *ngIf="item.image"
+                  [src]="item.image"
+                  alt="Student"
+                  class="student-avatar">
+
+                <div
+                  *ngIf="!item.image"
+                  class="student-avatar avatar-placeholder">
+                  {{ item.name.charAt(0).toUpperCase() }}
+                </div>
+
+                <strong>{{ item.name }}</strong>
+              </div>
+            </td>
+
+            <td>
+              <span class="course-badge">
+                {{ item.course }}
+              </span>
+            </td>
+
+            <td>
+              <p class="review-text" [title]="item.quote">
+                {{ item.quote }}
+              </p>
+            </td>
+
+            <td>
+              <div class="rating">
+                <i
+                  *ngFor="let star of [1,2,3,4,5]"
+                  class="bi"
+                  [ngClass]="star <= item.rating
+                    ? 'bi-star-fill'
+                    : 'bi-star'">
+                </i>
+              </div>
+            </td>
+
+            <td>
+              <span
+                class="status-badge"
+                [class.verified]="item.isVerified"
+                [class.unverified]="!item.isVerified">
+
+                {{ item.isVerified ? 'Verified' : 'Pending' }}
+
+              </span>
+            </td>
+
+            <td>
+              <span
+                class="status-badge"
+                [class.active]="item.isActive"
+                [class.inactive]="!item.isActive">
+
+                {{ item.isActive ? 'Active' : 'Inactive' }}
+
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+
+                <button
+                  class="btn-edit"
+                  title="Edit"
+                  (click)="editTestimonial(item)">
+
+                  <i class="bi bi-pencil-square"></i>
+                </button>
+
+                <button
+                  class="btn-delete"
+                  title="Delete"
+                  (click)="deleteTestimonial(item)">
+
+                  <i class="bi bi-trash3"></i>
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredTestimonials.length === 0">
+            <td colspan="7">
+              <div class="empty-state">
+                <i class="bi bi-chat-square-text"></i>
+                <h4>No testimonials found</h4>
+                <p>Add a new testimonial or change your search.</p>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+    </div>
+
+    <div class="table-footer" *ngIf="!loading">
+      Showing {{ filteredTestimonials.length }} of
+      {{ testimonials.length }} testimonials
+    </div>
+
+  </div>
+
+</section>

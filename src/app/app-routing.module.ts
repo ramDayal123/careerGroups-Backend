@@ -5,16 +5,36 @@ import { AllCertificateComponent } from './pages/all-certificate/all-certificate
 import { CoursesComponent } from './pages/courses/courses.component';
 import { StudentDetailsComponent } from './pages/student-details/student-details.component';
 import { GalleryComponent } from './pages/gallery/gallery.component';
+import { TestimonialsComponent } from './pages/testimonials/testimonials.component';
+import { AuthGuard } from './auth-service/auth.guard';
+
 
 const routes: Routes = [
 
-  { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
-  { path: 'dashboard', component: DashboardComponent },
-  { path: 'certificates', component: AllCertificateComponent },
-  { path: 'allCourses', component: CoursesComponent },
-  { path: 'student-details', component: StudentDetailsComponent },
-  { path: 'gallery', component: GalleryComponent }
+  {
+    path: '',
+    canActivate: [AuthGuard],
+    children: [
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: DashboardComponent },
+      { path: 'certificates', component: AllCertificateComponent },
+      { path: 'allCourses', component: CoursesComponent },
+      { path: 'student-details', component: StudentDetailsComponent },
+      { path: 'gallery', component: GalleryComponent },
+      { path: 'testimonials', component: TestimonialsComponent }
+    ]
+  },
+
+  {
+    path: '**',
+    redirectTo: 'dashboard'
+  }
+
 ];
+
+
+
+
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
