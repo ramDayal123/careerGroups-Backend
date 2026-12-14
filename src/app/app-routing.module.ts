@@ -10,7 +10,6 @@ import { AuthGuard } from './auth-service/auth.guard';
 
 
 const routes: Routes = [
-
   {
     path: '',
     canActivate: [AuthGuard],
@@ -24,12 +23,10 @@ const routes: Routes = [
       { path: 'testimonials', component: TestimonialsComponent }
     ]
   },
-
   {
     path: '**',
     redirectTo: 'dashboard'
   }
-
 ];
 
 

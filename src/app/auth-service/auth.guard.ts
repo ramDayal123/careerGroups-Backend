@@ -1,23 +1,55 @@
 
 import { Injectable } from '@angular/core';
-import { CanActivate } from '@angular/router';
+import {
+  CanActivate,
+  Router,
+  UrlTree
+} from '@angular/router';
+
+import { HttpClient } from '@angular/common/http';
+import { Observable, of } from 'rxjs';
+import { map, catchError } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthGuard implements CanActivate {
 
-  canActivate(): boolean {
+  private apiUrl =
+    'https://backendapi.careergroups.in/api/auth/verify';
 
-    const token = localStorage.getItem('adminToken');
+  constructor(
+    private http: HttpClient,
+    private router: Router
+  ) {}
 
-    if (token) {
-      return true;
-    }
+  canActivate():
+    Observable<boolean | UrlTree> {
 
-    window.location.href =
-      'https://careergroups.in/login/stu-login';
+    return this.http.get<any>(
+      this.apiUrl,
+      { withCredentials: true }
+    ).pipe(
 
-    return false;
+      map(response => {
+
+        if (response.success) {
+          return true;
+        }
+
+        return this.router.parseUrl('/login');
+
+      }),
+
+      catchError(() => {
+
+        window.location.href =
+          'https://careergroups.in/login';
+
+        return of(false);
+
+      })
+
+    );
   }
 }
