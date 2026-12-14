@@ -16,7 +16,7 @@ export class AuthGuard implements CanActivate {
     }
 
     window.location.href =
-      'https://careergroups.in/login';
+      'https://careergroups.in/login/stu-login';
 
     return false;
   }
