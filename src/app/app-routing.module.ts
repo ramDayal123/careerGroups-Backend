@@ -6,28 +6,78 @@ import { CoursesComponent } from './pages/courses/courses.component';
 import { StudentDetailsComponent } from './pages/student-details/student-details.component';
 import { GalleryComponent } from './pages/gallery/gallery.component';
 import { TestimonialsComponent } from './pages/testimonials/testimonials.component';
+import { AdminSectionComponent } from './pages/admin-section/admin-section.component';
 import { AuthGuard } from './auth-service/auth.guard';
 
 
 const routes: Routes = [
-  {
-    path: '',
-    canActivate: [AuthGuard],
-    children: [
+
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DashboardComponent },
       { path: 'certificates', component: AllCertificateComponent },
       { path: 'allCourses', component: CoursesComponent },
       { path: 'student-details', component: StudentDetailsComponent },
       { path: 'gallery', component: GalleryComponent },
-      { path: 'testimonials', component: TestimonialsComponent }
-    ]
-  },
+      { path: 'testimonials', component: TestimonialsComponent },
+      {
+        path: 'our-information',
+        component: AdminSectionComponent,
+        data: {
+          title: 'Our Information',
+          description: 'Manage your institute information and contact details.'
+        }
+      },
+      {
+        path: 'new-branch',
+        component: AdminSectionComponent,
+        data: {
+          title: 'New Branch',
+          description: 'Add and manage your institute branches.'
+        }
+      },
+      {
+        path: 'enquiry',
+        component: AdminSectionComponent,
+        data: {
+          title: 'Enquiry',
+          description: 'View and manage student enquiries.'
+        }
+      },
+      {
+        path: 'admin/contact',
+        component: AdminSectionComponent,
+        data: {
+          title: 'Contact Messages',
+          description: 'View and manage contact messages from your website.'
+        }
+      },
+    
+
   {
     path: '**',
     redirectTo: 'dashboard'
   }
+   
 ];
+// const routes: Routes = [
+//   {
+//     path: '',
+//     canActivate: [AuthGuard],
+//     children: [
+//       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+//       { path: 'dashboard', component: DashboardComponent },
+//       { path: 'certificates', component: AllCertificateComponent },
+//       { path: 'allCourses', component: CoursesComponent },
+//       { path: 'student-details', component: StudentDetailsComponent },
+//       { path: 'gallery', component: GalleryComponent },
+//       { path: 'testimonials', component: TestimonialsComponent }
+//     ]
+//   },
+//   {
+//     path: '**',
+//     redirectTo: 'dashboard'
+//   }
+// ];
 
 
 

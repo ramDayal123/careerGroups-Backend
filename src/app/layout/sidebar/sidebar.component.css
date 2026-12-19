@@ -224,6 +224,119 @@
   box-shadow: 0 5px 14px rgba(0, 75, 255, 0.18);
 }
 
+.nav-parent {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 3px 0;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-parent.expanded {
+  border-color: rgba(117, 159, 255, 0.18);
+  background: rgba(35, 75, 166, 0.28);
+}
+
+.nav-parent-button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #d0ddf8;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-parent-button:hover,
+.nav-parent.expanded .nav-parent-button {
+  color: #fff;
+  background: rgba(100, 130, 255, 0.12);
+}
+
+.nav-parent-arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  border-radius: 8px;
+  color: #d0ddf8;
+  font-size: 12px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-parent-button:hover .nav-parent-arrow,
+.nav-parent.expanded .nav-parent-arrow {
+  color: #fff;
+  /* background: rgba(87, 72, 237, 0.52); */
+}
+
+.nav-parent-button .nav-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.nav-parent-button .nav-icon {
+  margin-right: 12px;
+}
+
+.nav-parent-button:focus-visible {
+  outline: 2px solid #8ca7ff;
+  outline-offset: -2px;
+}
+
+.nav-parent-button .nav-parent-arrow i {
+  transition: transform 0.2s ease;
+}
+
+.nav-parent.expanded .nav-parent-arrow i {
+  transform: translateY(-1px);
+}
+
+.nav-parent-button .nav-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  width: 24px;
+  font-size: 19px;
+}
+
+.nav-submenu {
+  margin: 2px 9px 8px 23px;
+  padding: 6px 0 5px 10px;
+  border-left: 2px solid rgba(117, 159, 255, 0.4);
+  border-radius: 2px 0 0 2px;
+  background: rgba(4, 22, 63, 0.22);
+}
+
+.nav-sub-link {
+  min-height: 38px;
+  margin: 2px 0;
+  padding: 0 10px;
+  gap: 10px;
+  border-radius: 8px;
+}
+
+.nav-sub-link:hover {
+  background: rgba(100, 130, 255, 0.18);
+}
+
+.nav-sub-link .nav-icon {
+  flex-basis: 20px;
+  width: 20px;
+  font-size: 15px;
+}
+
 .nav-icon {
   display: grid;
   place-items: center;
@@ -332,6 +445,8 @@
   .sidebar.sidebar-collapsed .nav-heading,
   .sidebar.sidebar-collapsed .nav-label,
   .sidebar.sidebar-collapsed .nav-arrow,
+  .sidebar.sidebar-collapsed .nav-parent-arrow,
+  .sidebar.sidebar-collapsed .nav-submenu,
   .sidebar.sidebar-collapsed .logout-arrow,
   .sidebar.sidebar-collapsed .sidebar-version .version-label,
   .sidebar.sidebar-collapsed .sidebar-version .version-number {
@@ -360,6 +475,15 @@
   .sidebar.sidebar-collapsed .nav-link {
     justify-content: center;
     padding: 0;
+  }
+
+  .sidebar.sidebar-collapsed .nav-parent-button {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .sidebar.sidebar-collapsed .nav-parent-button .nav-icon {
+    margin-right: 0;
   }
 
   .sidebar.sidebar-collapsed .nav-icon {

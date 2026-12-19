@@ -1,55 +1,72 @@
 
 import { Injectable } from '@angular/core';
+
 import {
   CanActivate,
-  Router,
-  UrlTree
+  CanActivateChild
 } from '@angular/router';
 
 import { HttpClient } from '@angular/common/http';
+
 import { Observable, of } from 'rxjs';
-import { map, catchError } from 'rxjs/operators';
+
+import {
+  map,
+  catchError
+} from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
 })
-export class AuthGuard implements CanActivate {
+export class AuthGuard implements CanActivate, CanActivateChild {
 
-  private apiUrl =
-    'https://backendapi.careergroups.in/api/auth/verify';
+  private apiUrl = 'https://backendapi.careergroups.in/api/auth/verify';
 
   constructor(
-    private http: HttpClient,
-    private router: Router
+    private http: HttpClient
   ) {}
 
-  canActivate():
-    Observable<boolean | UrlTree> {
+  canActivate(): Observable<boolean> {
+    return this.checkLogin();
+  }
 
-    return this.http.get<any>(
+  canActivateChild(): Observable<boolean> {
+    return this.checkLogin();
+  }
+
+  private checkLogin(): Observable<boolean> {
+
+    return this.http.post<any>(
       this.apiUrl,
-      { withCredentials: true }
+      {},
+      {
+        withCredentials: true
+      }
     ).pipe(
 
-      map(response => {
+      map((response: any) => {
 
-        if (response.success) {
+        if (response?.success === true) {
           return true;
         }
 
-        return this.router.parseUrl('/login');
+        window.location.href =
+          'https://careergroups.in/login/stu-login';
+
+        return false;
 
       }),
 
       catchError(() => {
 
         window.location.href =
-          'https://careergroups.in/login';
+          'https://careergroups.in/login/stu-login';
 
         return of(false);
 
       })
 
     );
+
   }
 }

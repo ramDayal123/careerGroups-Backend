@@ -36,23 +36,68 @@
 
       <p class="nav-heading">{{ group.title }}</p>
 
-      <a
-        *ngFor="let item of group.items"
-        class="nav-link"
-        [routerLink]="item.route"
-        routerLinkActive="active"
-        [routerLinkActiveOptions]="{ exact: true }"
-        (click)="onNavigate()"
-        [title]="collapsed ? item.label : ''">
+      <ng-container *ngFor="let item of group.items">
 
-        <span class="nav-icon">
-          <i class="bi" [ngClass]="item.icon"></i>
-        </span>
+        <ng-container *ngIf="item.children?.length; else singleMenuItem">
+          <div class="nav-parent" [class.expanded]="item.expanded">
+            <button
+              type="button"
+              class="nav-parent-button"
+              [attr.aria-label]="(item.expanded ? 'Collapse ' : 'Expand ') + item.label"
+              [attr.aria-expanded]="item.expanded"
+              (click)="toggleMenu(item)"
+              [title]="collapsed ? item.label : ''">
 
-        <span class="nav-label">{{ item.label }}</span>
+              <span class="nav-icon">
+                <i class="bi" [ngClass]="item.icon"></i>
+              </span>
 
-        <!-- <i class="bi bi-chevron-right nav-arrow"></i> -->
-      </a>
+              <span class="nav-label">{{ item.label }}</span>
+
+              <span class="nav-parent-arrow" aria-hidden="true">
+                <i
+                  class="bi"
+                  [ngClass]="item.expanded ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+              </span>
+            </button>
+          </div>
+
+          <div class="nav-submenu" *ngIf="item.expanded">
+            <a
+              *ngFor="let child of item.children || []"
+              class="nav-link nav-sub-link"
+              [routerLink]="child.route"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }"
+              (click)="onNavigate()"
+              [title]="collapsed ? child.label : ''">
+
+              <span class="nav-icon">
+                <i class="bi" [ngClass]="child.icon"></i>
+              </span>
+
+              <span class="nav-label">{{ child.label }}</span>
+            </a>
+          </div>
+        </ng-container>
+
+        <ng-template #singleMenuItem>
+          <a
+            class="nav-link"
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="onNavigate()"
+            [title]="collapsed ? item.label : ''">
+
+            <span class="nav-icon">
+              <i class="bi" [ngClass]="item.icon"></i>
+            </span>
+
+            <span class="nav-label">{{ item.label }}</span>
+          </a>
+        </ng-template>
+      </ng-container>
     </section>
   </nav>
 

@@ -1,0 +1,57 @@
+.admin-section-page {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  background: #f7f8fc;
+}
+
+.admin-section-card {
+  width: min(100%, 680px);
+  padding: 42px 36px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e7e9f2;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgb(42 39 80 / 6%);
+}
+
+.admin-section-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border-radius: 16px;
+  color: #6554c8;
+  background: #efecff;
+  font-size: 26px;
+}
+
+.admin-section-eyebrow {
+  color: #8274df;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.admin-section-card h1 {
+  margin: 10px 0 8px;
+  color: #24233a;
+  font-size: 28px;
+}
+
+.admin-section-card p {
+  margin: 0;
+  color: #6f7185;
+  font-size: 14px;
+}
+
+.admin-section-note {
+  margin-top: 24px;
+  padding: 14px 16px;
+  color: #5d5f73;
+  background: #f7f8fc;
+  border-radius: 10px;
+  font-size: 13px;
+}

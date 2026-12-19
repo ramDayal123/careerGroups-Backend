@@ -222,6 +222,23 @@ export class AllCertificateComponent implements OnInit {
     ].join('-');
   }
 
+  private getNextSerialNumber(): string {
+    const highestSerialNumber = this.certificates.reduce(
+      (highest, certificate) => {
+        const match = String(certificate.serialNo || '')
+          .match(/(\d+)(?!.*\d)/);
+        const number = match ? Number(match[1]) : 0;
+
+        return Number.isFinite(number)
+          ? Math.max(highest, number)
+          : highest;
+      },
+      0
+    );
+
+    return `CG${String(highestSerialNumber + 1).padStart(4, '0')}`;
+  }
+
   // ==========================================
   // GET CERTIFICATES
   // ==========================================
@@ -291,7 +308,7 @@ export class AllCertificateComponent implements OnInit {
       _id: item._id || item.id || '',
       id: item.id || item._id || '',
 
-      serialNo: item.serialNo || '',
+      serialNo: String(item.serialNo || ''),
       registrationNo: item.registrationNo || '',
       studentName: item.studentName || '',
       fatherName: item.fatherName || '',
@@ -343,6 +360,7 @@ export class AllCertificateComponent implements OnInit {
 
   createCertificate(): void {
     this.form = this.getEmptyForm();
+    this.form.serialNo = this.getNextSerialNumber();
 
     this.isEditing = false;
     this.showForm = true;
@@ -372,6 +390,13 @@ export class AllCertificateComponent implements OnInit {
   // ==========================================
 
   saveCertificate(certificateForm: NgForm): void {
+
+    this.apiError = '';
+    this.successMessage = '';
+
+    if (!this.form.serialNo.trim()) {
+      this.form.serialNo = this.getNextSerialNumber();
+    }
 
     if (certificateForm.invalid) {
       certificateForm.control.markAllAsTouched();
@@ -423,8 +448,6 @@ export class AllCertificateComponent implements OnInit {
     }
 
     this.saving = true;
-    this.apiError = '';
-    this.successMessage = '';
 
     const payload = this.preparePayload();
 
@@ -442,6 +465,17 @@ export class AllCertificateComponent implements OnInit {
       ).subscribe({
 
         next: (response: any) => {
+          const responseError = this.getResponseError(
+            response,
+            'Unable to update certificate.'
+          );
+
+          if (responseError) {
+            this.apiError = responseError;
+            this.saving = false;
+            return;
+          }
+
           this.successMessage =
             response?.message || 'Certificate updated successfully.';
 
@@ -455,8 +489,10 @@ export class AllCertificateComponent implements OnInit {
         error: (error: any) => {
           console.error('UPDATE ERROR:', error);
 
-          this.apiError =
-            error?.error?.message || 'Unable to update certificate.';
+          this.apiError = this.getErrorMessage(
+            error,
+            'Unable to update certificate.'
+          );
 
           this.saving = false;
         }
@@ -470,6 +506,17 @@ export class AllCertificateComponent implements OnInit {
       ).subscribe({
 
         next: (response: any) => {
+          const responseError = this.getResponseError(
+            response,
+            'Unable to create certificate.'
+          );
+
+          if (responseError) {
+            this.apiError = responseError;
+            this.saving = false;
+            return;
+          }
+
           this.successMessage =
             response?.message || 'Certificate created successfully.';
 
@@ -483,8 +530,10 @@ export class AllCertificateComponent implements OnInit {
         error: (error: any) => {
           console.error('CREATE ERROR:', error);
 
-          this.apiError =
-            error?.error?.message || 'Unable to create certificate.';
+          this.apiError = this.getErrorMessage(
+            error,
+            'Unable to create certificate.'
+          );
 
           this.saving = false;
         }
@@ -523,6 +572,34 @@ export class AllCertificateComponent implements OnInit {
         obtainedMarks: Number(exam.obtained)
       }))
     };
+  }
+
+  private getErrorMessage(error: any, fallback: string): string {
+    return (
+      error?.error?.message ||
+      error?.error?.error ||
+      error?.message ||
+      fallback
+    );
+  }
+
+  private getResponseError(
+    response: any,
+    fallback: string
+  ): string | null {
+    const status = String(response?.status ?? '').toLowerCase();
+    const statusCode = Number(response?.statusCode ?? response?.code);
+    const failed =
+      response?.success === false ||
+      response?.ok === false ||
+      response?.saved === false ||
+      response?.error === true ||
+      ['error', 'failed', 'failure'].includes(status) ||
+      (Number.isFinite(statusCode) && statusCode >= 400);
+
+    return failed
+      ? this.getErrorMessage(response, fallback)
+      : null;
   }
 
   // ==========================================
@@ -603,8 +680,10 @@ export class AllCertificateComponent implements OnInit {
       error: (error: any) => {
         console.error('DELETE ERROR:', error);
 
-        this.apiError =
-          error?.error?.message || 'Unable to delete certificate.';
+        this.apiError = this.getErrorMessage(
+          error,
+          'Unable to delete certificate.'
+        );
 
         this.deletingId = null;
       }
@@ -621,6 +700,10 @@ export class AllCertificateComponent implements OnInit {
 
   removeModule(index: number): void {
     this.form.modules.splice(index, 1);
+  }
+
+  removeAllModules(): void {
+    this.form.modules = [];
   }
 
   // ==========================================

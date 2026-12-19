@@ -8,6 +8,18 @@ import {
   Validators
 } from '@angular/forms';
 import { ApiService } from 'src/app/services/api-services';
+import locationData from '../../../assets/india-states-districts.json';
+
+interface DistrictOption {
+  id: string;
+  name: string;
+}
+
+interface StateOption {
+  id: string;
+  name: string;
+  districts: DistrictOption[];
+}
 
 @Component({
   selector: 'app-student-details',
@@ -22,10 +34,13 @@ export class StudentDetailsComponent implements OnInit {
 
   loading = false;
   tableLoading = false;
+  successMessage = '';
 
   selectedPhoto = '';
 
   students: any[] = [];
+
+  readonly stateOptions: StateOption[] = locationData as StateOption[];
 
   // EDIT MODE
   isEditMode = false;
@@ -48,6 +63,7 @@ export class StudentDetailsComponent implements OnInit {
 
     this.studentForm = this.fb.group({
 
+      registrationNo: [''],
       studentName: ['', Validators.required],
       fatherName: ['', Validators.required],
       motherName: [''],
@@ -62,13 +78,21 @@ export class StudentDetailsComponent implements OnInit {
         Validators.pattern(/^[0-9]{10}$/)
       ]],
 
-      alternateMobile: [''],
       gender: ['', Validators.required],
       dateOfBirth: ['', Validators.required],
       address: ['', Validators.required],
-      city: [''],
-      state: [''],
-      pincode: [''],
+      city: ['', [
+        Validators.required,
+        Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ.' -]{2,50}$/)
+      ]],
+      state: ['', Validators.required],
+      stateId: ['', Validators.required],
+      district: ['', Validators.required],
+      districtId: ['', Validators.required],
+      pincode: ['', [
+        Validators.required,
+        Validators.pattern(/^[1-9][0-9]{5}$/)
+      ]],
       qualification: [''],
 
       course: ['', Validators.required],
@@ -95,6 +119,68 @@ export class StudentDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.getStudents();
+  }
+
+  get states(): StateOption[] {
+    return this.stateOptions;
+  }
+
+  get districts(): DistrictOption[] {
+    const stateId = this.studentForm.get('stateId')?.value;
+    const state = this.stateOptions.find(item => item.id === stateId);
+    const districts = state?.districts || [];
+    const selectedDistrictId = this.studentForm.get('districtId')?.value;
+    const selectedDistrictName = this.studentForm.get('district')?.value;
+
+    // Keep an older value visible when editing a record whose district is
+    // not yet present in the local data file.
+    if (
+      selectedDistrictName &&
+      !districts.some(item =>
+        item.id === selectedDistrictId ||
+        item.name.toLowerCase() === String(selectedDistrictName).toLowerCase()
+      )
+    ) {
+      return [
+        {
+          id: selectedDistrictId || `legacy-${selectedDistrictName}`,
+          name: selectedDistrictName
+        },
+        ...districts
+      ];
+    }
+
+    return districts;
+  }
+
+  onStateChange(): void {
+    const stateId = this.studentForm.get('stateId')?.value;
+    const state = this.stateOptions.find(item => item.id === stateId);
+
+    this.studentForm.patchValue({
+      state: state?.name || '',
+      district: '',
+      districtId: ''
+    });
+
+    this.studentForm.get('district')?.markAsUntouched();
+    this.studentForm.get('districtId')?.markAsUntouched();
+  }
+
+  onDistrictChange(): void {
+    const stateId = this.studentForm.get('stateId')?.value;
+    const districtId = this.studentForm.get('districtId')?.value;
+    const state = this.stateOptions.find(item => item.id === stateId);
+    const district = state?.districts.find(item => item.id === districtId);
+
+    this.studentForm.patchValue({
+      district: district?.name || ''
+    });
+  }
+
+  isFieldInvalid(controlName: string): boolean {
+    const control = this.studentForm.get(controlName);
+    return !!control && control.invalid && (control.touched || control.dirty);
   }
 
   // ==================================
@@ -158,9 +244,15 @@ export class StudentDetailsComponent implements OnInit {
       return;
     }
 
+    this.successMessage = '';
+
+    if (!this.isEditMode && !this.studentForm.get('registrationNo')?.value) {
+      this.setNextRegistrationNumber();
+    }
+
     this.loading = true;
 
-    const studentData = this.studentForm.getRawValue();
+    const studentData = this.getStudentPayload();
 
     // UPDATE STUDENT
     if (this.isEditMode && this.editingStudentId) {
@@ -212,11 +304,11 @@ export class StudentDetailsComponent implements OnInit {
           const registrationNo =
             response?.data?.registrationNo ||
             response?.registrationNo ||
+            studentData['registrationNo'] ||
             '';
 
-          alert(
-            `Admission successful!\nRegistration No: ${registrationNo}`
-          );
+          this.successMessage =
+            `Student registered successfully. Registration No.: ${registrationNo}`;
 
           this.resetForm();
           this.getStudents();
@@ -247,6 +339,34 @@ export class StudentDetailsComponent implements OnInit {
   // GET ALL STUDENTS
   // ==================================
 
+  private getStudentPayload(): Record<string, unknown> {
+    const formValue = this.studentForm.getRawValue();
+    const state = this.findLocationOption(
+      this.stateOptions,
+      String(formValue.stateId || ''),
+      String(formValue.state || '')
+    );
+    const district = state
+      ? this.findLocationOption(
+        state.districts,
+        String(formValue.districtId || ''),
+        String(formValue.district || '')
+      )
+      : undefined;
+
+    return {
+      ...formValue,
+      // Keep the existing name fields for API compatibility and send the
+      // normalized IDs so state/district records can be joined reliably.
+      state: state?.name || formValue.state || '',
+      stateId: state?.id || formValue.stateId || '',
+      stateName: state?.name || formValue.state || '',
+      district: district?.name || formValue.district || '',
+      districtId: district?.id || formValue.districtId || '',
+      districtName: district?.name || formValue.district || ''
+    };
+  }
+
   getStudents(): void {
 
     this.tableLoading = true;
@@ -262,6 +382,12 @@ export class StudentDetailsComponent implements OnInit {
           [];
 
         this.students = records;
+
+        // Keep the next number in sync with the latest student list.
+        // Do not replace a number while the user is filling the form.
+        if (!this.isEditMode && this.studentForm.pristine) {
+          this.setNextRegistrationNumber();
+        }
 
         this.currentPage = 1;
 
@@ -290,6 +416,37 @@ export class StudentDetailsComponent implements OnInit {
   // ==================================
   // EDIT STUDENT
   // ==================================
+
+  private getLocationProperty(
+    value: unknown,
+    property: 'id' | 'name'
+  ): string {
+    if (!value || typeof value !== 'object') {
+      return '';
+    }
+
+    const record = value as Record<string, unknown>;
+    const propertyValue = property === 'id'
+      ? record['id'] || record['_id'] || record['value']
+      : record['name'] || record['label'] || record['title'];
+    return propertyValue === null || propertyValue === undefined
+      ? ''
+      : String(propertyValue);
+  }
+
+  private findLocationOption<T extends { id: string; name: string }>(
+    options: T[],
+    id: string,
+    name: string
+  ): T | undefined {
+    const normalizedId = id.trim().toLowerCase();
+    const normalizedName = name.trim().toLowerCase();
+
+    return options.find(item =>
+      (normalizedId && item.id.toLowerCase() === normalizedId) ||
+      (normalizedName && item.name.toLowerCase() === normalizedName)
+    );
+  }
 
   editStudent(student: any): void {
 
@@ -321,24 +478,114 @@ export class StudentDetailsComponent implements OnInit {
 
     };
 
+    const addressDetails =
+      student.address && typeof student.address === 'object'
+        ? student.address
+        : {};
+
+    const rawState =
+      student.state ||
+      student.stateName ||
+      student.addressState ||
+      student.addressStateName ||
+      addressDetails.state ||
+      addressDetails.stateName ||
+      '';
+
+    const rawDistrict =
+      student.district ||
+      student.districtName ||
+      student.addressDistrict ||
+      student.addressDistrictName ||
+      addressDetails.district ||
+      addressDetails.districtName ||
+      '';
+
+    const studentStateId = String(
+      student.stateId ||
+      student.state_id ||
+      student.addressStateId ||
+      student.addressState_id ||
+      addressDetails.stateId ||
+      addressDetails.state_id ||
+      this.getLocationProperty(rawState, 'id') ||
+      ''
+    );
+
+    const studentStateName =
+      student.stateName ||
+      student.state_name ||
+      this.getLocationProperty(rawState, 'name') ||
+      (typeof rawState === 'string' ? rawState : '');
+
+    const studentDistrictId = String(
+      student.districtId ||
+      student.district_id ||
+      student.addressDistrictId ||
+      student.addressDistrict_id ||
+      addressDetails.districtId ||
+      addressDetails.district_id ||
+      this.getLocationProperty(rawDistrict, 'id') ||
+      ''
+    );
+
+    const studentDistrictName =
+      student.districtName ||
+      student.district_name ||
+      this.getLocationProperty(rawDistrict, 'name') ||
+      (typeof rawDistrict === 'string' ? rawDistrict : '');
+
+    const selectedState = this.findLocationOption(
+      this.stateOptions,
+      studentStateId,
+      studentStateName
+    );
+
+    const selectedDistrict = selectedState
+      ? this.findLocationOption(
+        selectedState.districts,
+        studentDistrictId,
+        studentDistrictName
+      )
+      : undefined;
+
+    const studentCity =
+      student.city ||
+      student.addressCity ||
+      addressDetails.city ||
+      '';
+
+    const studentPincode =
+      student.pincode ||
+      student.pinCode ||
+      student.addressPincode ||
+      addressDetails.pincode ||
+      '';
+
     this.studentForm.patchValue({
 
+      registrationNo: student.registrationNo || '',
       studentName: student.studentName || '',
       fatherName: student.fatherName || '',
       motherName: student.motherName || '',
 
       email: student.email || '',
       mobile: student.mobile || '',
-      alternateMobile: student.alternateMobile || '',
-
       gender: student.gender || '',
 
       dateOfBirth: formatDate(student.dateOfBirth),
 
-      address: student.address || '',
-      city: student.city || '',
-      state: student.state || '',
-      pincode: student.pincode || '',
+      address: typeof student.address === 'string'
+        ? student.address
+        : addressDetails.fullAddress || addressDetails.address || '',
+      city: studentCity,
+      state: selectedState?.name || studentStateName,
+      stateId: selectedState?.id || studentStateId,
+      district: selectedDistrict?.name || studentDistrictName,
+      districtId: selectedDistrict?.id || studentDistrictId || (
+        studentDistrictName ? `legacy-${studentDistrictName}` : ''
+      ),
+      pincode: studentPincode,
       qualification: student.qualification || '',
 
       course: student.course || '',
@@ -638,27 +885,49 @@ deleteStudent(id: string): void {
   // RESET FORM / CANCEL EDIT
   // ==================================
 
+  private setNextRegistrationNumber(): void {
+    this.studentForm.patchValue({
+      registrationNo: this.generateRegistrationNumber()
+    }, { emitEvent: false });
+  }
+
+  private generateRegistrationNumber(): string {
+    const year = new Date().getFullYear();
+    const prefix = `CGCE${year}`;
+    const nextSequence = this.students.reduce((highest, student) => {
+      const registrationNo = String(student?.registrationNo || '');
+      const match = registrationNo.match(
+        new RegExp(`^CGCE-(?:REG-)?${year}-(\\d+)$`, 'i')
+      );
+
+      return match
+        ? Math.max(highest, Number(match[1]))
+        : highest;
+    }, 0) + 1;
+
+    return `${prefix}${String(nextSequence).padStart(3, '0')}`;
+  }
+
   resetForm(): void {
 
     this.studentForm.reset({
 
+      registrationNo: this.generateRegistrationNumber(),
       studentName: '',
       fatherName: '',
       motherName: '',
-
       email: '',
       mobile: '',
-      alternateMobile: '',
-
       gender: '',
       dateOfBirth: '',
-
       address: '',
       city: '',
       state: '',
+      stateId: '',
+      district: '',
+      districtId: '',
       pincode: '',
       qualification: '',
-
       course: '',
       duration: '',
 

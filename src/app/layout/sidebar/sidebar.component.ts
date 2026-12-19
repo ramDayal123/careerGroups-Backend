@@ -6,6 +6,8 @@ interface MenuItem {
   label: string;
   icon: string;
   route: string;
+  children?: MenuItem[];
+  expanded?: boolean;
 }
 @Component({
   selector: 'app-sidebar',
@@ -37,7 +39,14 @@ export class SidebarComponent {
         { label: 'Gallery', icon: 'bi-images', route: '/gallery' },
         { label: 'Testimonials', icon: 'bi-chat-left-text', route: '/testimonials' },
         { label: 'Blog', icon: 'bi-file-earmark-text', route: '/admin/blog' },
-        { label: 'Contact Messages', icon: 'bi-chat-left-text', route: '/admin/contact' },
+        {
+          label: 'Our Information', icon: 'bi-info-circle', route: '/our-information',
+          children: [
+            { label: 'New Branch', icon: 'bi-building-add', route: '/new-branch' },
+            { label: 'Enquiry', icon: 'bi-question-circle', route: '/enquiry' },
+            { label: 'Contact Messages', icon: 'bi-chat-left-text', route: '/admin/contact' }
+          ]
+        },
       ]
     }
   ];
@@ -46,6 +55,10 @@ export class SidebarComponent {
 
   onNavigate(): void {
     this.navigate.emit();
+  }
+
+  toggleMenu(item: MenuItem): void {
+    item.expanded = !item.expanded;
   }
 
   logout(): void {

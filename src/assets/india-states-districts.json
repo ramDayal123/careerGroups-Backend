@@ -1,0 +1,3330 @@
+[
+  {
+    "id": "state-andaman-and-nicobar-islands",
+    "name": "Andaman and Nicobar Islands",
+    "districts": [
+      {
+        "id": "district-andaman-and-nicobar-islands-nicobar",
+        "name": "Nicobar"
+      },
+      {
+        "id": "district-andaman-and-nicobar-islands-north-and-middle-andaman",
+        "name": "North and Middle Andaman"
+      },
+      {
+        "id": "district-andaman-and-nicobar-islands-south-andaman",
+        "name": "South Andaman"
+      }
+    ]
+  },
+  {
+    "id": "state-andhra-pradesh",
+    "name": "Andhra Pradesh",
+    "districts": [
+      {
+        "id": "district-andhra-pradesh-alluri-sitharama-raju",
+        "name": "Alluri Sitharama Raju"
+      },
+      {
+        "id": "district-andhra-pradesh-anakapalli",
+        "name": "Anakapalli"
+      },
+      {
+        "id": "district-andhra-pradesh-ananthapuramu",
+        "name": "Ananthapuramu"
+      },
+      {
+        "id": "district-andhra-pradesh-annamayya",
+        "name": "Annamayya"
+      },
+      {
+        "id": "district-andhra-pradesh-bapatla",
+        "name": "Bapatla"
+      },
+      {
+        "id": "district-andhra-pradesh-chittoor",
+        "name": "Chittoor"
+      },
+      {
+        "id": "district-andhra-pradesh-dr-b-r-ambedkar-konaseema",
+        "name": "Dr. B.R. Ambedkar Konaseema"
+      },
+      {
+        "id": "district-andhra-pradesh-east-godavari",
+        "name": "East Godavari"
+      },
+      {
+        "id": "district-andhra-pradesh-eluru",
+        "name": "Eluru"
+      },
+      {
+        "id": "district-andhra-pradesh-guntur",
+        "name": "Guntur"
+      },
+      {
+        "id": "district-andhra-pradesh-kakinada",
+        "name": "Kakinada"
+      },
+      {
+        "id": "district-andhra-pradesh-krishna",
+        "name": "Krishna"
+      },
+      {
+        "id": "district-andhra-pradesh-kurnool",
+        "name": "Kurnool"
+      },
+      {
+        "id": "district-andhra-pradesh-nandyal",
+        "name": "Nandyal"
+      },
+      {
+        "id": "district-andhra-pradesh-ntr",
+        "name": "NTR"
+      },
+      {
+        "id": "district-andhra-pradesh-palnadu",
+        "name": "Palnadu"
+      },
+      {
+        "id": "district-andhra-pradesh-parvathipuram-manyam",
+        "name": "Parvathipuram Manyam"
+      },
+      {
+        "id": "district-andhra-pradesh-prakasam",
+        "name": "Prakasam"
+      },
+      {
+        "id": "district-andhra-pradesh-srikakulam",
+        "name": "Srikakulam"
+      },
+      {
+        "id": "district-andhra-pradesh-sri-potti-sriramulu-nellore",
+        "name": "Sri Potti Sriramulu Nellore"
+      },
+      {
+        "id": "district-andhra-pradesh-sri-sathya-sai",
+        "name": "Sri Sathya Sai"
+      },
+      {
+        "id": "district-andhra-pradesh-tirupati",
+        "name": "Tirupati"
+      },
+      {
+        "id": "district-andhra-pradesh-visakhapatnam",
+        "name": "Visakhapatnam"
+      },
+      {
+        "id": "district-andhra-pradesh-vizianagaram",
+        "name": "Vizianagaram"
+      },
+      {
+        "id": "district-andhra-pradesh-west-godavari",
+        "name": "West Godavari"
+      },
+      {
+        "id": "district-andhra-pradesh-ysr-kadapa",
+        "name": "YSR Kadapa"
+      }
+    ]
+  },
+  {
+    "id": "state-arunachal-pradesh",
+    "name": "Arunachal Pradesh",
+    "districts": [
+      {
+        "id": "district-arunachal-pradesh-anjaw",
+        "name": "Anjaw"
+      },
+      {
+        "id": "district-arunachal-pradesh-changlang",
+        "name": "Changlang"
+      },
+      {
+        "id": "district-arunachal-pradesh-dibang-valley",
+        "name": "Dibang Valley"
+      },
+      {
+        "id": "district-arunachal-pradesh-east-kameng",
+        "name": "East Kameng"
+      },
+      {
+        "id": "district-arunachal-pradesh-east-siang",
+        "name": "East Siang"
+      },
+      {
+        "id": "district-arunachal-pradesh-itanagar-capital-complex",
+        "name": "Itanagar Capital Complex"
+      },
+      {
+        "id": "district-arunachal-pradesh-kamle",
+        "name": "Kamle"
+      },
+      {
+        "id": "district-arunachal-pradesh-keyi-panyor",
+        "name": "Keyi Panyor"
+      },
+      {
+        "id": "district-arunachal-pradesh-kra-daadi",
+        "name": "Kra Daadi"
+      },
+      {
+        "id": "district-arunachal-pradesh-kurung-kumey",
+        "name": "Kurung Kumey"
+      },
+      {
+        "id": "district-arunachal-pradesh-lepa-rada",
+        "name": "Lepa Rada"
+      },
+      {
+        "id": "district-arunachal-pradesh-lohit",
+        "name": "Lohit"
+      },
+      {
+        "id": "district-arunachal-pradesh-longding",
+        "name": "Longding"
+      },
+      {
+        "id": "district-arunachal-pradesh-lower-dibang-valley",
+        "name": "Lower Dibang Valley"
+      },
+      {
+        "id": "district-arunachal-pradesh-lower-siang",
+        "name": "Lower Siang"
+      },
+      {
+        "id": "district-arunachal-pradesh-lower-subansiri",
+        "name": "Lower Subansiri"
+      },
+      {
+        "id": "district-arunachal-pradesh-namsai",
+        "name": "Namsai"
+      },
+      {
+        "id": "district-arunachal-pradesh-pakke-kessang",
+        "name": "Pakke Kessang"
+      },
+      {
+        "id": "district-arunachal-pradesh-papum-pare",
+        "name": "Papum Pare"
+      },
+      {
+        "id": "district-arunachal-pradesh-shi-yomi",
+        "name": "Shi Yomi"
+      },
+      {
+        "id": "district-arunachal-pradesh-siang",
+        "name": "Siang"
+      },
+      {
+        "id": "district-arunachal-pradesh-tawang",
+        "name": "Tawang"
+      },
+      {
+        "id": "district-arunachal-pradesh-tirap",
+        "name": "Tirap"
+      },
+      {
+        "id": "district-arunachal-pradesh-upper-siang",
+        "name": "Upper Siang"
+      },
+      {
+        "id": "district-arunachal-pradesh-upper-subansiri",
+        "name": "Upper Subansiri"
+      },
+      {
+        "id": "district-arunachal-pradesh-west-kameng",
+        "name": "West Kameng"
+      },
+      {
+        "id": "district-arunachal-pradesh-west-siang",
+        "name": "West Siang"
+      }
+    ]
+  },
+  {
+    "id": "state-assam",
+    "name": "Assam",
+    "districts": [
+      {
+        "id": "district-assam-baksa",
+        "name": "Baksa"
+      },
+      {
+        "id": "district-assam-bajali",
+        "name": "Bajali"
+      },
+      {
+        "id": "district-assam-barpeta",
+        "name": "Barpeta"
+      },
+      {
+        "id": "district-assam-biswanath",
+        "name": "Biswanath"
+      },
+      {
+        "id": "district-assam-bongaigaon",
+        "name": "Bongaigaon"
+      },
+      {
+        "id": "district-assam-cachar",
+        "name": "Cachar"
+      },
+      {
+        "id": "district-assam-charaideo",
+        "name": "Charaideo"
+      },
+      {
+        "id": "district-assam-chirang",
+        "name": "Chirang"
+      },
+      {
+        "id": "district-assam-darrang",
+        "name": "Darrang"
+      },
+      {
+        "id": "district-assam-dhemaji",
+        "name": "Dhemaji"
+      },
+      {
+        "id": "district-assam-dhubri",
+        "name": "Dhubri"
+      },
+      {
+        "id": "district-assam-dibrugarh",
+        "name": "Dibrugarh"
+      },
+      {
+        "id": "district-assam-dima-hasao",
+        "name": "Dima Hasao"
+      },
+      {
+        "id": "district-assam-goalpara",
+        "name": "Goalpara"
+      },
+      {
+        "id": "district-assam-golaghat",
+        "name": "Golaghat"
+      },
+      {
+        "id": "district-assam-hailakandi",
+        "name": "Hailakandi"
+      },
+      {
+        "id": "district-assam-hojai",
+        "name": "Hojai"
+      },
+      {
+        "id": "district-assam-jorhat",
+        "name": "Jorhat"
+      },
+      {
+        "id": "district-assam-kamrup",
+        "name": "Kamrup"
+      },
+      {
+        "id": "district-assam-kamrup-metropolitan",
+        "name": "Kamrup Metropolitan"
+      },
+      {
+        "id": "district-assam-karbi-anglong",
+        "name": "Karbi Anglong"
+      },
+      {
+        "id": "district-assam-kokrajhar",
+        "name": "Kokrajhar"
+      },
+      {
+        "id": "district-assam-lakhimpur",
+        "name": "Lakhimpur"
+      },
+      {
+        "id": "district-assam-majuli",
+        "name": "Majuli"
+      },
+      {
+        "id": "district-assam-morigaon",
+        "name": "Morigaon"
+      },
+      {
+        "id": "district-assam-nagaon",
+        "name": "Nagaon"
+      },
+      {
+        "id": "district-assam-nalbari",
+        "name": "Nalbari"
+      },
+      {
+        "id": "district-assam-sivasagar",
+        "name": "Sivasagar"
+      },
+      {
+        "id": "district-assam-sonitpur",
+        "name": "Sonitpur"
+      },
+      {
+        "id": "district-assam-south-salmara-mankachar",
+        "name": "South Salmara-Mankachar"
+      },
+      {
+        "id": "district-assam-tamulpur",
+        "name": "Tamulpur"
+      },
+      {
+        "id": "district-assam-tinsukia",
+        "name": "Tinsukia"
+      },
+      {
+        "id": "district-assam-udalguri",
+        "name": "Udalguri"
+      },
+      {
+        "id": "district-assam-west-karbi-anglong",
+        "name": "West Karbi Anglong"
+      }
+    ]
+  },
+  {
+    "id": "state-bihar",
+    "name": "Bihar",
+    "districts": [
+      {
+        "id": "district-bihar-araria",
+        "name": "Araria"
+      },
+      {
+        "id": "district-bihar-arwal",
+        "name": "Arwal"
+      },
+      {
+        "id": "district-bihar-aurangabad",
+        "name": "Aurangabad"
+      },
+      {
+        "id": "district-bihar-banka",
+        "name": "Banka"
+      },
+      {
+        "id": "district-bihar-begusarai",
+        "name": "Begusarai"
+      },
+      {
+        "id": "district-bihar-bhagalpur",
+        "name": "Bhagalpur"
+      },
+      {
+        "id": "district-bihar-bhojpur",
+        "name": "Bhojpur"
+      },
+      {
+        "id": "district-bihar-buxar",
+        "name": "Buxar"
+      },
+      {
+        "id": "district-bihar-darbhanga",
+        "name": "Darbhanga"
+      },
+      {
+        "id": "district-bihar-east-champaran",
+        "name": "East Champaran"
+      },
+      {
+        "id": "district-bihar-gaya",
+        "name": "Gaya"
+      },
+      {
+        "id": "district-bihar-gopalganj",
+        "name": "Gopalganj"
+      },
+      {
+        "id": "district-bihar-jamui",
+        "name": "Jamui"
+      },
+      {
+        "id": "district-bihar-jehanabad",
+        "name": "Jehanabad"
+      },
+      {
+        "id": "district-bihar-kaimur",
+        "name": "Kaimur"
+      },
+      {
+        "id": "district-bihar-katihar",
+        "name": "Katihar"
+      },
+      {
+        "id": "district-bihar-khagaria",
+        "name": "Khagaria"
+      },
+      {
+        "id": "district-bihar-kishanganj",
+        "name": "Kishanganj"
+      },
+      {
+        "id": "district-bihar-lakhisarai",
+        "name": "Lakhisarai"
+      },
+      {
+        "id": "district-bihar-madhepura",
+        "name": "Madhepura"
+      },
+      {
+        "id": "district-bihar-madhubani",
+        "name": "Madhubani"
+      },
+      {
+        "id": "district-bihar-munger",
+        "name": "Munger"
+      },
+      {
+        "id": "district-bihar-muzaffarpur",
+        "name": "Muzaffarpur"
+      },
+      {
+        "id": "district-bihar-nalanda",
+        "name": "Nalanda"
+      },
+      {
+        "id": "district-bihar-nawada",
+        "name": "Nawada"
+      },
+      {
+        "id": "district-bihar-patna",
+        "name": "Patna"
+      },
+      {
+        "id": "district-bihar-purnia",
+        "name": "Purnia"
+      },
+      {
+        "id": "district-bihar-rohtas",
+        "name": "Rohtas"
+      },
+      {
+        "id": "district-bihar-saharsa",
+        "name": "Saharsa"
+      },
+      {
+        "id": "district-bihar-samastipur",
+        "name": "Samastipur"
+      },
+      {
+        "id": "district-bihar-saran",
+        "name": "Saran"
+      },
+      {
+        "id": "district-bihar-sheikhpura",
+        "name": "Sheikhpura"
+      },
+      {
+        "id": "district-bihar-sheohar",
+        "name": "Sheohar"
+      },
+      {
+        "id": "district-bihar-sitamarhi",
+        "name": "Sitamarhi"
+      },
+      {
+        "id": "district-bihar-siwan",
+        "name": "Siwan"
+      },
+      {
+        "id": "district-bihar-supaul",
+        "name": "Supaul"
+      },
+      {
+        "id": "district-bihar-vaishali",
+        "name": "Vaishali"
+      },
+      {
+        "id": "district-bihar-west-champaran",
+        "name": "West Champaran"
+      }
+    ]
+  },
+  {
+    "id": "state-chandigarh",
+    "name": "Chandigarh",
+    "districts": [
+      {
+        "id": "district-chandigarh-chandigarh",
+        "name": "Chandigarh"
+      }
+    ]
+  },
+  {
+    "id": "state-chhattisgarh",
+    "name": "Chhattisgarh",
+    "districts": [
+      {
+        "id": "district-chhattisgarh-balod",
+        "name": "Balod"
+      },
+      {
+        "id": "district-chhattisgarh-baloda-bazar",
+        "name": "Baloda Bazar"
+      },
+      {
+        "id": "district-chhattisgarh-balrampur-ramanujganj",
+        "name": "Balrampur-Ramanujganj"
+      },
+      {
+        "id": "district-chhattisgarh-bastar",
+        "name": "Bastar"
+      },
+      {
+        "id": "district-chhattisgarh-bemetara",
+        "name": "Bemetara"
+      },
+      {
+        "id": "district-chhattisgarh-bijapur",
+        "name": "Bijapur"
+      },
+      {
+        "id": "district-chhattisgarh-bilaspur",
+        "name": "Bilaspur"
+      },
+      {
+        "id": "district-chhattisgarh-dantewada",
+        "name": "Dantewada"
+      },
+      {
+        "id": "district-chhattisgarh-dhamtari",
+        "name": "Dhamtari"
+      },
+      {
+        "id": "district-chhattisgarh-durg",
+        "name": "Durg"
+      },
+      {
+        "id": "district-chhattisgarh-gariaband",
+        "name": "Gariaband"
+      },
+      {
+        "id": "district-chhattisgarh-gaurela-pendra-marwahi",
+        "name": "Gaurela-Pendra-Marwahi"
+      },
+      {
+        "id": "district-chhattisgarh-janjgir-champa",
+        "name": "Janjgir-Champa"
+      },
+      {
+        "id": "district-chhattisgarh-jashpur",
+        "name": "Jashpur"
+      },
+      {
+        "id": "district-chhattisgarh-kabirdham",
+        "name": "Kabirdham"
+      },
+      {
+        "id": "district-chhattisgarh-kanker",
+        "name": "Kanker"
+      },
+      {
+        "id": "district-chhattisgarh-kondagaon",
+        "name": "Kondagaon"
+      },
+      {
+        "id": "district-chhattisgarh-korba",
+        "name": "Korba"
+      },
+      {
+        "id": "district-chhattisgarh-koriya",
+        "name": "Koriya"
+      },
+      {
+        "id": "district-chhattisgarh-mahasamund",
+        "name": "Mahasamund"
+      },
+      {
+        "id": "district-chhattisgarh-manendragarh-chirmiri-bharatpur",
+        "name": "Manendragarh-Chirmiri-Bharatpur"
+      },
+      {
+        "id": "district-chhattisgarh-mohla-manpur-ambagarh-chowki",
+        "name": "Mohla-Manpur-Ambagarh Chowki"
+      },
+      {
+        "id": "district-chhattisgarh-mungeli",
+        "name": "Mungeli"
+      },
+      {
+        "id": "district-chhattisgarh-narayanpur",
+        "name": "Narayanpur"
+      },
+      {
+        "id": "district-chhattisgarh-raigarh",
+        "name": "Raigarh"
+      },
+      {
+        "id": "district-chhattisgarh-raipur",
+        "name": "Raipur"
+      },
+      {
+        "id": "district-chhattisgarh-rajnandgaon",
+        "name": "Rajnandgaon"
+      },
+      {
+        "id": "district-chhattisgarh-sakti",
+        "name": "Sakti"
+      },
+      {
+        "id": "district-chhattisgarh-sarangarh-bilaigarh",
+        "name": "Sarangarh-Bilaigarh"
+      },
+      {
+        "id": "district-chhattisgarh-sukma",
+        "name": "Sukma"
+      },
+      {
+        "id": "district-chhattisgarh-surajpur",
+        "name": "Surajpur"
+      },
+      {
+        "id": "district-chhattisgarh-surguja",
+        "name": "Surguja"
+      },
+      {
+        "id": "district-chhattisgarh-khairagarh-chhuikhadan-gandai",
+        "name": "Khairagarh-Chhuikhadan-Gandai"
+      }
+    ]
+  },
+  {
+    "id": "state-dadra-and-nagar-haveli-and-daman-and-diu",
+    "name": "Dadra and Nagar Haveli and Daman and Diu",
+    "districts": [
+      {
+        "id": "district-dadra-and-nagar-haveli-and-daman-and-diu-dadra-and-nagar-haveli",
+        "name": "Dadra and Nagar Haveli"
+      },
+      {
+        "id": "district-dadra-and-nagar-haveli-and-daman-and-diu-daman",
+        "name": "Daman"
+      },
+      {
+        "id": "district-dadra-and-nagar-haveli-and-daman-and-diu-diu",
+        "name": "Diu"
+      }
+    ]
+  },
+  {
+    "id": "state-delhi",
+    "name": "Delhi",
+    "districts": [
+      {
+        "id": "district-delhi-central-delhi",
+        "name": "Central Delhi"
+      },
+      {
+        "id": "district-delhi-east-delhi",
+        "name": "East Delhi"
+      },
+      {
+        "id": "district-delhi-new-delhi",
+        "name": "New Delhi"
+      },
+      {
+        "id": "district-delhi-north-delhi",
+        "name": "North Delhi"
+      },
+      {
+        "id": "district-delhi-north-east-delhi",
+        "name": "North East Delhi"
+      },
+      {
+        "id": "district-delhi-north-west-delhi",
+        "name": "North West Delhi"
+      },
+      {
+        "id": "district-delhi-shahdara",
+        "name": "Shahdara"
+      },
+      {
+        "id": "district-delhi-south-delhi",
+        "name": "South Delhi"
+      },
+      {
+        "id": "district-delhi-south-east-delhi",
+        "name": "South East Delhi"
+      },
+      {
+        "id": "district-delhi-south-west-delhi",
+        "name": "South West Delhi"
+      },
+      {
+        "id": "district-delhi-west-delhi",
+        "name": "West Delhi"
+      }
+    ]
+  },
+  {
+    "id": "state-goa",
+    "name": "Goa",
+    "districts": [
+      {
+        "id": "district-goa-north-goa",
+        "name": "North Goa"
+      },
+      {
+        "id": "district-goa-south-goa",
+        "name": "South Goa"
+      }
+    ]
+  },
+  {
+    "id": "state-gujarat",
+    "name": "Gujarat",
+    "districts": [
+      {
+        "id": "district-gujarat-ahmedabad",
+        "name": "Ahmedabad"
+      },
+      {
+        "id": "district-gujarat-amreli",
+        "name": "Amreli"
+      },
+      {
+        "id": "district-gujarat-anand",
+        "name": "Anand"
+      },
+      {
+        "id": "district-gujarat-aravalli",
+        "name": "Aravalli"
+      },
+      {
+        "id": "district-gujarat-banaskantha",
+        "name": "Banaskantha"
+      },
+      {
+        "id": "district-gujarat-bharuch",
+        "name": "Bharuch"
+      },
+      {
+        "id": "district-gujarat-bhavnagar",
+        "name": "Bhavnagar"
+      },
+      {
+        "id": "district-gujarat-botad",
+        "name": "Botad"
+      },
+      {
+        "id": "district-gujarat-chhota-udaipur",
+        "name": "Chhota Udaipur"
+      },
+      {
+        "id": "district-gujarat-dahod",
+        "name": "Dahod"
+      },
+      {
+        "id": "district-gujarat-dang",
+        "name": "Dang"
+      },
+      {
+        "id": "district-gujarat-devbhoomi-dwarka",
+        "name": "Devbhoomi Dwarka"
+      },
+      {
+        "id": "district-gujarat-gandhinagar",
+        "name": "Gandhinagar"
+      },
+      {
+        "id": "district-gujarat-gir-somnath",
+        "name": "Gir Somnath"
+      },
+      {
+        "id": "district-gujarat-jamnagar",
+        "name": "Jamnagar"
+      },
+      {
+        "id": "district-gujarat-junagadh",
+        "name": "Junagadh"
+      },
+      {
+        "id": "district-gujarat-kheda",
+        "name": "Kheda"
+      },
+      {
+        "id": "district-gujarat-kutch",
+        "name": "Kutch"
+      },
+      {
+        "id": "district-gujarat-mahisagar",
+        "name": "Mahisagar"
+      },
+      {
+        "id": "district-gujarat-mehsana",
+        "name": "Mehsana"
+      },
+      {
+        "id": "district-gujarat-morbi",
+        "name": "Morbi"
+      },
+      {
+        "id": "district-gujarat-narmada",
+        "name": "Narmada"
+      },
+      {
+        "id": "district-gujarat-navsari",
+        "name": "Navsari"
+      },
+      {
+        "id": "district-gujarat-panchmahal",
+        "name": "Panchmahal"
+      },
+      {
+        "id": "district-gujarat-patan",
+        "name": "Patan"
+      },
+      {
+        "id": "district-gujarat-porbandar",
+        "name": "Porbandar"
+      },
+      {
+        "id": "district-gujarat-rajkot",
+        "name": "Rajkot"
+      },
+      {
+        "id": "district-gujarat-sabarkantha",
+        "name": "Sabarkantha"
+      },
+      {
+        "id": "district-gujarat-surat",
+        "name": "Surat"
+      },
+      {
+        "id": "district-gujarat-surendranagar",
+        "name": "Surendranagar"
+      },
+      {
+        "id": "district-gujarat-tapi",
+        "name": "Tapi"
+      },
+      {
+        "id": "district-gujarat-vadodara",
+        "name": "Vadodara"
+      },
+      {
+        "id": "district-gujarat-valsad",
+        "name": "Valsad"
+      }
+    ]
+  },
+  {
+    "id": "state-haryana",
+    "name": "Haryana",
+    "districts": [
+      {
+        "id": "district-haryana-ambala",
+        "name": "Ambala"
+      },
+      {
+        "id": "district-haryana-bhiwani",
+        "name": "Bhiwani"
+      },
+      {
+        "id": "district-haryana-charkhi-dadri",
+        "name": "Charkhi Dadri"
+      },
+      {
+        "id": "district-haryana-faridabad",
+        "name": "Faridabad"
+      },
+      {
+        "id": "district-haryana-fatehabad",
+        "name": "Fatehabad"
+      },
+      {
+        "id": "district-haryana-gurugram",
+        "name": "Gurugram"
+      },
+      {
+        "id": "district-haryana-hisar",
+        "name": "Hisar"
+      },
+      {
+        "id": "district-haryana-jhajjar",
+        "name": "Jhajjar"
+      },
+      {
+        "id": "district-haryana-jind",
+        "name": "Jind"
+      },
+      {
+        "id": "district-haryana-kaithal",
+        "name": "Kaithal"
+      },
+      {
+        "id": "district-haryana-karnal",
+        "name": "Karnal"
+      },
+      {
+        "id": "district-haryana-kurukshetra",
+        "name": "Kurukshetra"
+      },
+      {
+        "id": "district-haryana-mahendragarh",
+        "name": "Mahendragarh"
+      },
+      {
+        "id": "district-haryana-nuh",
+        "name": "Nuh"
+      },
+      {
+        "id": "district-haryana-palwal",
+        "name": "Palwal"
+      },
+      {
+        "id": "district-haryana-panchkula",
+        "name": "Panchkula"
+      },
+      {
+        "id": "district-haryana-panipat",
+        "name": "Panipat"
+      },
+      {
+        "id": "district-haryana-rewari",
+        "name": "Rewari"
+      },
+      {
+        "id": "district-haryana-rohtak",
+        "name": "Rohtak"
+      },
+      {
+        "id": "district-haryana-sirsa",
+        "name": "Sirsa"
+      },
+      {
+        "id": "district-haryana-sonipat",
+        "name": "Sonipat"
+      },
+      {
+        "id": "district-haryana-yamunanagar",
+        "name": "Yamunanagar"
+      }
+    ]
+  },
+  {
+    "id": "state-himachal-pradesh",
+    "name": "Himachal Pradesh",
+    "districts": [
+      {
+        "id": "district-himachal-pradesh-bilaspur",
+        "name": "Bilaspur"
+      },
+      {
+        "id": "district-himachal-pradesh-chamba",
+        "name": "Chamba"
+      },
+      {
+        "id": "district-himachal-pradesh-hamirpur",
+        "name": "Hamirpur"
+      },
+      {
+        "id": "district-himachal-pradesh-kangra",
+        "name": "Kangra"
+      },
+      {
+        "id": "district-himachal-pradesh-kinnaur",
+        "name": "Kinnaur"
+      },
+      {
+        "id": "district-himachal-pradesh-kullu",
+        "name": "Kullu"
+      },
+      {
+        "id": "district-himachal-pradesh-lahaul-and-spiti",
+        "name": "Lahaul and Spiti"
+      },
+      {
+        "id": "district-himachal-pradesh-mandi",
+        "name": "Mandi"
+      },
+      {
+        "id": "district-himachal-pradesh-shimla",
+        "name": "Shimla"
+      },
+      {
+        "id": "district-himachal-pradesh-sirmaur",
+        "name": "Sirmaur"
+      },
+      {
+        "id": "district-himachal-pradesh-solan",
+        "name": "Solan"
+      },
+      {
+        "id": "district-himachal-pradesh-una",
+        "name": "Una"
+      }
+    ]
+  },
+  {
+    "id": "state-jammu-and-kashmir",
+    "name": "Jammu and Kashmir",
+    "districts": [
+      {
+        "id": "district-jammu-and-kashmir-anantnag",
+        "name": "Anantnag"
+      },
+      {
+        "id": "district-jammu-and-kashmir-bandipora",
+        "name": "Bandipora"
+      },
+      {
+        "id": "district-jammu-and-kashmir-baramulla",
+        "name": "Baramulla"
+      },
+      {
+        "id": "district-jammu-and-kashmir-budgam",
+        "name": "Budgam"
+      },
+      {
+        "id": "district-jammu-and-kashmir-doda",
+        "name": "Doda"
+      },
+      {
+        "id": "district-jammu-and-kashmir-ganderbal",
+        "name": "Ganderbal"
+      },
+      {
+        "id": "district-jammu-and-kashmir-jammu",
+        "name": "Jammu"
+      },
+      {
+        "id": "district-jammu-and-kashmir-kathua",
+        "name": "Kathua"
+      },
+      {
+        "id": "district-jammu-and-kashmir-kishtwar",
+        "name": "Kishtwar"
+      },
+      {
+        "id": "district-jammu-and-kashmir-kulgam",
+        "name": "Kulgam"
+      },
+      {
+        "id": "district-jammu-and-kashmir-kupwara",
+        "name": "Kupwara"
+      },
+      {
+        "id": "district-jammu-and-kashmir-poonch",
+        "name": "Poonch"
+      },
+      {
+        "id": "district-jammu-and-kashmir-pulwama",
+        "name": "Pulwama"
+      },
+      {
+        "id": "district-jammu-and-kashmir-rajouri",
+        "name": "Rajouri"
+      },
+      {
+        "id": "district-jammu-and-kashmir-ramban",
+        "name": "Ramban"
+      },
+      {
+        "id": "district-jammu-and-kashmir-reasi",
+        "name": "Reasi"
+      },
+      {
+        "id": "district-jammu-and-kashmir-samba",
+        "name": "Samba"
+      },
+      {
+        "id": "district-jammu-and-kashmir-shopian",
+        "name": "Shopian"
+      },
+      {
+        "id": "district-jammu-and-kashmir-srinagar",
+        "name": "Srinagar"
+      },
+      {
+        "id": "district-jammu-and-kashmir-udhampur",
+        "name": "Udhampur"
+      }
+    ]
+  },
+  {
+    "id": "state-jharkhand",
+    "name": "Jharkhand",
+    "districts": [
+      {
+        "id": "district-jharkhand-bokaro",
+        "name": "Bokaro"
+      },
+      {
+        "id": "district-jharkhand-chatra",
+        "name": "Chatra"
+      },
+      {
+        "id": "district-jharkhand-deoghar",
+        "name": "Deoghar"
+      },
+      {
+        "id": "district-jharkhand-dhanbad",
+        "name": "Dhanbad"
+      },
+      {
+        "id": "district-jharkhand-dumka",
+        "name": "Dumka"
+      },
+      {
+        "id": "district-jharkhand-east-singhbhum",
+        "name": "East Singhbhum"
+      },
+      {
+        "id": "district-jharkhand-garhwa",
+        "name": "Garhwa"
+      },
+      {
+        "id": "district-jharkhand-giridih",
+        "name": "Giridih"
+      },
+      {
+        "id": "district-jharkhand-godda",
+        "name": "Godda"
+      },
+      {
+        "id": "district-jharkhand-gumla",
+        "name": "Gumla"
+      },
+      {
+        "id": "district-jharkhand-hazaribagh",
+        "name": "Hazaribagh"
+      },
+      {
+        "id": "district-jharkhand-jamtara",
+        "name": "Jamtara"
+      },
+      {
+        "id": "district-jharkhand-khunti",
+        "name": "Khunti"
+      },
+      {
+        "id": "district-jharkhand-koderma",
+        "name": "Koderma"
+      },
+      {
+        "id": "district-jharkhand-latehar",
+        "name": "Latehar"
+      },
+      {
+        "id": "district-jharkhand-lohardaga",
+        "name": "Lohardaga"
+      },
+      {
+        "id": "district-jharkhand-pakur",
+        "name": "Pakur"
+      },
+      {
+        "id": "district-jharkhand-palamu",
+        "name": "Palamu"
+      },
+      {
+        "id": "district-jharkhand-ramgarh",
+        "name": "Ramgarh"
+      },
+      {
+        "id": "district-jharkhand-ranchi",
+        "name": "Ranchi"
+      },
+      {
+        "id": "district-jharkhand-sahibganj",
+        "name": "Sahibganj"
+      },
+      {
+        "id": "district-jharkhand-seraikela-kharsawan",
+        "name": "Seraikela-Kharsawan"
+      },
+      {
+        "id": "district-jharkhand-simdega",
+        "name": "Simdega"
+      },
+      {
+        "id": "district-jharkhand-west-singhbhum",
+        "name": "West Singhbhum"
+      }
+    ]
+  },
+  {
+    "id": "state-karnataka",
+    "name": "Karnataka",
+    "districts": [
+      {
+        "id": "district-karnataka-bagalkot",
+        "name": "Bagalkot"
+      },
+      {
+        "id": "district-karnataka-ballari",
+        "name": "Ballari"
+      },
+      {
+        "id": "district-karnataka-belagavi",
+        "name": "Belagavi"
+      },
+      {
+        "id": "district-karnataka-bengaluru-rural",
+        "name": "Bengaluru Rural"
+      },
+      {
+        "id": "district-karnataka-bengaluru-urban",
+        "name": "Bengaluru Urban"
+      },
+      {
+        "id": "district-karnataka-bidar",
+        "name": "Bidar"
+      },
+      {
+        "id": "district-karnataka-chamarajanagar",
+        "name": "Chamarajanagar"
+      },
+      {
+        "id": "district-karnataka-chikkaballapur",
+        "name": "Chikkaballapur"
+      },
+      {
+        "id": "district-karnataka-chikkamagaluru",
+        "name": "Chikkamagaluru"
+      },
+      {
+        "id": "district-karnataka-chitradurga",
+        "name": "Chitradurga"
+      },
+      {
+        "id": "district-karnataka-dakshina-kannada",
+        "name": "Dakshina Kannada"
+      },
+      {
+        "id": "district-karnataka-davanagere",
+        "name": "Davanagere"
+      },
+      {
+        "id": "district-karnataka-dharwad",
+        "name": "Dharwad"
+      },
+      {
+        "id": "district-karnataka-gadag",
+        "name": "Gadag"
+      },
+      {
+        "id": "district-karnataka-hassan",
+        "name": "Hassan"
+      },
+      {
+        "id": "district-karnataka-haveri",
+        "name": "Haveri"
+      },
+      {
+        "id": "district-karnataka-kalaburagi",
+        "name": "Kalaburagi"
+      },
+      {
+        "id": "district-karnataka-kodagu",
+        "name": "Kodagu"
+      },
+      {
+        "id": "district-karnataka-kolar",
+        "name": "Kolar"
+      },
+      {
+        "id": "district-karnataka-koppal",
+        "name": "Koppal"
+      },
+      {
+        "id": "district-karnataka-mandya",
+        "name": "Mandya"
+      },
+      {
+        "id": "district-karnataka-mysuru",
+        "name": "Mysuru"
+      },
+      {
+        "id": "district-karnataka-raichur",
+        "name": "Raichur"
+      },
+      {
+        "id": "district-karnataka-ramanagara",
+        "name": "Ramanagara"
+      },
+      {
+        "id": "district-karnataka-shivamogga",
+        "name": "Shivamogga"
+      },
+      {
+        "id": "district-karnataka-tumakuru",
+        "name": "Tumakuru"
+      },
+      {
+        "id": "district-karnataka-udupi",
+        "name": "Udupi"
+      },
+      {
+        "id": "district-karnataka-uttara-kannada",
+        "name": "Uttara Kannada"
+      },
+      {
+        "id": "district-karnataka-vijayanagara",
+        "name": "Vijayanagara"
+      },
+      {
+        "id": "district-karnataka-vijayapura",
+        "name": "Vijayapura"
+      },
+      {
+        "id": "district-karnataka-yadgir",
+        "name": "Yadgir"
+      }
+    ]
+  },
+  {
+    "id": "state-kerala",
+    "name": "Kerala",
+    "districts": [
+      {
+        "id": "district-kerala-alappuzha",
+        "name": "Alappuzha"
+      },
+      {
+        "id": "district-kerala-ernakulam",
+        "name": "Ernakulam"
+      },
+      {
+        "id": "district-kerala-idukki",
+        "name": "Idukki"
+      },
+      {
+        "id": "district-kerala-kannur",
+        "name": "Kannur"
+      },
+      {
+        "id": "district-kerala-kasaragod",
+        "name": "Kasaragod"
+      },
+      {
+        "id": "district-kerala-kollam",
+        "name": "Kollam"
+      },
+      {
+        "id": "district-kerala-kottayam",
+        "name": "Kottayam"
+      },
+      {
+        "id": "district-kerala-kozhikode",
+        "name": "Kozhikode"
+      },
+      {
+        "id": "district-kerala-malappuram",
+        "name": "Malappuram"
+      },
+      {
+        "id": "district-kerala-palakkad",
+        "name": "Palakkad"
+      },
+      {
+        "id": "district-kerala-pathanamthitta",
+        "name": "Pathanamthitta"
+      },
+      {
+        "id": "district-kerala-thiruvananthapuram",
+        "name": "Thiruvananthapuram"
+      },
+      {
+        "id": "district-kerala-thrissur",
+        "name": "Thrissur"
+      },
+      {
+        "id": "district-kerala-wayanad",
+        "name": "Wayanad"
+      }
+    ]
+  },
+  {
+    "id": "state-ladakh",
+    "name": "Ladakh",
+    "districts": [
+      {
+        "id": "district-ladakh-kargil",
+        "name": "Kargil"
+      },
+      {
+        "id": "district-ladakh-leh",
+        "name": "Leh"
+      }
+    ]
+  },
+  {
+    "id": "state-lakshadweep",
+    "name": "Lakshadweep",
+    "districts": [
+      {
+        "id": "district-lakshadweep-lakshadweep",
+        "name": "Lakshadweep"
+      }
+    ]
+  },
+  {
+    "id": "state-madhya-pradesh",
+    "name": "Madhya Pradesh",
+    "districts": [
+      {
+        "id": "district-madhya-pradesh-agar-malwa",
+        "name": "Agar Malwa"
+      },
+      {
+        "id": "district-madhya-pradesh-alirajpur",
+        "name": "Alirajpur"
+      },
+      {
+        "id": "district-madhya-pradesh-anuppur",
+        "name": "Anuppur"
+      },
+      {
+        "id": "district-madhya-pradesh-ashoknagar",
+        "name": "Ashoknagar"
+      },
+      {
+        "id": "district-madhya-pradesh-balaghat",
+        "name": "Balaghat"
+      },
+      {
+        "id": "district-madhya-pradesh-barwani",
+        "name": "Barwani"
+      },
+      {
+        "id": "district-madhya-pradesh-betul",
+        "name": "Betul"
+      },
+      {
+        "id": "district-madhya-pradesh-bhind",
+        "name": "Bhind"
+      },
+      {
+        "id": "district-madhya-pradesh-bhopal",
+        "name": "Bhopal"
+      },
+      {
+        "id": "district-madhya-pradesh-burhanpur",
+        "name": "Burhanpur"
+      },
+      {
+        "id": "district-madhya-pradesh-chhatarpur",
+        "name": "Chhatarpur"
+      },
+      {
+        "id": "district-madhya-pradesh-chhindwara",
+        "name": "Chhindwara"
+      },
+      {
+        "id": "district-madhya-pradesh-damoh",
+        "name": "Damoh"
+      },
+      {
+        "id": "district-madhya-pradesh-datia",
+        "name": "Datia"
+      },
+      {
+        "id": "district-madhya-pradesh-dewas",
+        "name": "Dewas"
+      },
+      {
+        "id": "district-madhya-pradesh-dhar",
+        "name": "Dhar"
+      },
+      {
+        "id": "district-madhya-pradesh-dindori",
+        "name": "Dindori"
+      },
+      {
+        "id": "district-madhya-pradesh-guna",
+        "name": "Guna"
+      },
+      {
+        "id": "district-madhya-pradesh-gwalior",
+        "name": "Gwalior"
+      },
+      {
+        "id": "district-madhya-pradesh-harda",
+        "name": "Harda"
+      },
+      {
+        "id": "district-madhya-pradesh-indore",
+        "name": "Indore"
+      },
+      {
+        "id": "district-madhya-pradesh-jabalpur",
+        "name": "Jabalpur"
+      },
+      {
+        "id": "district-madhya-pradesh-jhabua",
+        "name": "Jhabua"
+      },
+      {
+        "id": "district-madhya-pradesh-katni",
+        "name": "Katni"
+      },
+      {
+        "id": "district-madhya-pradesh-khandwa",
+        "name": "Khandwa"
+      },
+      {
+        "id": "district-madhya-pradesh-khargone",
+        "name": "Khargone"
+      },
+      {
+        "id": "district-madhya-pradesh-mandla",
+        "name": "Mandla"
+      },
+      {
+        "id": "district-madhya-pradesh-mandsaur",
+        "name": "Mandsaur"
+      },
+      {
+        "id": "district-madhya-pradesh-morena",
+        "name": "Morena"
+      },
+      {
+        "id": "district-madhya-pradesh-narmadapuram",
+        "name": "Narmadapuram"
+      },
+      {
+        "id": "district-madhya-pradesh-narsinghpur",
+        "name": "Narsinghpur"
+      },
+      {
+        "id": "district-madhya-pradesh-neemuch",
+        "name": "Neemuch"
+      },
+      {
+        "id": "district-madhya-pradesh-niwari",
+        "name": "Niwari"
+      },
+      {
+        "id": "district-madhya-pradesh-panna",
+        "name": "Panna"
+      },
+      {
+        "id": "district-madhya-pradesh-raisen",
+        "name": "Raisen"
+      },
+      {
+        "id": "district-madhya-pradesh-rajgarh",
+        "name": "Rajgarh"
+      },
+      {
+        "id": "district-madhya-pradesh-ratlam",
+        "name": "Ratlam"
+      },
+      {
+        "id": "district-madhya-pradesh-rewa",
+        "name": "Rewa"
+      },
+      {
+        "id": "district-madhya-pradesh-sagar",
+        "name": "Sagar"
+      },
+      {
+        "id": "district-madhya-pradesh-satna",
+        "name": "Satna"
+      },
+      {
+        "id": "district-madhya-pradesh-sehore",
+        "name": "Sehore"
+      },
+      {
+        "id": "district-madhya-pradesh-seoni",
+        "name": "Seoni"
+      },
+      {
+        "id": "district-madhya-pradesh-shahdol",
+        "name": "Shahdol"
+      },
+      {
+        "id": "district-madhya-pradesh-shajapur",
+        "name": "Shajapur"
+      },
+      {
+        "id": "district-madhya-pradesh-sheopur",
+        "name": "Sheopur"
+      },
+      {
+        "id": "district-madhya-pradesh-shivpuri",
+        "name": "Shivpuri"
+      },
+      {
+        "id": "district-madhya-pradesh-sidhi",
+        "name": "Sidhi"
+      },
+      {
+        "id": "district-madhya-pradesh-singrauli",
+        "name": "Singrauli"
+      },
+      {
+        "id": "district-madhya-pradesh-tikamgarh",
+        "name": "Tikamgarh"
+      },
+      {
+        "id": "district-madhya-pradesh-ujjain",
+        "name": "Ujjain"
+      },
+      {
+        "id": "district-madhya-pradesh-umaria",
+        "name": "Umaria"
+      },
+      {
+        "id": "district-madhya-pradesh-vidisha",
+        "name": "Vidisha"
+      }
+    ]
+  },
+  {
+    "id": "state-maharashtra",
+    "name": "Maharashtra",
+    "districts": [
+      {
+        "id": "district-maharashtra-ahmednagar",
+        "name": "Ahmednagar"
+      },
+      {
+        "id": "district-maharashtra-akola",
+        "name": "Akola"
+      },
+      {
+        "id": "district-maharashtra-amravati",
+        "name": "Amravati"
+      },
+      {
+        "id": "district-maharashtra-aurangabad",
+        "name": "Aurangabad"
+      },
+      {
+        "id": "district-maharashtra-beed",
+        "name": "Beed"
+      },
+      {
+        "id": "district-maharashtra-bhandara",
+        "name": "Bhandara"
+      },
+      {
+        "id": "district-maharashtra-buldhana",
+        "name": "Buldhana"
+      },
+      {
+        "id": "district-maharashtra-chandrapur",
+        "name": "Chandrapur"
+      },
+      {
+        "id": "district-maharashtra-dhule",
+        "name": "Dhule"
+      },
+      {
+        "id": "district-maharashtra-gadchiroli",
+        "name": "Gadchiroli"
+      },
+      {
+        "id": "district-maharashtra-gondia",
+        "name": "Gondia"
+      },
+      {
+        "id": "district-maharashtra-hingoli",
+        "name": "Hingoli"
+      },
+      {
+        "id": "district-maharashtra-jalgaon",
+        "name": "Jalgaon"
+      },
+      {
+        "id": "district-maharashtra-jalna",
+        "name": "Jalna"
+      },
+      {
+        "id": "district-maharashtra-kolhapur",
+        "name": "Kolhapur"
+      },
+      {
+        "id": "district-maharashtra-latur",
+        "name": "Latur"
+      },
+      {
+        "id": "district-maharashtra-mumbai-city",
+        "name": "Mumbai City"
+      },
+      {
+        "id": "district-maharashtra-mumbai-suburban",
+        "name": "Mumbai Suburban"
+      },
+      {
+        "id": "district-maharashtra-nagpur",
+        "name": "Nagpur"
+      },
+      {
+        "id": "district-maharashtra-nanded",
+        "name": "Nanded"
+      },
+      {
+        "id": "district-maharashtra-nandurbar",
+        "name": "Nandurbar"
+      },
+      {
+        "id": "district-maharashtra-nashik",
+        "name": "Nashik"
+      },
+      {
+        "id": "district-maharashtra-osmanabad",
+        "name": "Osmanabad"
+      },
+      {
+        "id": "district-maharashtra-palghar",
+        "name": "Palghar"
+      },
+      {
+        "id": "district-maharashtra-parbhani",
+        "name": "Parbhani"
+      },
+      {
+        "id": "district-maharashtra-pune",
+        "name": "Pune"
+      },
+      {
+        "id": "district-maharashtra-raigad",
+        "name": "Raigad"
+      },
+      {
+        "id": "district-maharashtra-ratnagiri",
+        "name": "Ratnagiri"
+      },
+      {
+        "id": "district-maharashtra-sangli",
+        "name": "Sangli"
+      },
+      {
+        "id": "district-maharashtra-satara",
+        "name": "Satara"
+      },
+      {
+        "id": "district-maharashtra-sindhudurg",
+        "name": "Sindhudurg"
+      },
+      {
+        "id": "district-maharashtra-solapur",
+        "name": "Solapur"
+      },
+      {
+        "id": "district-maharashtra-thane",
+        "name": "Thane"
+      },
+      {
+        "id": "district-maharashtra-wardha",
+        "name": "Wardha"
+      },
+      {
+        "id": "district-maharashtra-washim",
+        "name": "Washim"
+      },
+      {
+        "id": "district-maharashtra-yavatmal",
+        "name": "Yavatmal"
+      }
+    ]
+  },
+  {
+    "id": "state-manipur",
+    "name": "Manipur",
+    "districts": [
+      {
+        "id": "district-manipur-bishnupur",
+        "name": "Bishnupur"
+      },
+      {
+        "id": "district-manipur-chandel",
+        "name": "Chandel"
+      },
+      {
+        "id": "district-manipur-churachandpur",
+        "name": "Churachandpur"
+      },
+      {
+        "id": "district-manipur-imphal-east",
+        "name": "Imphal East"
+      },
+      {
+        "id": "district-manipur-imphal-west",
+        "name": "Imphal West"
+      },
+      {
+        "id": "district-manipur-jiribam",
+        "name": "Jiribam"
+      },
+      {
+        "id": "district-manipur-kakching",
+        "name": "Kakching"
+      },
+      {
+        "id": "district-manipur-kamjong",
+        "name": "Kamjong"
+      },
+      {
+        "id": "district-manipur-kangpokpi",
+        "name": "Kangpokpi"
+      },
+      {
+        "id": "district-manipur-noney",
+        "name": "Noney"
+      },
+      {
+        "id": "district-manipur-pherzawl",
+        "name": "Pherzawl"
+      },
+      {
+        "id": "district-manipur-senapati",
+        "name": "Senapati"
+      },
+      {
+        "id": "district-manipur-tamenglong",
+        "name": "Tamenglong"
+      },
+      {
+        "id": "district-manipur-tengnoupal",
+        "name": "Tengnoupal"
+      },
+      {
+        "id": "district-manipur-thoubal",
+        "name": "Thoubal"
+      },
+      {
+        "id": "district-manipur-ukhrul",
+        "name": "Ukhrul"
+      }
+    ]
+  },
+  {
+    "id": "state-meghalaya",
+    "name": "Meghalaya",
+    "districts": [
+      {
+        "id": "district-meghalaya-east-garo-hills",
+        "name": "East Garo Hills"
+      },
+      {
+        "id": "district-meghalaya-east-jaintia-hills",
+        "name": "East Jaintia Hills"
+      },
+      {
+        "id": "district-meghalaya-east-khasi-hills",
+        "name": "East Khasi Hills"
+      },
+      {
+        "id": "district-meghalaya-eastern-west-khasi-hills",
+        "name": "Eastern West Khasi Hills"
+      },
+      {
+        "id": "district-meghalaya-north-garo-hills",
+        "name": "North Garo Hills"
+      },
+      {
+        "id": "district-meghalaya-ri-bhoi",
+        "name": "Ri Bhoi"
+      },
+      {
+        "id": "district-meghalaya-south-garo-hills",
+        "name": "South Garo Hills"
+      },
+      {
+        "id": "district-meghalaya-south-west-garo-hills",
+        "name": "South West Garo Hills"
+      },
+      {
+        "id": "district-meghalaya-south-west-khasi-hills",
+        "name": "South West Khasi Hills"
+      },
+      {
+        "id": "district-meghalaya-west-garo-hills",
+        "name": "West Garo Hills"
+      },
+      {
+        "id": "district-meghalaya-west-jaintia-hills",
+        "name": "West Jaintia Hills"
+      },
+      {
+        "id": "district-meghalaya-west-khasi-hills",
+        "name": "West Khasi Hills"
+      }
+    ]
+  },
+  {
+    "id": "state-mizoram",
+    "name": "Mizoram",
+    "districts": [
+      {
+        "id": "district-mizoram-aizawl",
+        "name": "Aizawl"
+      },
+      {
+        "id": "district-mizoram-champhai",
+        "name": "Champhai"
+      },
+      {
+        "id": "district-mizoram-hnahthial",
+        "name": "Hnahthial"
+      },
+      {
+        "id": "district-mizoram-khawzawl",
+        "name": "Khawzawl"
+      },
+      {
+        "id": "district-mizoram-kolasib",
+        "name": "Kolasib"
+      },
+      {
+        "id": "district-mizoram-lawngtlai",
+        "name": "Lawngtlai"
+      },
+      {
+        "id": "district-mizoram-lunglei",
+        "name": "Lunglei"
+      },
+      {
+        "id": "district-mizoram-mamit",
+        "name": "Mamit"
+      },
+      {
+        "id": "district-mizoram-saiha",
+        "name": "Saiha"
+      },
+      {
+        "id": "district-mizoram-saitual",
+        "name": "Saitual"
+      },
+      {
+        "id": "district-mizoram-serchhip",
+        "name": "Serchhip"
+      }
+    ]
+  },
+  {
+    "id": "state-nagaland",
+    "name": "Nagaland",
+    "districts": [
+      {
+        "id": "district-nagaland-chumoukedima",
+        "name": "Chumoukedima"
+      },
+      {
+        "id": "district-nagaland-dimapur",
+        "name": "Dimapur"
+      },
+      {
+        "id": "district-nagaland-kiphire",
+        "name": "Kiphire"
+      },
+      {
+        "id": "district-nagaland-kohima",
+        "name": "Kohima"
+      },
+      {
+        "id": "district-nagaland-longleng",
+        "name": "Longleng"
+      },
+      {
+        "id": "district-nagaland-mokokchung",
+        "name": "Mokokchung"
+      },
+      {
+        "id": "district-nagaland-mon",
+        "name": "Mon"
+      },
+      {
+        "id": "district-nagaland-niuland",
+        "name": "Niuland"
+      },
+      {
+        "id": "district-nagaland-noklak",
+        "name": "Noklak"
+      },
+      {
+        "id": "district-nagaland-peren",
+        "name": "Peren"
+      },
+      {
+        "id": "district-nagaland-phokhungchuk-ghosu",
+        "name": "Phokhungchuk Ghosu"
+      },
+      {
+        "id": "district-nagaland-phek",
+        "name": "Phek"
+      },
+      {
+        "id": "district-nagaland-shamator",
+        "name": "Shamator"
+      },
+      {
+        "id": "district-nagaland-tseminyu",
+        "name": "Tseminyu"
+      },
+      {
+        "id": "district-nagaland-tuensang",
+        "name": "Tuensang"
+      },
+      {
+        "id": "district-nagaland-wokha",
+        "name": "Wokha"
+      },
+      {
+        "id": "district-nagaland-zunheboto",
+        "name": "Zunheboto"
+      }
+    ]
+  },
+  {
+    "id": "state-odisha",
+    "name": "Odisha",
+    "districts": [
+      {
+        "id": "district-odisha-angul",
+        "name": "Angul"
+      },
+      {
+        "id": "district-odisha-boudh",
+        "name": "Boudh"
+      },
+      {
+        "id": "district-odisha-balangir",
+        "name": "Balangir"
+      },
+      {
+        "id": "district-odisha-bargarh",
+        "name": "Bargarh"
+      },
+      {
+        "id": "district-odisha-balasore",
+        "name": "Balasore"
+      },
+      {
+        "id": "district-odisha-bhadrak",
+        "name": "Bhadrak"
+      },
+      {
+        "id": "district-odisha-cuttack",
+        "name": "Cuttack"
+      },
+      {
+        "id": "district-odisha-deogarh",
+        "name": "Deogarh"
+      },
+      {
+        "id": "district-odisha-dhenkanal",
+        "name": "Dhenkanal"
+      },
+      {
+        "id": "district-odisha-gajapati",
+        "name": "Gajapati"
+      },
+      {
+        "id": "district-odisha-ganjam",
+        "name": "Ganjam"
+      },
+      {
+        "id": "district-odisha-jagatsinghpur",
+        "name": "Jagatsinghpur"
+      },
+      {
+        "id": "district-odisha-jajpur",
+        "name": "Jajpur"
+      },
+      {
+        "id": "district-odisha-jharsuguda",
+        "name": "Jharsuguda"
+      },
+      {
+        "id": "district-odisha-kalahandi",
+        "name": "Kalahandi"
+      },
+      {
+        "id": "district-odisha-kandhamal",
+        "name": "Kandhamal"
+      },
+      {
+        "id": "district-odisha-kendrapara",
+        "name": "Kendrapara"
+      },
+      {
+        "id": "district-odisha-kendujhar",
+        "name": "Kendujhar"
+      },
+      {
+        "id": "district-odisha-khordha",
+        "name": "Khordha"
+      },
+      {
+        "id": "district-odisha-koraput",
+        "name": "Koraput"
+      },
+      {
+        "id": "district-odisha-malkangiri",
+        "name": "Malkangiri"
+      },
+      {
+        "id": "district-odisha-mayurbhanj",
+        "name": "Mayurbhanj"
+      },
+      {
+        "id": "district-odisha-nabarangpur",
+        "name": "Nabarangpur"
+      },
+      {
+        "id": "district-odisha-nayagarh",
+        "name": "Nayagarh"
+      },
+      {
+        "id": "district-odisha-nuapada",
+        "name": "Nuapada"
+      },
+      {
+        "id": "district-odisha-puri",
+        "name": "Puri"
+      },
+      {
+        "id": "district-odisha-rayagada",
+        "name": "Rayagada"
+      },
+      {
+        "id": "district-odisha-sambalpur",
+        "name": "Sambalpur"
+      },
+      {
+        "id": "district-odisha-subarnapur",
+        "name": "Subarnapur"
+      },
+      {
+        "id": "district-odisha-sundargarh",
+        "name": "Sundargarh"
+      }
+    ]
+  },
+  {
+    "id": "state-puducherry",
+    "name": "Puducherry",
+    "districts": [
+      {
+        "id": "district-puducherry-karaikal",
+        "name": "Karaikal"
+      },
+      {
+        "id": "district-puducherry-mahe",
+        "name": "Mahe"
+      },
+      {
+        "id": "district-puducherry-puducherry",
+        "name": "Puducherry"
+      },
+      {
+        "id": "district-puducherry-yanam",
+        "name": "Yanam"
+      }
+    ]
+  },
+  {
+    "id": "state-punjab",
+    "name": "Punjab",
+    "districts": [
+      {
+        "id": "district-punjab-amritsar",
+        "name": "Amritsar"
+      },
+      {
+        "id": "district-punjab-barnala",
+        "name": "Barnala"
+      },
+      {
+        "id": "district-punjab-bathinda",
+        "name": "Bathinda"
+      },
+      {
+        "id": "district-punjab-faridkot",
+        "name": "Faridkot"
+      },
+      {
+        "id": "district-punjab-fatehgarh-sahib",
+        "name": "Fatehgarh Sahib"
+      },
+      {
+        "id": "district-punjab-fazilka",
+        "name": "Fazilka"
+      },
+      {
+        "id": "district-punjab-ferozepur",
+        "name": "Ferozepur"
+      },
+      {
+        "id": "district-punjab-gurdaspur",
+        "name": "Gurdaspur"
+      },
+      {
+        "id": "district-punjab-hoshiarpur",
+        "name": "Hoshiarpur"
+      },
+      {
+        "id": "district-punjab-jalandhar",
+        "name": "Jalandhar"
+      },
+      {
+        "id": "district-punjab-kapurthala",
+        "name": "Kapurthala"
+      },
+      {
+        "id": "district-punjab-ludhiana",
+        "name": "Ludhiana"
+      },
+      {
+        "id": "district-punjab-malerkotla",
+        "name": "Malerkotla"
+      },
+      {
+        "id": "district-punjab-mansa",
+        "name": "Mansa"
+      },
+      {
+        "id": "district-punjab-moga",
+        "name": "Moga"
+      },
+      {
+        "id": "district-punjab-pathankot",
+        "name": "Pathankot"
+      },
+      {
+        "id": "district-punjab-patiala",
+        "name": "Patiala"
+      },
+      {
+        "id": "district-punjab-rupnagar",
+        "name": "Rupnagar"
+      },
+      {
+        "id": "district-punjab-sahibzada-ajit-singh-nagar",
+        "name": "Sahibzada Ajit Singh Nagar"
+      },
+      {
+        "id": "district-punjab-sangrur",
+        "name": "Sangrur"
+      },
+      {
+        "id": "district-punjab-shaheed-bhagat-singh-nagar",
+        "name": "Shaheed Bhagat Singh Nagar"
+      },
+      {
+        "id": "district-punjab-sri-muktsar-sahib",
+        "name": "Sri Muktsar Sahib"
+      },
+      {
+        "id": "district-punjab-tarn-taran",
+        "name": "Tarn Taran"
+      }
+    ]
+  },
+  {
+    "id": "state-rajasthan",
+    "name": "Rajasthan",
+    "districts": [
+      {
+        "id": "district-rajasthan-ajmer",
+        "name": "Ajmer"
+      },
+      {
+        "id": "district-rajasthan-alwar",
+        "name": "Alwar"
+      },
+      {
+        "id": "district-rajasthan-anupgarh",
+        "name": "Anupgarh"
+      },
+      {
+        "id": "district-rajasthan-balotra",
+        "name": "Balotra"
+      },
+      {
+        "id": "district-rajasthan-banswara",
+        "name": "Banswara"
+      },
+      {
+        "id": "district-rajasthan-baran",
+        "name": "Baran"
+      },
+      {
+        "id": "district-rajasthan-barmer",
+        "name": "Barmer"
+      },
+      {
+        "id": "district-rajasthan-beawar",
+        "name": "Beawar"
+      },
+      {
+        "id": "district-rajasthan-bharatpur",
+        "name": "Bharatpur"
+      },
+      {
+        "id": "district-rajasthan-bhilwara",
+        "name": "Bhilwara"
+      },
+      {
+        "id": "district-rajasthan-bikaner",
+        "name": "Bikaner"
+      },
+      {
+        "id": "district-rajasthan-bundi",
+        "name": "Bundi"
+      },
+      {
+        "id": "district-rajasthan-chittorgarh",
+        "name": "Chittorgarh"
+      },
+      {
+        "id": "district-rajasthan-churu",
+        "name": "Churu"
+      },
+      {
+        "id": "district-rajasthan-dausa",
+        "name": "Dausa"
+      },
+      {
+        "id": "district-rajasthan-deeg",
+        "name": "Deeg"
+      },
+      {
+        "id": "district-rajasthan-dholpur",
+        "name": "Dholpur"
+      },
+      {
+        "id": "district-rajasthan-didwana-kuchamana",
+        "name": "Didwana-Kuchamana"
+      },
+      {
+        "id": "district-rajasthan-dudu",
+        "name": "Dudu"
+      },
+      {
+        "id": "district-rajasthan-dungarpur",
+        "name": "Dungarpur"
+      },
+      {
+        "id": "district-rajasthan-gangapur-city",
+        "name": "Gangapur City"
+      },
+      {
+        "id": "district-rajasthan-hanumangarh",
+        "name": "Hanumangarh"
+      },
+      {
+        "id": "district-rajasthan-jaipur",
+        "name": "Jaipur"
+      },
+      {
+        "id": "district-rajasthan-jaisalmer",
+        "name": "Jaisalmer"
+      },
+      {
+        "id": "district-rajasthan-jalore",
+        "name": "Jalore"
+      },
+      {
+        "id": "district-rajasthan-jhalawar",
+        "name": "Jhalawar"
+      },
+      {
+        "id": "district-rajasthan-jhunjhunu",
+        "name": "Jhunjhunu"
+      },
+      {
+        "id": "district-rajasthan-jodhpur",
+        "name": "Jodhpur"
+      },
+      {
+        "id": "district-rajasthan-karauli",
+        "name": "Karauli"
+      },
+      {
+        "id": "district-rajasthan-khairthal-tijara",
+        "name": "Khairthal-Tijara"
+      },
+      {
+        "id": "district-rajasthan-kota",
+        "name": "Kota"
+      },
+      {
+        "id": "district-rajasthan-kotputli-behror",
+        "name": "Kotputli-Behror"
+      },
+      {
+        "id": "district-rajasthan-nagaur",
+        "name": "Nagaur"
+      },
+      {
+        "id": "district-rajasthan-neem-ka-thana",
+        "name": "Neem Ka Thana"
+      },
+      {
+        "id": "district-rajasthan-pali",
+        "name": "Pali"
+      },
+      {
+        "id": "district-rajasthan-phalodi",
+        "name": "Phalodi"
+      },
+      {
+        "id": "district-rajasthan-pratapgarh",
+        "name": "Pratapgarh"
+      },
+      {
+        "id": "district-rajasthan-rajsamand",
+        "name": "Rajsamand"
+      },
+      {
+        "id": "district-rajasthan-salumbar",
+        "name": "Salumbar"
+      },
+      {
+        "id": "district-rajasthan-sawai-madhopur",
+        "name": "Sawai Madhopur"
+      },
+      {
+        "id": "district-rajasthan-shahpura",
+        "name": "Shahpura"
+      },
+      {
+        "id": "district-rajasthan-sikar",
+        "name": "Sikar"
+      },
+      {
+        "id": "district-rajasthan-sirohi",
+        "name": "Sirohi"
+      },
+      {
+        "id": "district-rajasthan-sri-ganganagar",
+        "name": "Sri Ganganagar"
+      },
+      {
+        "id": "district-rajasthan-tonk",
+        "name": "Tonk"
+      },
+      {
+        "id": "district-rajasthan-udaipur",
+        "name": "Udaipur"
+      }
+    ]
+  },
+  {
+    "id": "state-sikkim",
+    "name": "Sikkim",
+    "districts": [
+      {
+        "id": "district-sikkim-east-sikkim",
+        "name": "East Sikkim"
+      },
+      {
+        "id": "district-sikkim-gangtok",
+        "name": "Gangtok"
+      },
+      {
+        "id": "district-sikkim-north-sikkim",
+        "name": "North Sikkim"
+      },
+      {
+        "id": "district-sikkim-pakyong",
+        "name": "Pakyong"
+      },
+      {
+        "id": "district-sikkim-soreng",
+        "name": "Soreng"
+      },
+      {
+        "id": "district-sikkim-south-sikkim",
+        "name": "South Sikkim"
+      }
+    ]
+  },
+  {
+    "id": "state-tamil-nadu",
+    "name": "Tamil Nadu",
+    "districts": [
+      {
+        "id": "district-tamil-nadu-ariyalur",
+        "name": "Ariyalur"
+      },
+      {
+        "id": "district-tamil-nadu-chengalpattu",
+        "name": "Chengalpattu"
+      },
+      {
+        "id": "district-tamil-nadu-chennai",
+        "name": "Chennai"
+      },
+      {
+        "id": "district-tamil-nadu-coimbatore",
+        "name": "Coimbatore"
+      },
+      {
+        "id": "district-tamil-nadu-cuddalore",
+        "name": "Cuddalore"
+      },
+      {
+        "id": "district-tamil-nadu-dharmapuri",
+        "name": "Dharmapuri"
+      },
+      {
+        "id": "district-tamil-nadu-dindigul",
+        "name": "Dindigul"
+      },
+      {
+        "id": "district-tamil-nadu-erode",
+        "name": "Erode"
+      },
+      {
+        "id": "district-tamil-nadu-kallakurichi",
+        "name": "Kallakurichi"
+      },
+      {
+        "id": "district-tamil-nadu-kancheepuram",
+        "name": "Kancheepuram"
+      },
+      {
+        "id": "district-tamil-nadu-karur",
+        "name": "Karur"
+      },
+      {
+        "id": "district-tamil-nadu-krishnagiri",
+        "name": "Krishnagiri"
+      },
+      {
+        "id": "district-tamil-nadu-madurai",
+        "name": "Madurai"
+      },
+      {
+        "id": "district-tamil-nadu-mayiladuthurai",
+        "name": "Mayiladuthurai"
+      },
+      {
+        "id": "district-tamil-nadu-nagapattinam",
+        "name": "Nagapattinam"
+      },
+      {
+        "id": "district-tamil-nadu-kanniyakumari",
+        "name": "Kanniyakumari"
+      },
+      {
+        "id": "district-tamil-nadu-namakkal",
+        "name": "Namakkal"
+      },
+      {
+        "id": "district-tamil-nadu-perambalur",
+        "name": "Perambalur"
+      },
+      {
+        "id": "district-tamil-nadu-pudukkottai",
+        "name": "Pudukkottai"
+      },
+      {
+        "id": "district-tamil-nadu-ramanathapuram",
+        "name": "Ramanathapuram"
+      },
+      {
+        "id": "district-tamil-nadu-ranipet",
+        "name": "Ranipet"
+      },
+      {
+        "id": "district-tamil-nadu-salem",
+        "name": "Salem"
+      },
+      {
+        "id": "district-tamil-nadu-sivaganga",
+        "name": "Sivaganga"
+      },
+      {
+        "id": "district-tamil-nadu-tenkasi",
+        "name": "Tenkasi"
+      },
+      {
+        "id": "district-tamil-nadu-thanjavur",
+        "name": "Thanjavur"
+      },
+      {
+        "id": "district-tamil-nadu-theni",
+        "name": "Theni"
+      },
+      {
+        "id": "district-tamil-nadu-thoothukudi",
+        "name": "Thoothukudi"
+      },
+      {
+        "id": "district-tamil-nadu-tiruchirappalli",
+        "name": "Tiruchirappalli"
+      },
+      {
+        "id": "district-tamil-nadu-tirunelveli",
+        "name": "Tirunelveli"
+      },
+      {
+        "id": "district-tamil-nadu-tirupathur",
+        "name": "Tirupathur"
+      },
+      {
+        "id": "district-tamil-nadu-tiruppur",
+        "name": "Tiruppur"
+      },
+      {
+        "id": "district-tamil-nadu-tiruvallur",
+        "name": "Tiruvallur"
+      },
+      {
+        "id": "district-tamil-nadu-tiruvannamalai",
+        "name": "Tiruvannamalai"
+      },
+      {
+        "id": "district-tamil-nadu-tiruvarur",
+        "name": "Tiruvarur"
+      },
+      {
+        "id": "district-tamil-nadu-vellore",
+        "name": "Vellore"
+      },
+      {
+        "id": "district-tamil-nadu-viluppuram",
+        "name": "Viluppuram"
+      },
+      {
+        "id": "district-tamil-nadu-virudhunagar",
+        "name": "Virudhunagar"
+      }
+    ]
+  },
+  {
+    "id": "state-telangana",
+    "name": "Telangana",
+    "districts": [
+      {
+        "id": "district-telangana-adilabad",
+        "name": "Adilabad"
+      },
+      {
+        "id": "district-telangana-bhadradri-kothagudem",
+        "name": "Bhadradri Kothagudem"
+      },
+      {
+        "id": "district-telangana-hanamkonda",
+        "name": "Hanamkonda"
+      },
+      {
+        "id": "district-telangana-hyderabad",
+        "name": "Hyderabad"
+      },
+      {
+        "id": "district-telangana-jagtial",
+        "name": "Jagtial"
+      },
+      {
+        "id": "district-telangana-jangaon",
+        "name": "Jangaon"
+      },
+      {
+        "id": "district-telangana-jayashankar-bhupalpally",
+        "name": "Jayashankar Bhupalpally"
+      },
+      {
+        "id": "district-telangana-jogulamba-gadwal",
+        "name": "Jogulamba Gadwal"
+      },
+      {
+        "id": "district-telangana-kamareddy",
+        "name": "Kamareddy"
+      },
+      {
+        "id": "district-telangana-karimnagar",
+        "name": "Karimnagar"
+      },
+      {
+        "id": "district-telangana-khammam",
+        "name": "Khammam"
+      },
+      {
+        "id": "district-telangana-komaram-bheem-asifabad",
+        "name": "Komaram Bheem Asifabad"
+      },
+      {
+        "id": "district-telangana-mahabubabad",
+        "name": "Mahabubabad"
+      },
+      {
+        "id": "district-telangana-mahbubnagar",
+        "name": "Mahbubnagar"
+      },
+      {
+        "id": "district-telangana-mancherial",
+        "name": "Mancherial"
+      },
+      {
+        "id": "district-telangana-medak",
+        "name": "Medak"
+      },
+      {
+        "id": "district-telangana-medchal-malkajgiri",
+        "name": "Medchal-Malkajgiri"
+      },
+      {
+        "id": "district-telangana-mulugu",
+        "name": "Mulugu"
+      },
+      {
+        "id": "district-telangana-nagarkurnool",
+        "name": "Nagarkurnool"
+      },
+      {
+        "id": "district-telangana-nalgonda",
+        "name": "Nalgonda"
+      },
+      {
+        "id": "district-telangana-narayanpet",
+        "name": "Narayanpet"
+      },
+      {
+        "id": "district-telangana-nirmal",
+        "name": "Nirmal"
+      },
+      {
+        "id": "district-telangana-nizamabad",
+        "name": "Nizamabad"
+      },
+      {
+        "id": "district-telangana-peddapalli",
+        "name": "Peddapalli"
+      },
+      {
+        "id": "district-telangana-rajanna-sircilla",
+        "name": "Rajanna Sircilla"
+      },
+      {
+        "id": "district-telangana-rangareddy",
+        "name": "Rangareddy"
+      },
+      {
+        "id": "district-telangana-sangareddy",
+        "name": "Sangareddy"
+      },
+      {
+        "id": "district-telangana-siddipet",
+        "name": "Siddipet"
+      },
+      {
+        "id": "district-telangana-suryapet",
+        "name": "Suryapet"
+      },
+      {
+        "id": "district-telangana-vikarabad",
+        "name": "Vikarabad"
+      },
+      {
+        "id": "district-telangana-wanaparthy",
+        "name": "Wanaparthy"
+      },
+      {
+        "id": "district-telangana-warangal",
+        "name": "Warangal"
+      },
+      {
+        "id": "district-telangana-yadadri-bhuvanagiri",
+        "name": "Yadadri Bhuvanagiri"
+      }
+    ]
+  },
+  {
+    "id": "state-tripura",
+    "name": "Tripura",
+    "districts": [
+      {
+        "id": "district-tripura-dhalai",
+        "name": "Dhalai"
+      },
+      {
+        "id": "district-tripura-gomati",
+        "name": "Gomati"
+      },
+      {
+        "id": "district-tripura-khowai",
+        "name": "Khowai"
+      },
+      {
+        "id": "district-tripura-north-tripura",
+        "name": "North Tripura"
+      },
+      {
+        "id": "district-tripura-sepahijala",
+        "name": "Sepahijala"
+      },
+      {
+        "id": "district-tripura-south-tripura",
+        "name": "South Tripura"
+      },
+      {
+        "id": "district-tripura-unakoti",
+        "name": "Unakoti"
+      },
+      {
+        "id": "district-tripura-west-tripura",
+        "name": "West Tripura"
+      }
+    ]
+  },
+  {
+    "id": "state-uttar-pradesh",
+    "name": "Uttar Pradesh",
+    "districts": [
+      {
+        "id": "district-uttar-pradesh-agra",
+        "name": "Agra"
+      },
+      {
+        "id": "district-uttar-pradesh-aligarh",
+        "name": "Aligarh"
+      },
+      {
+        "id": "district-uttar-pradesh-ambedkar-nagar",
+        "name": "Ambedkar Nagar"
+      },
+      {
+        "id": "district-uttar-pradesh-amroha",
+        "name": "Amroha"
+      },
+      {
+        "id": "district-uttar-pradesh-auraiya",
+        "name": "Auraiya"
+      },
+      {
+        "id": "district-uttar-pradesh-ayodhya",
+        "name": "Ayodhya"
+      },
+      {
+        "id": "district-uttar-pradesh-azamgarh",
+        "name": "Azamgarh"
+      },
+      {
+        "id": "district-uttar-pradesh-baghpat",
+        "name": "Baghpat"
+      },
+      {
+        "id": "district-uttar-pradesh-bahraich",
+        "name": "Bahraich"
+      },
+      {
+        "id": "district-uttar-pradesh-ballia",
+        "name": "Ballia"
+      },
+      {
+        "id": "district-uttar-pradesh-balrampur",
+        "name": "Balrampur"
+      },
+      {
+        "id": "district-uttar-pradesh-banda",
+        "name": "Banda"
+      },
+      {
+        "id": "district-uttar-pradesh-barabanki",
+        "name": "Barabanki"
+      },
+      {
+        "id": "district-uttar-pradesh-bareilly",
+        "name": "Bareilly"
+      },
+      {
+        "id": "district-uttar-pradesh-basti",
+        "name": "Basti"
+      },
+      {
+        "id": "district-uttar-pradesh-bhadohi",
+        "name": "Bhadohi"
+      },
+      {
+        "id": "district-uttar-pradesh-bijnor",
+        "name": "Bijnor"
+      },
+      {
+        "id": "district-uttar-pradesh-budaun",
+        "name": "Budaun"
+      },
+      {
+        "id": "district-uttar-pradesh-bulandshahr",
+        "name": "Bulandshahr"
+      },
+      {
+        "id": "district-uttar-pradesh-chandauli",
+        "name": "Chandauli"
+      },
+      {
+        "id": "district-uttar-pradesh-chitrakoot",
+        "name": "Chitrakoot"
+      },
+      {
+        "id": "district-uttar-pradesh-deoria",
+        "name": "Deoria"
+      },
+      {
+        "id": "district-uttar-pradesh-etah",
+        "name": "Etah"
+      },
+      {
+        "id": "district-uttar-pradesh-etawah",
+        "name": "Etawah"
+      },
+      {
+        "id": "district-uttar-pradesh-farrukhabad",
+        "name": "Farrukhabad"
+      },
+      {
+        "id": "district-uttar-pradesh-fatehpur",
+        "name": "Fatehpur"
+      },
+      {
+        "id": "district-uttar-pradesh-firozabad",
+        "name": "Firozabad"
+      },
+      {
+        "id": "district-uttar-pradesh-gautam-buddha-nagar",
+        "name": "Gautam Buddha Nagar"
+      },
+      {
+        "id": "district-uttar-pradesh-ghaziabad",
+        "name": "Ghaziabad"
+      },
+      {
+        "id": "district-uttar-pradesh-ghazipur",
+        "name": "Ghazipur"
+      },
+      {
+        "id": "district-uttar-pradesh-gonda",
+        "name": "Gonda"
+      },
+      {
+        "id": "district-uttar-pradesh-gorakhpur",
+        "name": "Gorakhpur"
+      },
+      {
+        "id": "district-uttar-pradesh-hamirpur",
+        "name": "Hamirpur"
+      },
+      {
+        "id": "district-uttar-pradesh-hapur",
+        "name": "Hapur"
+      },
+      {
+        "id": "district-uttar-pradesh-hardoi",
+        "name": "Hardoi"
+      },
+      {
+        "id": "district-uttar-pradesh-hathras",
+        "name": "Hathras"
+      },
+      {
+        "id": "district-uttar-pradesh-jalaun",
+        "name": "Jalaun"
+      },
+      {
+        "id": "district-uttar-pradesh-jaunpur",
+        "name": "Jaunpur"
+      },
+      {
+        "id": "district-uttar-pradesh-jhansi",
+        "name": "Jhansi"
+      },
+      {
+        "id": "district-uttar-pradesh-kannauj",
+        "name": "Kannauj"
+      },
+      {
+        "id": "district-uttar-pradesh-kanpur-dehat",
+        "name": "Kanpur Dehat"
+      },
+      {
+        "id": "district-uttar-pradesh-kanpur-nagar",
+        "name": "Kanpur Nagar"
+      },
+      {
+        "id": "district-uttar-pradesh-kasganj",
+        "name": "Kasganj"
+      },
+      {
+        "id": "district-uttar-pradesh-kaushambi",
+        "name": "Kaushambi"
+      },
+      {
+        "id": "district-uttar-pradesh-kushinagar",
+        "name": "Kushinagar"
+      },
+      {
+        "id": "district-uttar-pradesh-lakhimpur-kheri",
+        "name": "Lakhimpur Kheri"
+      },
+      {
+        "id": "district-uttar-pradesh-lalitpur",
+        "name": "Lalitpur"
+      },
+      {
+        "id": "district-uttar-pradesh-lucknow",
+        "name": "Lucknow"
+      },
+      {
+        "id": "district-uttar-pradesh-maharajganj",
+        "name": "Maharajganj"
+      },
+      {
+        "id": "district-uttar-pradesh-mahoba",
+        "name": "Mahoba"
+      },
+      {
+        "id": "district-uttar-pradesh-mainpuri",
+        "name": "Mainpuri"
+      },
+      {
+        "id": "district-uttar-pradesh-mathura",
+        "name": "Mathura"
+      },
+      {
+        "id": "district-uttar-pradesh-mau",
+        "name": "Mau"
+      },
+      {
+        "id": "district-uttar-pradesh-meerut",
+        "name": "Meerut"
+      },
+      {
+        "id": "district-uttar-pradesh-mirzapur",
+        "name": "Mirzapur"
+      },
+      {
+        "id": "district-uttar-pradesh-moradabad",
+        "name": "Moradabad"
+      },
+      {
+        "id": "district-uttar-pradesh-muzaffarnagar",
+        "name": "Muzaffarnagar"
+      },
+      {
+        "id": "district-uttar-pradesh-pilibhit",
+        "name": "Pilibhit"
+      },
+      {
+        "id": "district-uttar-pradesh-pratapgarh",
+        "name": "Pratapgarh"
+      },
+      {
+        "id": "district-uttar-pradesh-prayagraj",
+        "name": "Prayagraj"
+      },
+      {
+        "id": "district-uttar-pradesh-raebareli",
+        "name": "Raebareli"
+      },
+      {
+        "id": "district-uttar-pradesh-rampur",
+        "name": "Rampur"
+      },
+      {
+        "id": "district-uttar-pradesh-saharanpur",
+        "name": "Saharanpur"
+      },
+      {
+        "id": "district-uttar-pradesh-sambhal",
+        "name": "Sambhal"
+      },
+      {
+        "id": "district-uttar-pradesh-sant-kabir-nagar",
+        "name": "Sant Kabir Nagar"
+      },
+      {
+        "id": "district-uttar-pradesh-shahjahanpur",
+        "name": "Shahjahanpur"
+      },
+      {
+        "id": "district-uttar-pradesh-shamli",
+        "name": "Shamli"
+      },
+      {
+        "id": "district-uttar-pradesh-shravasti",
+        "name": "Shravasti"
+      },
+      {
+        "id": "district-uttar-pradesh-siddharthnagar",
+        "name": "Siddharthnagar"
+      },
+      {
+        "id": "district-uttar-pradesh-sitapur",
+        "name": "Sitapur"
+      },
+      {
+        "id": "district-uttar-pradesh-sonbhadra",
+        "name": "Sonbhadra"
+      },
+      {
+        "id": "district-uttar-pradesh-sultanpur",
+        "name": "Sultanpur"
+      },
+      {
+        "id": "district-uttar-pradesh-unnao",
+        "name": "Unnao"
+      },
+      {
+        "id": "district-uttar-pradesh-varanasi",
+        "name": "Varanasi"
+      }
+    ]
+  },
+  {
+    "id": "state-uttarakhand",
+    "name": "Uttarakhand",
+    "districts": [
+      {
+        "id": "district-uttarakhand-almora",
+        "name": "Almora"
+      },
+      {
+        "id": "district-uttarakhand-bageshwar",
+        "name": "Bageshwar"
+      },
+      {
+        "id": "district-uttarakhand-chamoli",
+        "name": "Chamoli"
+      },
+      {
+        "id": "district-uttarakhand-champawat",
+        "name": "Champawat"
+      },
+      {
+        "id": "district-uttarakhand-dehradun",
+        "name": "Dehradun"
+      },
+      {
+        "id": "district-uttarakhand-haridwar",
+        "name": "Haridwar"
+      },
+      {
+        "id": "district-uttarakhand-nainital",
+        "name": "Nainital"
+      },
+      {
+        "id": "district-uttarakhand-pauri-garhwal",
+        "name": "Pauri Garhwal"
+      },
+      {
+        "id": "district-uttarakhand-pithoragarh",
+        "name": "Pithoragarh"
+      },
+      {
+        "id": "district-uttarakhand-rudraprayag",
+        "name": "Rudraprayag"
+      },
+      {
+        "id": "district-uttarakhand-tehri-garhwal",
+        "name": "Tehri Garhwal"
+      },
+      {
+        "id": "district-uttarakhand-udham-singh-nagar",
+        "name": "Udham Singh Nagar"
+      },
+      {
+        "id": "district-uttarakhand-uttarkashi",
+        "name": "Uttarkashi"
+      }
+    ]
+  },
+  {
+    "id": "state-west-bengal",
+    "name": "West Bengal",
+    "districts": [
+      {
+        "id": "district-west-bengal-alipurduar",
+        "name": "Alipurduar"
+      },
+      {
+        "id": "district-west-bengal-bankura",
+        "name": "Bankura"
+      },
+      {
+        "id": "district-west-bengal-paschim-bardhaman",
+        "name": "Paschim Bardhaman"
+      },
+      {
+        "id": "district-west-bengal-purba-bardhaman",
+        "name": "Purba Bardhaman"
+      },
+      {
+        "id": "district-west-bengal-birbhum",
+        "name": "Birbhum"
+      },
+      {
+        "id": "district-west-bengal-cooch-behar",
+        "name": "Cooch Behar"
+      },
+      {
+        "id": "district-west-bengal-dakshin-dinajpur",
+        "name": "Dakshin Dinajpur"
+      },
+      {
+        "id": "district-west-bengal-darjeeling",
+        "name": "Darjeeling"
+      },
+      {
+        "id": "district-west-bengal-hooghly",
+        "name": "Hooghly"
+      },
+      {
+        "id": "district-west-bengal-howrah",
+        "name": "Howrah"
+      },
+      {
+        "id": "district-west-bengal-jalpaiguri",
+        "name": "Jalpaiguri"
+      },
+      {
+        "id": "district-west-bengal-jhargram",
+        "name": "Jhargram"
+      },
+      {
+        "id": "district-west-bengal-kalimpong",
+        "name": "Kalimpong"
+      },
+      {
+        "id": "district-west-bengal-kolkata",
+        "name": "Kolkata"
+      },
+      {
+        "id": "district-west-bengal-maldah",
+        "name": "Maldah"
+      },
+      {
+        "id": "district-west-bengal-murshidabad",
+        "name": "Murshidabad"
+      },
+      {
+        "id": "district-west-bengal-nadia",
+        "name": "Nadia"
+      },
+      {
+        "id": "district-west-bengal-north-24-parganas",
+        "name": "North 24 Parganas"
+      },
+      {
+        "id": "district-west-bengal-south-24-parganas",
+        "name": "South 24 Parganas"
+      },
+      {
+        "id": "district-west-bengal-uttar-dinajpur",
+        "name": "Uttar Dinajpur"
+      },
+      {
+        "id": "district-west-bengal-purba-medinipur",
+        "name": "Purba Medinipur"
+      },
+      {
+        "id": "district-west-bengal-paschim-medinipur",
+        "name": "Paschim Medinipur"
+      },
+      {
+        "id": "district-west-bengal-siliguri",
+        "name": "Siliguri"
+      }
+    ]
+  }
+]

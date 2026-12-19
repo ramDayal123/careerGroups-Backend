@@ -19,23 +19,21 @@ export class ApiService {
   }
  
   post(endpoint: string, data: any): Observable<any> { 
-    return this.http.post<any>(this.baseUrl + endpoint, data)
+    return this.http.post<any>(this.baseUrl + endpoint, data, { withCredentials: true })
       .pipe(catchError(this.handleError));
   }
 
   get(endpoint: string,): Observable<any> { 
-    return this.http.get<any>(this.baseUrl + endpoint)
+    return this.http.get<any>(this.baseUrl + endpoint, { withCredentials: true })
       .pipe(catchError(this.handleError));
 
   }
-
   delete(endpoint: string,): Observable<any> { 
-    return this.http.delete<any>(this.baseUrl + endpoint,)
+    return this.http.delete<any>(this.baseUrl + endpoint, { withCredentials: true })
       .pipe(catchError(this.handleError));
-
   }
   put(endpoint: string, data: any): Observable<any> { 
-    return this.http.put<any>(this.baseUrl + endpoint,data )
+    return this.http.put<any>(this.baseUrl + endpoint, data, { withCredentials: true })
       .pipe(catchError(this.handleError));
   }
   private handleError(error: HttpErrorResponse) {

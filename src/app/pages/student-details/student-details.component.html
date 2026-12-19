@@ -14,6 +14,19 @@
     </div>
   </div>
 
+  <div *ngIf="successMessage"
+    class="alert alert-success d-flex align-items-center justify-content-between gap-3"
+    role="alert">
+    <div>
+      <i class="bi bi-check-circle-fill me-2"></i>
+      {{ successMessage }}
+    </div>
+    <button type="button"
+      class="btn-close"
+      aria-label="Close success message"
+      (click)="successMessage = ''"></button>
+  </div>
+
   <!-- ADMISSION FORM -->
   <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
 
@@ -63,14 +76,14 @@
 
         <div class="col-md-4">
           <label>Mobile Number *</label>
-          <input type="tel" class="form-control"
+          <input type="tel" class="form-control" maxlength="10"
             formControlName="mobile"
             placeholder="10 digit mobile number">
         </div>
 
         <div class="col-md-4">
           <label>Alternate Mobile</label>
-          <input type="tel" class="form-control"
+          <input type="tel" class="form-control" maxlength="10"
             formControlName="alternateMobile"
             placeholder="Alternate mobile number">
         </div>
@@ -126,22 +139,61 @@
             placeholder="Enter full address"></textarea>
         </div>
 
-        <div class="col-md-4">
-          <label>City</label>
-          <input type="text" class="form-control"
-            formControlName="city">
+      
+
+        <div class="col-md-3">
+          <label>State *</label>
+          <select class="form-select"
+            formControlName="stateId"
+            (change)="onStateChange()"
+            [class.is-invalid]="isFieldInvalid('stateId')">
+            <option value="">Select State</option>
+            <option *ngFor="let state of states" [value]="state.id">
+              {{ state.name }}
+            </option>
+          </select>
+          <div *ngIf="isFieldInvalid('stateId')" class="invalid-feedback d-block">
+            Select a state.
+          </div>
         </div>
 
-        <div class="col-md-4">
-          <label>State</label>
-          <input type="text" class="form-control"
-            formControlName="state">
+        <div class="col-md-3">
+          <label>District *</label>
+          <select class="form-select"
+            formControlName="districtId"
+            (change)="onDistrictChange()"
+            [disabled]="!studentForm.get('stateId')?.value"
+            [class.is-invalid]="isFieldInvalid('districtId')">
+            <option value="">Select District</option>
+            <option *ngFor="let district of districts" [value]="district.id">
+              {{ district.name }}
+            </option>
+          </select>
+          <div *ngIf="isFieldInvalid('districtId')" class="invalid-feedback d-block">
+            Select a district.
+          </div>
         </div>
-
-        <div class="col-md-4">
-          <label>PIN Code</label>
+      <div class="col-md-3">
+          <label>City *</label>
           <input type="text" class="form-control"
-            formControlName="pincode">
+            formControlName="city"
+            placeholder="Enter city"
+            [class.is-invalid]="isFieldInvalid('city')">
+          <div *ngIf="isFieldInvalid('city')" class="invalid-feedback d-block">
+            Enter a valid city name.
+          </div>
+        </div>
+        <div class="col-md-3">
+          <label>PIN Code *</label>
+          <input type="text" class="form-control"
+            formControlName="pincode"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="6 digit PIN code"
+            [class.is-invalid]="isFieldInvalid('pincode')">
+          <div *ngIf="isFieldInvalid('pincode')" class="invalid-feedback d-block">
+            Enter a valid 6-digit PIN code.
+          </div>
         </div>
 
       </div>
@@ -163,6 +215,14 @@
       </div>
 
       <div class="row g-3">
+
+        <div class="col-md-4">
+          <label>Student Registration Number</label>
+          <input type="text" class="form-control"
+            formControlName="registrationNo"
+            readonly>
+          <small class="text-muted">Generated automatically</small>
+        </div>
 
         <div class="col-md-4">
           <label>Course *</label>
@@ -362,7 +422,7 @@
 
           <input
             type="text"
-            class="form-control"
+            class="form-control" 
             placeholder="Search name, registration no, mobile..."
             [value]="searchText"
             (input)="onSearch($event)">

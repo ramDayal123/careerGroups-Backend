@@ -26,7 +26,11 @@
     Loading certificates from database...
   </div>
 
-  <div class="alert alert-danger" *ngIf="apiError">
+  <div
+    class="alert alert-danger"
+    *ngIf="apiError && !showForm"
+    role="alert"
+    aria-live="assertive">
     <i class="bi bi-exclamation-circle"></i>
     {{ apiError }}
   </div>
@@ -105,6 +109,15 @@
       #certificateForm="ngForm"
       (ngSubmit)="saveCertificate(certificateForm)">
 
+      <div
+        class="alert alert-danger form-alert"
+        *ngIf="apiError"
+        role="alert"
+        aria-live="assertive">
+        <i class="bi bi-exclamation-circle"></i>
+        {{ apiError }}
+      </div>
+
       <!-- STUDENT INFORMATION -->
       <h3 class="form-section-title">
         Student Information
@@ -113,7 +126,7 @@
       <div class="form-grid">
 
         <div class="field">
-          <label for="serialNo">Serial Number *</label>
+          <label for="serialNo">Certificate / Serial Number *</label>
 
           <input
             id="serialNo"
@@ -121,8 +134,13 @@
             type="text"
             [(ngModel)]="form.serialNo"
             required
+            readonly
             maxlength="40"
-            placeholder="015391">
+            aria-describedby="serialNoHint">
+
+          <small id="serialNoHint">
+            Generated automatically, for example: CG0001.
+          </small>
         </div>
 
         <div class="field">
@@ -750,7 +768,7 @@
 
                 </span>
 
-                <strong>{{ item.studentName }}</strong>
+                {{ item.studentName }}
 
               </div>
             </td>
