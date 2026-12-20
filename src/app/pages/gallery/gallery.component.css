@@ -418,6 +418,14 @@ textarea.form-control {
   overflow-wrap: anywhere;
 }
 
+.description-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
 .gallery-meta {
   color: #8a97a9;
   font-size: 11px;

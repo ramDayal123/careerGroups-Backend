@@ -1,0 +1,249 @@
+
+<div class="applicant-page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div>
+      <span class="page-label">ADMIN PANEL / APPLICATIONS</span>
+      <h2>Applicant Management</h2>
+      <p>Manage all applicant registration details.</p>
+    </div>
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="content-card">
+
+    <!-- CARD HEADER -->
+    <div class="card-header">
+      <div>
+        <h4>All Applicants</h4>
+        <p>Applicant registration records</p>
+      </div>
+
+      <div class="total-badge">
+        <i class="bi bi-people-fill"></i>
+        Total: {{ applicants.length }}
+      </div>
+    </div>
+
+    <!-- FILTER SECTION -->
+    <div class="filter-section">
+
+      <!-- SEARCH -->
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+
+        <input
+          type="text"
+          placeholder="Search name, mobile, email..."
+          (input)="searchText = $any($event.target).value; currentPage = 1">
+      </div>
+
+      <!-- GENDER FILTER -->
+      <div class="filter-box">
+        <i class="bi bi-funnel"></i>
+
+        <select
+          (change)="selectedGender = $any($event.target).value; currentPage = 1">
+
+          <option value="">All Gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+
+        </select>
+      </div>
+
+      <!-- PAGE SIZE -->
+      <div class="page-size">
+        <label>Show</label>
+
+        <select
+          [value]="pageSize"
+          (change)="pageSize = +$any($event.target).value; currentPage = 1">
+
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="25">25</option>
+          <option value="50">50</option>
+
+        </select>
+
+        <label>Entries</label>
+      </div>
+
+    </div>
+
+    <!-- APPLICANT TABLE -->
+    <div class="table-responsive">
+
+      <table class="table applicant-table">
+
+        <thead>
+          <tr>
+            <th>SR.NO</th>
+            <th>APPLICANT NAME</th>
+            <th>FATHER NAME</th>
+            <th>GENDER</th>
+            <th>INSTITUTE</th>
+            <th>EMAIL</th>
+            <th>MOBILE</th>
+            <th>STATE</th>
+            <th>DISTRICT</th>
+            <th>ACTION</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let applicant of paginatedApplicants; let i = index">
+
+            <!-- SERIAL NUMBER -->
+            <td>
+              <span class="serial">
+                {{ (currentPage - 1) * pageSize + i + 1 }}
+              </span>
+            </td>
+
+            <!-- APPLICANT NAME -->
+            <td>
+              <div class="name-box">
+
+                <div class="user-avatar">
+                  {{ applicant.fullName?.charAt(0) }}
+                </div>
+
+                <strong>{{ applicant.fullName }}</strong>
+
+              </div>
+            </td>
+
+            <!-- FATHER NAME -->
+            <td>{{ applicant.fatherName }}</td>
+
+            <!-- GENDER -->
+            <td>
+              <span
+                class="gender-tag"
+                [ngClass]="applicant.gender?.toLowerCase()">
+
+                {{ applicant.gender }}
+
+              </span>
+            </td>
+
+            <!-- INSTITUTE -->
+            <td>{{ applicant.instituteName }}</td>
+
+            <!-- EMAIL -->
+            <td>{{ applicant.email }}</td>
+
+            <!-- MOBILE -->
+            <td>
+              <span class="mobile-text">
+                {{ applicant.mobileNumber }}
+              </span>
+            </td>
+
+            <!-- STATE -->
+            <td>{{ applicant.state }}</td>
+
+            <!-- DISTRICT -->
+            <td>{{ applicant.district }}</td>
+
+            <!-- ACTION -->
+            <td>
+              <button
+                class="action-delete"
+                (click)="deleteApplicant(applicant._id)"
+                title="Delete Applicant">
+
+                <i class="bi bi-trash3"></i>
+
+              </button>
+            </td>
+
+          </tr>
+
+          <!-- EMPTY STATE -->
+          <tr *ngIf="filteredApplicants.length === 0">
+
+            <td colspan="10" class="empty-row">
+
+              <i class="bi bi-inbox"></i>
+
+              <h5>No Applicant Found</h5>
+
+              <p>No matching applicant records available.</p>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- PAGINATION FOOTER -->
+    <div class="card-footer">
+
+      <div class="record-info">
+
+        Showing
+
+        {{
+          filteredApplicants.length === 0
+            ? 0
+            : (currentPage - 1) * pageSize + 1
+        }}
+
+        to
+
+        {{
+          (currentPage - 1) * pageSize + paginatedApplicants.length
+        }}
+
+        of {{ filteredApplicants.length }} entries
+
+      </div>
+
+      <!-- PAGINATION BUTTONS -->
+      <div class="pagination">
+
+        <button
+          class="page-btn"
+          [disabled]="currentPage === 1"
+          (click)="currentPage = currentPage - 1">
+
+          <i class="bi bi-chevron-left"></i>
+
+        </button>
+
+        <button
+          *ngFor="let page of pageNumbers"
+          class="page-btn"
+          [class.active]="currentPage === page"
+          (click)="currentPage = page">
+
+          {{ page }}
+
+        </button>
+
+        <button
+          class="page-btn"
+          [disabled]="currentPage >= totalPages"
+          (click)="currentPage = currentPage + 1">
+
+          <i class="bi bi-chevron-right"></i>
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

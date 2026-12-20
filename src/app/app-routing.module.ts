@@ -8,6 +8,7 @@ import { GalleryComponent } from './pages/gallery/gallery.component';
 import { TestimonialsComponent } from './pages/testimonials/testimonials.component';
 import { AdminSectionComponent } from './pages/admin-section/admin-section.component';
 import { AuthGuard } from './auth-service/auth.guard';
+import { NewBranchApplicationComponent } from './pages/new-branch-application/new-branch-application.component';
 
 
 const routes: Routes = [
@@ -29,7 +30,7 @@ const routes: Routes = [
       },
       {
         path: 'new-branch',
-        component: AdminSectionComponent,
+        component: NewBranchApplicationComponent,
         data: {
           title: 'New Branch',
           description: 'Add and manage your institute branches.'
