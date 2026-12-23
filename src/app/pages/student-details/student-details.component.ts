@@ -61,6 +61,57 @@ export class StudentDetailsComponent implements OnInit {
     private api: ApiService
   ) {
 
+    // this.studentForm = this.fb.group({
+
+    //   registrationNo: [''],
+    //   studentName: ['', ],
+    //   fatherName: ['', ],
+    //   motherName: [''],
+
+    //   email: ['', [
+    //     ,
+    //     Validators.email
+    //   ]],
+
+    //   mobile: ['', [
+    //     ,
+    //     Validators.pattern(/^[0-9]{10}$/)
+    //   ]],
+
+    //   gender: ['', ],
+    //   dateOfBirth: ['', ],
+    //   address: ['', ],
+    //   city: ['', [
+    //     ,
+    //     Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ.' -]{2,50}$/)
+    //   ]],
+    //   state: ['', ],
+    //   stateId: ['', ],
+    //   district: ['', ],
+    //   districtId: ['', ],
+    //   pincode: ['', [ , Validators.pattern(/^[1-9][0-9]{5}$/)]],
+    //   qualification: [''],
+    //   course: ['', ],
+    //   duration: ['', ],
+
+    //   admissionDate: [
+    //     new Date().toISOString().substring(0, 10),
+       
+    //   ],
+
+    //   joiningDate: [''],
+    //   endDate: [''],
+
+    //   trainingCenter: [
+    //     'Career Groups Of Computer Education'
+    //   ],
+
+    //   photo: [''],
+    //   status: ['Active']
+
+    // });
+
+
     this.studentForm = this.fb.group({
 
       registrationNo: [''],

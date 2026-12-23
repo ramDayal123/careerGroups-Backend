@@ -1,0 +1,1096 @@
+
+<div class="about-admin">
+
+  <!-- PAGE HEADER -->
+  <header class="admin-header">
+
+    <div>
+      <span class="eyebrow">ADMIN PANEL / WEBSITE MANAGEMENT</span>
+      <h2>About Page Management</h2>
+      <p>Manage and customize your Career Groups About page.</p>
+    </div>
+
+    <div class="header-actions">
+
+      <span class="status" [class.published]="about.isPublished">
+        {{ about.isPublished ? 'Published' : 'Draft' }}
+      </span>
+
+      <!-- RESET -->
+      <button
+        type="button"
+        class="reset-btn"
+        (click)="resetDemo()"
+        [disabled]="loading">
+        Reset
+      </button>
+
+      <!-- GET -->
+      <button
+        type="button"
+        class="reset-btn"
+        (click)="getAbout()"
+        [disabled]="loading">
+        ↻ Refresh
+      </button>
+
+      <!-- DELETE -->
+      <button
+        type="button"
+        class="reset-btn"
+        (click)="deleteAbout()"
+        [disabled]="loading || !aboutId">
+        Delete
+      </button>
+
+      <!-- POST / PUT -->
+      <button
+        type="button"
+        class="save-btn"
+        (click)="saveAbout()"
+        [disabled]="loading">
+        {{ loading ? 'Saving...' : '✓ Save Changes' }}
+      </button>
+
+      <!-- PUBLISH -->
+      <button
+        type="button"
+        class="publish-btn"
+        (click)="publishDemo()"
+        [disabled]="loading">
+        Publish →
+      </button>
+
+    </div>
+  </header>
+
+
+  <!-- API MESSAGE -->
+  <div
+    class="message"
+    *ngIf="message"
+    [class.error]="message.toLowerCase().includes('unable') ||
+                   message.toLowerCase().includes('error')">
+
+    {{ message }}
+
+  </div>
+
+
+  <!-- LOADING -->
+  <div class="loading-bar" *ngIf="loading">
+    <span></span>
+    Processing About page data...
+  </div>
+
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="editor-sidebar">
+
+      <div class="sidebar-heading">
+        <h3>Page Sections</h3>
+        <span>5 Sections</span>
+      </div>
+
+      <!-- HERO -->
+      <button
+        type="button"
+        [class.active]="activeTab === 'hero'"
+        (click)="setTab('hero')">
+
+        <span class="nav-number">01</span>
+        <span class="nav-icon">✦</span>
+        <span>Hero Section</span>
+
+      </button>
+
+      <!-- MISSION -->
+      <button
+        type="button"
+        [class.active]="activeTab === 'mission'"
+        (click)="setTab('mission')">
+
+        <span class="nav-number">02</span>
+        <span class="nav-icon">◎</span>
+        <span>Mission & Vision</span>
+
+      </button>
+
+      <!-- APPROACH -->
+      <button
+        type="button"
+        [class.active]="activeTab === 'approach'"
+        (click)="setTab('approach')">
+
+        <span class="nav-number">03</span>
+        <span class="nav-icon">▣</span>
+        <span>Learning Approach</span>
+
+      </button>
+
+      <!-- VALUES -->
+      <button
+        type="button"
+        [class.active]="activeTab === 'values'"
+        (click)="setTab('values')">
+
+        <span class="nav-number">04</span>
+        <span class="nav-icon">◇</span>
+        <span>Our Values</span>
+
+      </button>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- PREVIEW -->
+      <button
+        type="button"
+        class="preview-nav"
+        [class.active]="activeTab === 'preview'"
+        (click)="setTab('preview')">
+
+        <span class="nav-icon">◉</span>
+        <span>Live Website Preview</span>
+
+      </button>
+
+      <div class="sidebar-note">
+        <strong>Editing Mode</strong>
+        <p>Changes appear instantly in Live Preview.</p>
+      </div>
+
+      <!-- DATABASE STATUS -->
+      <div class="sidebar-note database-note">
+
+        <strong>Database Status</strong>
+
+        <p *ngIf="aboutId">
+          <span class="db-dot connected"></span>
+          Record connected
+        </p>
+
+        <p *ngIf="!aboutId">
+          <span class="db-dot"></span>
+          New record
+        </p>
+
+        <small *ngIf="aboutId">
+          ID: {{ aboutId }}
+        </small>
+
+      </div>
+
+    </aside>
+
+
+    <!-- RIGHT CONTENT -->
+    <main class="editor-main">
+
+
+      <!-- ================================= -->
+      <!-- HERO EDITOR -->
+      <!-- ================================= -->
+
+      <section *ngIf="activeTab === 'hero'">
+
+        <div class="section-top">
+
+          <div>
+            <span class="section-label">SECTION 01</span>
+            <h3>Hero Section</h3>
+            <p>Manage your main introduction and director profile.</p>
+          </div>
+
+          <span class="section-icon">✦</span>
+
+        </div>
+
+
+        <div class="form-grid">
+
+          <div class="form-group full">
+            <label>Eyebrow Text</label>
+            <input
+              type="text"
+              name="heroEyebrow"
+              [(ngModel)]="about.hero.eyebrow">
+          </div>
+
+
+          <div class="form-group">
+            <label>Main Heading</label>
+            <textarea
+              rows="3"
+              name="heroHeading"
+              [(ngModel)]="about.hero.heading">
+            </textarea>
+          </div>
+
+
+          <div class="form-group">
+            <label>Highlighted Heading</label>
+            <input
+              type="text"
+              name="heroHighlight"
+              [(ngModel)]="about.hero.highlightText">
+          </div>
+
+
+          <div class="form-group full">
+            <label>Description</label>
+            <textarea
+              rows="5"
+              name="heroDescription"
+              [(ngModel)]="about.hero.description">
+            </textarea>
+          </div>
+
+
+          <!-- HERO IMAGE -->
+          <div class="form-group full">
+
+            <label>Hero Background Image</label>
+
+            <input
+              type="file"
+              accept="image/*"
+              (change)="uploadImage($event, 'hero', 'image')">
+
+            <img
+              *ngIf="about.hero.image"
+              [src]="about.hero.image"
+              class="image-preview"
+              alt="Hero Preview">
+
+          </div>
+
+
+          <div class="form-divider full">
+            <h4>Button Settings</h4>
+          </div>
+
+
+          <div class="form-group">
+            <label>Primary Button Text</label>
+            <input
+              type="text"
+              name="heroButton"
+              [(ngModel)]="about.hero.buttonText">
+          </div>
+
+
+          <div class="form-group">
+            <label>Primary Button Link</label>
+            <input
+              type="text"
+              name="heroButtonLink"
+              [(ngModel)]="about.hero.buttonLink">
+          </div>
+
+
+          <div class="form-group">
+            <label>Secondary Button Text</label>
+            <input
+              type="text"
+              name="heroSecondButton"
+              [(ngModel)]="about.hero.secondButtonText">
+          </div>
+
+
+          <div class="form-group">
+            <label>Secondary Button Link</label>
+            <input
+              type="text"
+              name="heroSecondButtonLink"
+              [(ngModel)]="about.hero.secondButtonLink">
+          </div>
+
+
+          <div class="form-divider full">
+            <h4>Director Profile</h4>
+          </div>
+
+
+          <div class="form-group">
+            <label>Director Name</label>
+            <input
+              type="text"
+              name="directorName"
+              [(ngModel)]="about.hero.directorName">
+          </div>
+
+
+          <div class="form-group">
+            <label>Designation</label>
+            <input
+              type="text"
+              name="directorDesignation"
+              [(ngModel)]="about.hero.directorDesignation">
+          </div>
+
+
+          <!-- DIRECTOR IMAGE -->
+          <div class="form-group full">
+
+            <label>Director Photo</label>
+
+            <input
+              type="file"
+              accept="image/*"
+              (change)="uploadImage($event, 'hero', 'directorImage')">
+
+            <img
+              *ngIf="about.hero.directorImage"
+              [src]="about.hero.directorImage"
+              class="director-preview"
+              alt="Director Preview">
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- ================================= -->
+      <!-- MISSION AND VISION -->
+      <!-- ================================= -->
+
+      <section *ngIf="activeTab === 'mission'">
+
+        <div class="section-top">
+
+          <div>
+            <span class="section-label">SECTION 02</span>
+            <h3>Mission & Vision</h3>
+            <p>Manage the purpose and direction of your institute.</p>
+          </div>
+
+          <span class="section-icon">◎</span>
+
+        </div>
+
+
+        <div class="form-grid">
+
+          <div class="form-group full">
+            <label>Eyebrow Text</label>
+            <input
+              type="text"
+              name="missionEyebrow"
+              [(ngModel)]="about.missionVision.eyebrow">
+          </div>
+
+
+          <div class="form-group full">
+            <label>Section Heading</label>
+            <input
+              type="text"
+              name="missionHeading"
+              [(ngModel)]="about.missionVision.heading">
+          </div>
+
+
+          <div class="form-group full">
+            <label>Section Description</label>
+            <textarea
+              rows="3"
+              name="missionDescription"
+              [(ngModel)]="about.missionVision.description">
+            </textarea>
+          </div>
+
+
+          <!-- MISSION -->
+          <div class="form-divider full">
+            <h4>Our Mission</h4>
+          </div>
+
+
+          <div class="form-group">
+            <label>Mission Title</label>
+            <input
+              type="text"
+              name="missionTitle"
+              [(ngModel)]="about.missionVision.missionTitle">
+          </div>
+
+
+          <div class="form-group">
+            <label>Mission Icon Name</label>
+            <input
+              type="text"
+              name="missionIcon"
+              [(ngModel)]="about.missionVision.missionIcon">
+          </div>
+
+
+          <div class="form-group full">
+            <label>Mission Description</label>
+            <textarea
+              rows="4"
+              name="missionDetail"
+              [(ngModel)]="about.missionVision.missionDescription">
+            </textarea>
+          </div>
+
+
+          <!-- VISION -->
+          <div class="form-divider full">
+            <h4>Our Vision</h4>
+          </div>
+
+
+          <div class="form-group">
+            <label>Vision Title</label>
+            <input
+              type="text"
+              name="visionTitle"
+              [(ngModel)]="about.missionVision.visionTitle">
+          </div>
+
+
+          <div class="form-group">
+            <label>Vision Icon Name</label>
+            <input
+              type="text"
+              name="visionIcon"
+              [(ngModel)]="about.missionVision.visionIcon">
+          </div>
+
+
+          <div class="form-group full">
+            <label>Vision Description</label>
+            <textarea
+              rows="4"
+              name="visionDetail"
+              [(ngModel)]="about.missionVision.visionDescription">
+            </textarea>
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- ================================= -->
+      <!-- LEARNING APPROACH -->
+      <!-- ================================= -->
+
+      <section *ngIf="activeTab === 'approach'">
+
+        <div class="section-top">
+
+          <div>
+            <span class="section-label">SECTION 03</span>
+            <h3>Learning Approach</h3>
+            <p>Manage your practical learning information.</p>
+          </div>
+
+          <span class="section-icon">▣</span>
+
+        </div>
+
+
+        <div class="form-grid">
+
+          <div class="form-group full">
+            <label>Eyebrow Text</label>
+            <input
+              type="text"
+              name="approachEyebrow"
+              [(ngModel)]="about.approach.eyebrow">
+          </div>
+
+
+          <div class="form-group">
+            <label>Main Heading</label>
+            <textarea
+              rows="2"
+              name="approachHeading"
+              [(ngModel)]="about.approach.heading">
+            </textarea>
+          </div>
+
+
+          <div class="form-group">
+            <label>Highlighted Heading</label>
+            <input
+              type="text"
+              name="approachHighlight"
+              [(ngModel)]="about.approach.highlightText">
+          </div>
+
+
+          <div class="form-group full">
+            <label>Description</label>
+            <textarea
+              rows="4"
+              name="approachDescription"
+              [(ngModel)]="about.approach.description">
+            </textarea>
+          </div>
+
+
+          <!-- APPROACH IMAGE -->
+          <div class="form-group full">
+
+            <label>Learning Section Image</label>
+
+            <input
+              type="file"
+              accept="image/*"
+              (change)="uploadImage($event, 'approach', 'image')">
+
+            <img
+              *ngIf="about.approach.image"
+              [src]="about.approach.image"
+              class="image-preview"
+              alt="Learning Preview">
+
+          </div>
+
+
+          <div class="form-group">
+            <label>Button Text</label>
+            <input
+              type="text"
+              name="approachButton"
+              [(ngModel)]="about.approach.buttonText">
+          </div>
+
+
+          <div class="form-group">
+            <label>Button Link</label>
+            <input
+              type="text"
+              name="approachButtonLink"
+              [(ngModel)]="about.approach.buttonLink">
+          </div>
+
+
+          <!-- LEARNING POINTS -->
+          <div class="form-divider full">
+
+            <div class="divider-heading">
+
+              <h4>
+                Learning Points ({{ about.approach.points.length }})
+              </h4>
+
+              <button
+                type="button"
+                class="add-btn"
+                (click)="addPoint()">
+                + Add Point
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div
+            class="form-group full"
+            *ngFor="let point of about.approach.points; let i = index">
+
+            <div class="dynamic-row">
+
+              <span class="point-number">
+                {{ i + 1 }}
+              </span>
+
+              <input
+                type="text"
+                [(ngModel)]="about.approach.points[i]"
+                [name]="'point' + i"
+                placeholder="Enter learning point">
+
+              <button
+                type="button"
+                class="remove-btn"
+                (click)="removePoint(i)">
+                ×
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- ================================= -->
+      <!-- OUR VALUES -->
+      <!-- ================================= -->
+
+      <section *ngIf="activeTab === 'values'">
+
+        <div class="section-top">
+
+          <div>
+            <span class="section-label">SECTION 04</span>
+            <h3>Our Values</h3>
+            <p>Manage your institute's core value cards.</p>
+          </div>
+
+          <span class="section-icon">◇</span>
+
+        </div>
+
+
+        <div class="form-grid">
+
+          <div class="form-group full">
+            <label>Eyebrow Text</label>
+            <input
+              type="text"
+              name="valuesEyebrow"
+              [(ngModel)]="about.values.eyebrow">
+          </div>
+
+
+          <div class="form-group">
+            <label>Section Heading</label>
+            <input
+              type="text"
+              name="valuesHeading"
+              [(ngModel)]="about.values.heading">
+          </div>
+
+
+          <div class="form-group">
+            <label>Highlighted Heading</label>
+            <input
+              type="text"
+              name="valuesHighlight"
+              [(ngModel)]="about.values.highlightText">
+          </div>
+
+
+          <div class="form-group full">
+            <label>Description</label>
+            <textarea
+              rows="3"
+              name="valuesDescription"
+              [(ngModel)]="about.values.description">
+            </textarea>
+          </div>
+
+
+          <!-- VALUE CARDS -->
+          <div class="form-divider full">
+
+            <div class="divider-heading">
+
+              <h4>
+                Value Cards ({{ about.values.items.length }})
+              </h4>
+
+              <button
+                type="button"
+                class="add-btn"
+                (click)="addValue()">
+                + Add Value
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div
+            class="value-editor full"
+            *ngFor="let item of about.values.items; let i = index">
+
+            <div class="value-header">
+
+              <strong>Value {{ i + 1 }}</strong>
+
+              <button
+                type="button"
+                class="remove-btn"
+                (click)="removeValue(i)">
+                ×
+              </button>
+
+            </div>
+
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label>Title</label>
+
+                <input
+                  type="text"
+                  [(ngModel)]="item.title"
+                  [name]="'title' + i">
+              </div>
+
+
+              <div class="form-group">
+                <label>Icon Name</label>
+
+                <input
+                  type="text"
+                  [(ngModel)]="item.icon"
+                  [name]="'icon' + i">
+              </div>
+
+
+              <div class="form-group full">
+                <label>Description</label>
+
+                <textarea
+                  rows="3"
+                  [(ngModel)]="item.description"
+                  [name]="'description' + i">
+                </textarea>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- ================================= -->
+      <!-- LIVE WEBSITE PREVIEW -->
+      <!-- ================================= -->
+
+      <section
+        *ngIf="activeTab === 'preview'"
+        class="preview-page">
+
+
+        <!-- PREVIEW TOOLBAR -->
+        <div class="preview-toolbar">
+
+          <div>
+            <span class="section-label">LIVE PREVIEW</span>
+            <h3>About Website Preview</h3>
+            <p>Preview of your current edited content.</p>
+          </div>
+
+          <span class="preview-label">
+            Desktop Preview
+          </span>
+
+        </div>
+
+
+
+        <!-- HERO PREVIEW -->
+        <div class="website-hero">
+
+          <div class="website-hero-text">
+
+            <span class="web-eyebrow">
+              {{ about.hero.eyebrow }}
+            </span>
+
+            <h1>
+              {{ about.hero.heading }}
+              <span>{{ about.hero.highlightText }}</span>
+            </h1>
+
+            <p>{{ about.hero.description }}</p>
+
+
+            <div class="web-buttons">
+
+              <span class="web-primary">
+                {{ about.hero.buttonText }} →
+              </span>
+
+              <span class="web-secondary">
+                {{ about.hero.secondButtonText }}
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="website-hero-media">
+
+            <img
+              [src]="about.hero.image"
+              alt="Career Groups hero"
+              class="web-main-image">
+
+
+            <div class="web-director">
+
+              <img
+                [src]="about.hero.directorImage"
+                alt="Director">
+
+              <div>
+
+                <small>OUR DIRECTOR</small>
+
+                <h4>{{ about.hero.directorName }}</h4>
+
+                <p>{{ about.hero.directorDesignation }}</p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- MISSION AND VISION PREVIEW -->
+        <div class="website-purpose">
+
+          <span class="web-eyebrow">
+            {{ about.missionVision.eyebrow }}
+          </span>
+
+          <h2>
+            {{ about.missionVision.heading }}
+          </h2>
+
+          <p>
+            {{ about.missionVision.description }}
+          </p>
+
+
+          <div class="web-card-grid">
+
+            <!-- MISSION CARD -->
+            <div class="web-card">
+
+              <div class="web-card-icon">
+                ◎
+              </div>
+
+              <small>OUR MISSION</small>
+
+              <h3>
+                {{ about.missionVision.missionTitle }}
+              </h3>
+
+              <p>
+                {{ about.missionVision.missionDescription }}
+              </p>
+
+            </div>
+
+
+            <!-- VISION CARD -->
+            <div class="web-card">
+
+              <div class="web-card-icon">
+                ◇
+              </div>
+
+              <small>OUR VISION</small>
+
+              <h3>
+                {{ about.missionVision.visionTitle }}
+              </h3>
+
+              <p>
+                {{ about.missionVision.visionDescription }}
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- APPROACH PREVIEW -->
+        <div class="website-approach">
+
+          <div>
+
+            <img
+              [src]="about.approach.image"
+              alt="Practical learning">
+
+          </div>
+
+
+          <div class="approach-content">
+
+            <span class="web-eyebrow">
+              {{ about.approach.eyebrow }}
+            </span>
+
+
+            <h2>
+              {{ about.approach.heading }}
+              <span>
+                {{ about.approach.highlightText }}
+              </span>
+            </h2>
+
+
+            <p>
+              {{ about.approach.description }}
+            </p>
+
+
+            <ul>
+
+              <li
+                *ngFor="let point of about.approach.points">
+
+                <span>✓</span>
+                {{ point }}
+
+              </li>
+
+            </ul>
+
+
+            <span class="web-primary">
+              {{ about.approach.buttonText }} →
+            </span>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- VALUES PREVIEW -->
+        <div class="website-values">
+
+          <span class="web-eyebrow">
+            {{ about.values.eyebrow }}
+          </span>
+
+
+          <h2>
+            {{ about.values.heading }}
+            <span>
+              {{ about.values.highlightText }}
+            </span>
+          </h2>
+
+
+          <p>
+            {{ about.values.description }}
+          </p>
+
+
+          <div class="web-values-grid">
+
+            <div
+              class="web-value-card"
+              *ngFor="let item of about.values.items">
+
+              <div class="web-card-icon">
+                {{ item.icon }}
+              </div>
+
+              <h3>
+                {{ item.title }}
+              </h3>
+
+              <p>
+                {{ item.description }}
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- ================================= -->
+      <!-- BOTTOM ACTION BAR -->
+      <!-- ================================= -->
+
+      <div
+        class="bottom-bar"
+        *ngIf="activeTab !== 'preview'">
+
+        <span>
+          {{ aboutId
+            ? 'Editing existing About page data.'
+            : 'New About page data.' }}
+        </span>
+
+
+        <div class="bottom-actions">
+
+          <!-- DELETE -->
+          <button
+            type="button"
+            class="reset-btn"
+            (click)="deleteAbout()"
+            [disabled]="loading || !aboutId">
+            Delete
+          </button>
+
+
+          <!-- SAVE -->
+          <button
+            type="button"
+            class="save-btn"
+            (click)="saveAbout()"
+            [disabled]="loading">
+
+            {{ loading ? 'Saving...' : '✓ Save Changes' }}
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- PREVIEW ACTION BAR -->
+      <div
+        class="bottom-bar"
+        *ngIf="activeTab === 'preview'">
+
+        <span>
+          Previewing current About page content.
+        </span>
+
+        <button
+          type="button"
+          class="save-btn"
+          (click)="saveAbout()"
+          [disabled]="loading">
+
+          {{ loading ? 'Saving...' : 'Save Changes' }}
+
+        </button>
+
+      </div>
+
+
+    </main>
+
+  </div>
+
+</div>

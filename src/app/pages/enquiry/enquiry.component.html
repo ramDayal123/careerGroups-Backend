@@ -1,1 +1,134 @@
-<p>enquiry works!</p>
+
+<div class="enquiry-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <span class="eyebrow">ADMIN PANEL / ENQUIRY MANAGEMENT</span>
+      <h2>Enquiry Management</h2>
+      <p>Manage and track student course enquiries.</p>
+    </div>
+
+    <button class="refresh-btn"
+            (click)="refreshEnquiries()"
+            [disabled]="loading">
+      <span>↻</span> Refresh
+    </button>
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="stats-card">
+    <div class="stats-icon">✉</div>
+    <div>
+      <span>Total Enquiries</span>
+      <h3>{{ enquiries.length }}</h3>
+    </div>
+  </div>
+
+  <!-- TABLE SECTION -->
+  <div class="table-card">
+
+    <div class="table-header">
+      <div>
+        <h3>All Enquiries</h3>
+        <p>View all submitted student enquiries.</p>
+      </div>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="text"
+          placeholder="Search name, mobile, type..."
+          [(ngModel)]="searchText"
+          (input)="filterEnquiries()">
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading-box" *ngIf="loading">
+      Loading enquiries...
+    </div>
+
+    <!-- ERROR -->
+    <div class="error-box" *ngIf="!loading && errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-responsive"
+         *ngIf="!loading && !errorMessage">
+
+      <table>
+        <thead>
+          <tr>
+            <th>SR. NO.</th>
+            <th>ENQUIRY TYPE</th>
+            <th>FULL NAME</th>
+            <th>MOBILE NUMBER</th>
+            <th>DATE</th>
+            <th>ACTION</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of filteredEnquiries; let i = index">
+
+            <td class="serial">{{ i + 1 }}</td>
+
+            <td>
+              <span class="type-badge">
+                {{ item.enquiryType }}
+              </span>
+            </td>
+
+            <td>
+              <div class="student-info">
+                <div class="student-avatar">
+                  {{ (item.fullName || 'S').charAt(0).toUpperCase() }}
+                </div>
+                <strong>{{ item.fullName }}</strong>
+              </div>
+            </td>
+
+            <td class="mobile-number">
+              {{ item.mobileNumber }}
+            </td>
+
+            <td class="date-text">
+              {{ item.createdAt ? (item.createdAt | date:'dd MMM yyyy') : '—' }}
+            </td>
+
+            <td>
+              <button
+                class="delete-btn"
+                (click)="deleteEnquiry(item._id)"
+                [disabled]="deletingId === item._id"
+                aria-label="Delete enquiry"
+                title="Delete enquiry">
+
+                <span *ngIf="deletingId !== item._id"><i class="bi bi-trash3"></i></span>
+                <span *ngIf="deletingId === item._id">Deleting...</span>
+
+              </button>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredEnquiries.length === 0">
+            <td colspan="6" class="empty-state">
+              <div class="empty-icon">✉</div>
+              <strong>No enquiries found</strong>
+              <p>No matching student enquiries available.</p>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-footer" *ngIf="!loading && !errorMessage">
+      Showing {{ filteredEnquiries.length }} of {{ enquiries.length }} enquiries
+    </div>
+
+  </div>
+</div>

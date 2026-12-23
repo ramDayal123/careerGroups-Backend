@@ -9,12 +9,15 @@ import { TestimonialsComponent } from './pages/testimonials/testimonials.compone
 import { AdminSectionComponent } from './pages/admin-section/admin-section.component';
 import { AuthGuard } from './auth-service/auth.guard';
 import { NewBranchApplicationComponent } from './pages/new-branch-application/new-branch-application.component';
+import { EnquiryComponent } from './pages/enquiry/enquiry.component';
+import { AboutComponent } from './pages/about/about.component';
 
 
 const routes: Routes = [
 
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DashboardComponent },
+      { path: 'about', component: AboutComponent },
       { path: 'certificates', component: AllCertificateComponent },
       { path: 'allCourses', component: CoursesComponent },
       { path: 'student-details', component: StudentDetailsComponent },
@@ -38,7 +41,7 @@ const routes: Routes = [
       },
       {
         path: 'enquiry',
-        component: AdminSectionComponent,
+        component: EnquiryComponent,
         data: {
           title: 'Enquiry',
           description: 'View and manage student enquiries.'

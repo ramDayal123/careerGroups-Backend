@@ -32,7 +32,7 @@ export class SidebarComponent {
       items: [
         { label: 'Dashboard', icon: 'bi-grid-1x2-fill', route: 'dashboard' },
         { label: 'Home Page', icon: 'bi-house-door', route: '/admin/home' },
-        { label: 'About Us', icon: 'bi-building', route: '/admin/about' },
+        { label: 'About Us', icon: 'bi-building', route: '/about' },
         { label: 'Courses', icon: 'bi-journal-bookmark', route: '/allCourses' },
         { label: 'Certificates', icon: 'bi-award', route: '/certificates' },
         { label: 'Students', icon: 'bi-people', route: '/student-details' },
