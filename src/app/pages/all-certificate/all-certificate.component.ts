@@ -17,9 +17,11 @@ interface Exam {
   name: string;
   fullMarks: number;
   obtained: number;
+  
 }
 
 interface Certificate {
+  status: any;
   _id?: string;
   id?: string;
   serialNo: string;
@@ -36,6 +38,60 @@ interface Certificate {
   photo: string;
   modules: string[];
   exams: Exam[];
+  percentage?: number;
+  grade?: string;
+  result?: 'PASS' | 'FAIL';
+ 
+}
+
+interface CertificatePayload {
+  serialNo: string;
+  registrationNo: string;
+  studentName: string;
+  fatherName: string;
+  motherName: string;
+  dob: string;
+  course: string;
+  duration: string;
+  trainingCenter: string;
+  session: string;
+  issueDate: string;
+  photo: string;
+  status: any;
+  modules: string[];
+  exams: Array<{
+    subject: string;
+    fullMarks: number;
+    obtainedMarks: number;
+  }>;
+}
+
+interface RawExam {
+  name?: unknown;
+  subject?: unknown;
+  fullMarks?: unknown;
+  obtained?: unknown;
+  obtainedMarks?: unknown;
+}
+
+interface RawCertificate {
+  _id?: unknown;
+  id?: unknown;
+  serialNo?: unknown;
+  registrationNo?: unknown;
+  studentName?: unknown;
+  fatherName?: unknown;
+  motherName?: unknown;
+  dob?: unknown;
+  course?: unknown;
+  duration?: unknown;
+  trainingCenter?: unknown;
+  session?: unknown;
+  issueDate?: unknown;
+  photo?: unknown;
+  modules?: unknown[];
+  exams?: RawExam[];
+  status? : unknown,
 }
 
 type PdfColor = [number, number, number];
@@ -115,9 +171,9 @@ export class AllCertificateComponent implements OnInit {
 
     // Certificate content
     certificateIntro: 16,
-    studentName: 22,
+    studentName: 15,
     completionText: 15,
-    courseName: 18,
+    courseName: 15,
 
     // Student information
     infoLabel: 11.25,
@@ -174,6 +230,10 @@ export class AllCertificateComponent implements OnInit {
 
   searchTerm = '';
 
+  private filteredCache: Certificate[] = [];
+  private filteredCacheSource: Certificate[] | null = null;
+  private filteredCacheTerm = '';
+
   successMessage = '';
   apiError = '';
 
@@ -199,6 +259,7 @@ export class AllCertificateComponent implements OnInit {
       duration: '6 MONTH',
       trainingCenter: 'Career Groups Of Computer Education',
       session: '2026 - 2027',
+      status:'',
       issueDate: this.getTodayDate(),
       photo: '',
       modules: [],
@@ -250,19 +311,10 @@ export class AllCertificateComponent implements OnInit {
     this.api.get(this.GET_API).subscribe({
       next: (response: any) => {
 
-        let records: any[] = [];
+        const records = this.extractCertificateRecords(response);
 
-        if (Array.isArray(response)) {
-          records = response;
-        } else if (Array.isArray(response?.data)) {
-          records = response.data;
-        } else if (Array.isArray(response?.certificates)) {
-          records = response.certificates;
-        } else if (Array.isArray(response?.data?.certificates)) {
-          records = response.data.certificates;
-        } else if (Array.isArray(response?.result)) {
-          records = response.result;
-        } else {
+        if (!records) {
+          console.error('Unexpected certificate response:', response);
           this.apiError = 'Unexpected certificate response format.';
           this.certificates = [];
           this.selectedCertificate = null;
@@ -299,50 +351,123 @@ export class AllCertificateComponent implements OnInit {
     });
   }
 
+  private extractCertificateRecords(
+    response: unknown
+  ): RawCertificate[] | null {
+    if (Array.isArray(response)) {
+      return response.filter(
+        (item): item is RawCertificate => this.isRecord(item)
+      );
+    }
+
+    if (!this.isRecord(response)) {
+      return null;
+    }
+
+    if (this.hasCertificateFields(response)) {
+      return [response];
+    }
+
+    const collectionKeys = [
+      'data',
+      'certificates',
+      'certificate',
+      'certificateData',
+      'certificateList',
+      'results',
+      'result',
+      'items',
+      'records',
+      'rows',
+      'docs'
+    ];
+
+    for (const key of collectionKeys) {
+      const nestedRecords = this.extractCertificateRecords(response[key]);
+
+      if (nestedRecords) {
+        return nestedRecords;
+      }
+    }
+
+    return null;
+  }
+
+  private hasCertificateFields(
+    value: Record<string, unknown>
+  ): boolean {
+    return [
+      'serialNo',
+      'registrationNo',
+      'studentName',
+      'course',
+      'exams'
+    ].some(key => key in value);
+  }
+
+  private isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === 'object' && value !== null;
+  }
+
   // ==========================================
   // NORMALIZE API DATA
   // ==========================================
 
-  private normalizeCertificate(item: any): Certificate {
+  private normalizeCertificate(item: RawCertificate): Certificate {
+    const exams: Exam[] = Array.isArray(item.exams)
+      ? item.exams.map(exam => ({
+          name: String(exam.name || exam.subject || ''),
+          fullMarks: Number(exam.fullMarks) || 0,
+          obtained: Number(
+            exam.obtained ?? exam.obtainedMarks
+          ) || 0
+        }))
+      : [];
+    const percentage = this.calculatePercentage(
+      this.calculateTotal(exams, 'fullMarks'),
+      this.calculateTotal(exams, 'obtained')
+    );
+
     return {
-      _id: item._id || item.id || '',
-      id: item.id || item._id || '',
+      _id: String(item._id || item.id || ''),
+      id: String(item.id || item._id || ''),
 
       serialNo: String(item.serialNo || ''),
-      registrationNo: item.registrationNo || '',
-      studentName: item.studentName || '',
-      fatherName: item.fatherName || '',
-      motherName: item.motherName || '',
+      registrationNo: String(item.registrationNo || ''),
+      studentName: String(item.studentName || ''),
+      fatherName: String(item.fatherName || ''),
+      motherName: String(item.motherName || ''),
       dob: item.dob ? String(item.dob).substring(0, 10) : '',
-
-      course: item.course || '',
-      duration: item.duration || '',
-      trainingCenter: item.trainingCenter || '',
-      session: item.session || '',
+       status: String(item.status || ''),
+      course: String(item.course || ''),
+      duration: String(item.duration || ''),
+      trainingCenter: String(item.trainingCenter || ''),
+      session: String(item.session || ''),
 
       issueDate: item.issueDate
         ? String(item.issueDate).substring(0, 10)
         : '',
 
-      photo: item.photo || '',
+      photo: String(item.photo || ''),
 
       modules: Array.isArray(item.modules)
-        ? item.modules.map((module: any) =>
-            typeof module === 'string'
-              ? module
-              : module?.name || ''
-          )
+        ? item.modules.map(module => {
+            if (typeof module === 'string') {
+              return module;
+            }
+
+            if (module && typeof module === 'object' && 'name' in module) {
+              return String(module.name || '');
+            }
+
+            return '';
+          })
         : [],
 
-      exams: Array.isArray(item.exams)
-        ? item.exams.map((exam: any) => ({
-            name: exam.name || exam.subject || '',
-            fullMarks: Number(exam.fullMarks) || 0,
-            obtained: Number(
-              exam.obtained ?? exam.obtainedMarks
-            ) || 0
-          }))
-        : []
+      exams,
+      percentage,
+      grade: this.getGrade(percentage),
+      result: percentage >= 33 ? 'PASS' : 'FAIL'
     };
   }
 
@@ -545,7 +670,7 @@ export class AllCertificateComponent implements OnInit {
   // MONGODB PAYLOAD - UNCHANGED
   // ==========================================
 
-  private preparePayload(): any {
+  private preparePayload(): CertificatePayload {
     return {
       serialNo: this.form.serialNo.trim(),
       registrationNo: this.form.registrationNo.trim(),
@@ -553,6 +678,7 @@ export class AllCertificateComponent implements OnInit {
       fatherName: this.form.fatherName.trim(),
       motherName: this.form.motherName.trim(),
       dob: this.form.dob,
+       status: this.form.status,
 
       course: this.form.course.trim(),
       duration: this.form.duration,
@@ -854,21 +980,37 @@ export class AllCertificateComponent implements OnInit {
   get filteredCertificates(): Certificate[] {
     const search = this.searchTerm.trim().toLowerCase();
 
-    if (!search) return this.certificates;
+    if (
+      this.filteredCacheSource === this.certificates &&
+      this.filteredCacheTerm === search
+    ) {
+      return this.filteredCache;
+    }
 
-    return this.certificates.filter(certificate =>
-      certificate.serialNo.toLowerCase().includes(search) ||
-      certificate.registrationNo.toLowerCase().includes(search) ||
-      certificate.studentName.toLowerCase().includes(search) ||
-      certificate.fatherName.toLowerCase().includes(search) ||
-      certificate.motherName.toLowerCase().includes(search) ||
-      certificate.dob.toLowerCase().includes(search) ||
-      certificate.course.toLowerCase().includes(search)
-    );
+    this.filteredCacheSource = this.certificates;
+    this.filteredCacheTerm = search;
+    this.filteredCache = search
+      ? this.certificates.filter(certificate =>
+          [
+            certificate.serialNo,
+            certificate.registrationNo,
+            certificate.studentName,
+            certificate.fatherName,
+            certificate.motherName,
+            certificate.dob,
+            certificate.course,
+            certificate.grade || '',
+            certificate.result || ''
+          ].some(value => value.toLowerCase().includes(search))
+        )
+      : this.certificates;
+
+    return this.filteredCache;
   }
 
   trackById(index: number, item: Certificate): string {
-    return this.getId(item) || index.toString();
+    // Angular invokes trackBy functions without the component `this` context.
+    return item._id || item.id || index.toString();
   }
 
   // ==========================================
@@ -959,17 +1101,19 @@ export class AllCertificateComponent implements OnInit {
 
       pdf.setGState(
         new (pdf as any).GState({
-          opacity: 0.055
+          // 5.5% was too faint in the downloaded PDF. Keep it subtle,
+          // but visible over the light certificate background.
+          opacity: 0.12
         })
       );
 
       pdf.addImage(
         logo,
         this.getImageFormat(logo),
-        w / 2 - 43,
-        h / 2 - 43,
-        86,
-        86
+        w / 2 - 50,
+        h / 2 - 50,
+        100,
+        100
       );
 
       pdf.restoreGraphicsState();
@@ -1289,8 +1433,20 @@ export class AllCertificateComponent implements OnInit {
   private drawDirectorSignature(
     pdf: jsPDF,
     x: number,
-    y: number
+    y: number,
+    signatureImage = ''
   ): void {
+
+    if (signatureImage) {
+      pdf.addImage(
+        signatureImage,
+        this.getImageFormat(signatureImage),
+        x - 18,
+        y - 13,
+        36,
+        12
+      );
+    }
 
     pdf.setDrawColor(...this.PDF.navy);
     pdf.setLineWidth(0.45);
@@ -1319,8 +1475,29 @@ export class AllCertificateComponent implements OnInit {
   private drawControllerSignature(
     pdf: jsPDF,
     x: number,
-    y: number
+    y: number,
+    signatureImage = ''
   ): void {
+    if (signatureImage) {
+      pdf.addImage(
+        signatureImage,
+        this.getImageFormat(signatureImage),
+        x - 18,
+        y - 13,
+        36,
+        12
+      );
+    } else {
+      // The reference certificate uses a handwritten-style controller name
+      // above the signature line.
+      pdf.setTextColor(...this.PDF.navy);
+      pdf.setFont(this.PDF_FONT.heading, 'italic');
+      pdf.setFontSize(16);
+      pdf.text('Sandeep Yadav', x, y - 5, {
+        align: 'center'
+      });
+    }
+
     pdf.setDrawColor(...this.PDF.navy);
     pdf.setLineWidth(0.45);
     pdf.line(x - 19, y, x + 19, y);
@@ -1403,7 +1580,9 @@ export class AllCertificateComponent implements OnInit {
     pdf: jsPDF,
     certificate: Certificate,
     logo: string,
-    qrCode: string
+    qrCode: string,
+    directorSignature = '',
+    controllerSignature = ''
   ): void {
 
     const w = pdf.internal.pageSize.getWidth();
@@ -1426,7 +1605,7 @@ export class AllCertificateComponent implements OnInit {
     pdf.setFontSize(this.FONT.certificateIntro);
 
     pdf.text(
-      'This is to Certify that',
+      'This is to certify that',
       contentX,
       88,
       { align: 'left' }
@@ -1438,14 +1617,14 @@ export class AllCertificateComponent implements OnInit {
     pdf.setFontSize(this.FONT.studentName);
 
     const studentName = pdf.splitTextToSize(
-      certificate.studentName || 'Student Name',
+      (certificate.studentName || 'Student Name').toUpperCase(),
       88
     );
 
     pdf.text(
       studentName,
       contentX,
-      100,
+      96,
       { align: 'left' }
     );
 
@@ -1458,9 +1637,9 @@ export class AllCertificateComponent implements OnInit {
     pdf.setFontSize(this.FONT.completionText);
 
     pdf.text(
-      'has successfully completed the course',
+      'has successfully completed the',
       contentX,
-      110,
+      103,
       { align: 'left' }
     );
 
@@ -1470,14 +1649,30 @@ export class AllCertificateComponent implements OnInit {
     pdf.setFontSize(this.FONT.courseName);
 
     const courseName = pdf.splitTextToSize(
-      certificate.course || '-',
+      (certificate.course || '-').toUpperCase(),
       150
     );
 
     pdf.text(
       courseName,
       contentX,
+      111,
+      { align: 'left' }
+    );
+
+    pdf.setTextColor(...this.PDF.text);
+    pdf.setFont(this.PDF_FONT.heading, 'normal');
+    pdf.setFontSize(this.FONT.completionText);
+    pdf.text(
+      'with dedication and commitment, demonstrating the',
+      contentX,
       121,
+      { align: 'left' }
+    );
+    pdf.text(
+      'required knowledge and skills throughout the course.',
+      contentX,
+      125,
       { align: 'left' }
     );
 
@@ -1599,9 +1794,15 @@ export class AllCertificateComponent implements OnInit {
     this.drawDirectorSignature(
       pdf,
       w * 0.35,
-      249
+      249,
+      directorSignature
     );
-    this.drawControllerSignature(pdf, w * 0.65, 249);
+    this.drawControllerSignature(
+      pdf,
+      w * 0.65,
+      249,
+      controllerSignature
+    );
 
     this.drawCertificateFooter(pdf);
     this.drawWatermark(pdf, logo);
@@ -1821,7 +2022,9 @@ export class AllCertificateComponent implements OnInit {
     pdf: jsPDF,
     certificate: Certificate,
     logo: string,
-    qrCode: string
+    qrCode: string,
+    directorSignature = '',
+    controllerSignature = ''
   ): void {
 
     const w = pdf.internal.pageSize.getWidth();
@@ -1992,8 +2195,18 @@ export class AllCertificateComponent implements OnInit {
 
     // Signature and footer remain in their original positions.
 
-    this.drawDirectorSignature(pdf, w * 0.35, 251);
-    this.drawControllerSignature(pdf, w * 0.65, 251);
+    this.drawDirectorSignature(
+      pdf,
+      w * 0.35,
+      251,
+      directorSignature
+    );
+    this.drawControllerSignature(
+      pdf,
+      w * 0.65,
+      251,
+      controllerSignature
+    );
     this.drawCertificateFooter(pdf);
     this.drawWatermark(pdf, logo);
   }
@@ -2031,6 +2244,25 @@ export class AllCertificateComponent implements OnInit {
         console.warn('Institute logo unavailable:', error);
       }
 
+      let directorSignature = '';
+      let controllerSignature = '';
+
+      try {
+        directorSignature = await this.loadPdfImage(
+          'assets/image/director-signature.png'
+        );
+      } catch (error) {
+        console.warn('Director signature unavailable:', error);
+      }
+
+      try {
+        controllerSignature = await this.loadPdfImage(
+          'assets/image/controller-signature.png'
+        );
+      } catch (error) {
+        console.warn('Controller signature unavailable:', error);
+      }
+
       // Generate QR code
       const qrCode = await this.generateCertificateQR(certificate);
 
@@ -2039,7 +2271,9 @@ export class AllCertificateComponent implements OnInit {
         pdf,
         certificate,
         instituteLogo,
-        qrCode
+        qrCode,
+        directorSignature,
+        controllerSignature
       );
 
       // PAGE 2: MARKSHEET
@@ -2049,7 +2283,9 @@ export class AllCertificateComponent implements OnInit {
         pdf,
         certificate,
         instituteLogo,
-        qrCode
+        qrCode,
+        directorSignature,
+        controllerSignature
       );
 
       // Save PDF
@@ -2070,4 +2306,63 @@ export class AllCertificateComponent implements OnInit {
         'Unable to generate PDF. Please check logo image, QR code and installed packages.';
     }
   }
+
+
+  // PAGINATION
+currentPage: number = 1;
+pageSize: number = 5;
+
+get totalPages(): number {
+  return Math.ceil(this.filteredCertificates.length / this.pageSize);
+}
+
+get pages(): number[] {
+  return Array.from(
+    { length: this.totalPages },
+    (_, i) => i + 1
+  );
+}
+
+get paginatedCertificates(): any[] {
+
+  const startIndex = (this.currentPage - 1) * this.pageSize;
+
+  return this.filteredCertificates.slice(
+    startIndex,
+    startIndex + this.pageSize
+  );
+
+}
+
+getEndIndex(): number {
+  return Math.min(
+    this.currentPage * this.pageSize,
+    this.filteredCertificates.length
+  );
+}
+
+goToPage(page: number): void {
+  if (page >= 1 && page <= this.totalPages) {
+    this.currentPage = page;
+  }
+}
+
+previousPage(): void {
+  if (this.currentPage > 1) {
+    this.currentPage--;
+  }
+}
+
+nextPage(): void {
+  if (this.currentPage < this.totalPages) {
+    this.currentPage++;
+  }
+}
+
+// pageSize: number = 10;
+
+changePageSize(size: number): void {
+  this.pageSize = Number(size);
+  this.currentPage = 1;
+}
 }

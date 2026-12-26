@@ -260,6 +260,27 @@
             required>
         </div>
 
+      <div class="field status-field">
+
+  <label for="status">Student Status</label>
+
+  <div class="select-wrapper">
+    <select
+      id="status"
+      name="status"
+      [(ngModel)]="form.status">
+
+      <option value="Pending">Pending</option>
+      <option value="Completed">Completed</option>
+      <option value="Verified">Verified</option>
+
+    </select>
+
+    <i class="bi bi-chevron-down"></i>
+  </div>
+
+</div>
+
         <div class="field">
           <label for="studentPhoto">Student Photo</label>
 
@@ -733,163 +754,241 @@
       Loading result sheets...
     </div>
 
-    <div class="table-responsive" *ngIf="!loading">
+  <div class="table-responsive" *ngIf="!loading">
 
-      <table class="records-table" aria-label="Certificate records">
+  <table class="records-table" aria-label="Certificate records">
 
-        <thead>
-          <tr>
-            <th scope="col">Student</th>
-            <th scope="col">Certificate ID</th>
-            <th scope="col">Registration No.</th>
-            <th scope="col">Course</th>
-            <th scope="col">Issue Date</th>
-            <th scope="col">Actions</th>
-          </tr>
-        </thead>
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Certificate ID</th>
+        <th>Registration No.</th>
+        <th>Course</th>
+        <th>Issue Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
 
-        <tbody>
-          <tr
-             *ngFor="let item of filteredCertificates">
+    <tbody>
 
-            <td>
-              <div class="student-cell">
+      <tr *ngFor="let item of paginatedCertificates">
 
-                <img
-                  *ngIf="item.photo"
-                  [src]="item.photo"
-                  alt="">
+        <td>
+          <div class="student-cell">
 
-                <span
-                  *ngIf="!item.photo"
-                  class="student-avatar">
+            <img *ngIf="item.photo" [src]="item.photo" alt="">
 
-                  <i class="bi bi-person"></i>
+            <span *ngIf="!item.photo" class="student-avatar">
+              <i class="bi bi-person"></i>
+            </span>
 
-                </span>
+            {{ item.studentName }}
 
-                {{ item.studentName }}
+          </div>
+        </td>
 
-              </div>
-            </td>
+        <td>
+          <span class="serial-badge">
+            {{ item.serialNo }}
+          </span>
+        </td>
 
-            <td>
-              <span class="serial-badge">
-                {{ item.serialNo }}
-              </span>
-            </td>
+        <td>{{ item.registrationNo }}</td>
 
-            <td>{{ item.registrationNo }}</td>
+        <td>
+          <span class="course-badge">
+            {{ item.course }}
+          </span>
+        </td>
 
-            <td>
-              <span class="course-badge">
-                {{ item.course }}
-              </span>
-            </td>
+        <td>
+          {{ item.issueDate | date:'dd MMM yyyy' }}
+        </td>
 
-            <td>
-              {{ item.issueDate | date:'dd MMM yyyy' }}
-            </td>
+        <!-- STATUS -->
+        <td>
+          <span
+            class="status-badge"
+            [ngClass]="{
+              'status-verified': item.status === 'Verified',
+              'status-completed': item.status === 'Completed',
+              'status-pending': item.status === 'Pending'
+            }">
 
-            <td>
+            <i class="bi"
+              [ngClass]="{
+                'bi-patch-check-fill': item.status === 'Verified',
+                'bi-check-circle-fill': item.status === 'Completed',
+                'bi-clock-fill': item.status === 'Pending'
+              }">
+            </i>
 
-              <div class="row-actions">
+            {{ item.status || 'Pending' }}
 
-                <button
-                  class="icon-btn view"
-                  type="button"
-                  title="Preview"
-                  (click)="previewCertificate(item)">
+          </span>
+        </td>
 
-                  <i class="bi bi-eye"></i>
+        <!-- ACTIONS -->
+        <td>
+          <div class="row-actions">
 
-                </button>
+            <button
+              class="icon-btn view"
+              type="button"
+              title="Preview"
+              (click)="previewCertificate(item)">
+              <i class="bi bi-eye"></i>
+            </button>
 
-                <button
-                  class="icon-btn download"
-                  type="button"
-                  title="Download PDF"
-                  (click)="downloadPdf(item)">
+            <button
+              class="icon-btn download"
+              type="button"
+              title="Download PDF"
+              (click)="downloadPdf(item)">
+              <i class="bi bi-file-earmark-pdf"></i>
+            </button>
 
-                  <i class="bi bi-file-earmark-pdf"></i>
+            <button
+              class="icon-btn edit"
+              type="button"
+              title="Edit"
+              (click)="editCertificate(item)">
+              <i class="bi bi-pencil-square"></i>
+            </button>
 
-                </button>
+            <button
+              class="icon-btn danger"
+              type="button"
+              title="Delete"
+              [disabled]="deletingId === (item._id || item.id)"
+              (click)="deleteCertificate(item)">
+              <i class="bi bi-trash"></i>
+            </button>
 
-                <button
-                  class="icon-btn edit"
-                  type="button"
-                  title="Edit"
-                  (click)="editCertificate(item)">
+          </div>
+        </td>
 
-                  <i class="bi bi-pencil-square"></i>
+      </tr>
 
-                </button>
+      <!-- EMPTY STATE -->
+      <tr *ngIf="filteredCertificates.length === 0">
+        <td colspan="7">
 
-                <button
-                  class="icon-btn danger"
-                  type="button"
-                  title="Delete"
-                  [disabled]="deletingId === (item._id || item.id)"
-                  (click)="deleteCertificate(item)">
+          <div class="empty-state">
+            <i class="bi bi-file-earmark-text"></i>
 
-                  <i class="bi bi-trash"></i>
+            <h3>No result sheets found</h3>
 
-                </button>
+            <p>
+              {{
+                searchTerm
+                  ? 'Try another search term.'
+                  : 'Create your first certificate to get started.'
+              }}
+            </p>
 
-              </div>
+            <button
+              type="button"
+              class="primary-btn"
+              (click)="createCertificate()">
 
-            </td>
+              <i class="bi bi-plus-circle"></i>
+              Create Certificate
 
-          </tr>
+            </button>
+          </div>
 
-          <!-- EMPTY STATE -->
-          <tr *ngIf="filteredCertificates.length === 0">
+        </td>
+      </tr>
 
-            <td colspan="6">
+    </tbody>
 
-              <div class="empty-state">
+  </table>
 
-                <i class="bi bi-file-earmark-text"></i>
+</div>
 
-                <h3>No result sheets found</h3>
 
-                <p>
-                  {{
-                    searchTerm
-                      ? 'Try another search term.'
-                      : 'Create your first certificate to get started.'
-                  }}
-                </p>
+<!-- PAGINATION -->
+<div class="pagination-container"
+     *ngIf="filteredCertificates.length > 0">
 
-                <button
-                  type="button"
-                  class="primary-btn"
-                  (click)="createCertificate()">
+  <div class="pagination-info">
 
-                  <i class="bi bi-plus-circle"></i>
-                  Create Certificate
+    Showing
+    {{ (currentPage - 1) * pageSize + 1 }}
 
-                </button>
+    to
+    {{ getEndIndex() }}
 
-              </div>
+    of
+    {{ filteredCertificates.length }} records
 
-            </td>
+  </div>
 
-          </tr>
 
-        </tbody>
+   <div class="table-top-controls" *ngIf="!loading">
 
-      </table>
+  <div class="records-select">
+    <label for="pageSize">Show</label>
 
-    </div>
+    <select
+      id="pageSize"
+      [(ngModel)]="pageSize"
+      (ngModelChange)="changePageSize($event)">
 
-    <!-- TABLE FOOTER -->
-    <footer class="table-footer">
+      <option [ngValue]="5">5</option>
+      <option [ngValue]="10">10</option>
+      <option [ngValue]="25">25</option>
+      <option [ngValue]="50">50</option>
+      <option [ngValue]="100">100</option>
 
-      Showing {{ filteredCertificates.length }}
-      of {{ totalCertificates }} certificates
+    </select>
 
-    </footer>
+   
+  </div>
+
+</div>
+  <div class="pagination-controls">
+
+    <button
+      type="button"
+      class="page-btn"
+      [disabled]="currentPage === 1"
+      (click)="previousPage()">
+
+      <i class="bi bi-chevron-left"></i>
+      Previous
+
+    </button>
+
+    <button
+      *ngFor="let page of pages"
+      type="button"
+      class="page-number"
+      [class.active]="currentPage === page"
+      (click)="goToPage(page)">
+
+      {{ page }}
+
+    </button>
+
+    <button
+      type="button"
+      class="page-btn"
+      [disabled]="currentPage === totalPages"
+      (click)="nextPage()">
+
+      Next
+      <i class="bi bi-chevron-right"></i>
+
+    </button>
+
+  </div>
+
+</div>
+
+
 
   </section>
 
